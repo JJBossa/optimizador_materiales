@@ -1,0 +1,3 @@
+12223 resultados, 61115 mediciones y 493 picos de memoria verificados.
+Se verificaron geometría, omisiones, paridad de selección anticipada, reversión y conservación de la línea base.
+Excel, PDF, enlaces Markdown, imágenes PNG y animaciones GIF legibles.

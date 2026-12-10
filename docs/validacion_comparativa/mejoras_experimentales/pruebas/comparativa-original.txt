@@ -1,0 +1,15 @@
+test_cobertura_y_fallo_favorable_a_ffd (test_demostrativos.Demostrativos.test_cobertura_y_fallo_favorable_a_ffd) ... ok
+test_exportaciones (test_demostrativos.Demostrativos.test_exportaciones) ... ok
+test_traza_real_y_determinismo (test_demostrativos.Demostrativos.test_traza_real_y_determinismo) ... ok
+test_clasificacion_y_publicaciones (test_validacion.Evidencias.test_clasificacion_y_publicaciones) ... ok
+test_cobertura_y_tiempos (test_validacion.Evidencias.test_cobertura_y_tiempos) ... ok
+test_excel_y_manifiesto (test_validacion.Evidencias.test_excel_y_manifiesto) ... ok
+test_equivalencia_en_tablero_unico_y_extremos (test_validacion.Validacion.test_equivalencia_en_tablero_unico_y_extremos) ... ok
+test_generacion_y_limites (test_validacion.Validacion.test_generacion_y_limites) ... ok
+test_metricas_tiempo (test_validacion.Validacion.test_metricas_tiempo) ... ok
+test_validador_detecta_solapamiento_y_recuento (test_validacion.Validacion.test_validador_detecta_solapamiento_y_recuento) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.556s
+
+OK

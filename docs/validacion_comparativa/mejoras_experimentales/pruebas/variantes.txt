@@ -1,0 +1,15 @@
+test_catalogo_disjunto (test_opt01.Opt01.test_catalogo_disjunto) ... ok
+test_coinciden_modalidades_y_combinacion_no_empeora (test_opt01.Opt01.test_coinciden_modalidades_y_combinacion_no_empeora) ... ok
+test_cota_decimal_y_tolerancia (test_opt01.Opt01.test_cota_decimal_y_tolerancia) ... ok
+test_cota_no_garantiza_factibilidad (test_opt01.Opt01.test_cota_no_garantiza_factibilidad) ... ok
+test_empate_conserva_original_y_anticipada (test_opt01.Opt01.test_empate_conserva_original_y_anticipada) ... ok
+test_expiracion_conserva_solucion (test_opt01.Opt01.test_expiracion_conserva_solucion) ... ok
+test_mejora_de_cada_busqueda_y_limites (test_opt01.Opt01.test_mejora_de_cada_busqueda_y_limites) ... ok
+test_omisiones_y_giro (test_opt01.Opt01.test_omisiones_y_giro) ... ok
+test_reversion_completa_con_intentos_fallidos (test_opt01.Opt01.test_reversion_completa_con_intentos_fallidos) ... ok
+test_variantes_deterministas_y_validas (test_opt01.Opt01.test_variantes_deterministas_y_validas) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.112s
+
+OK

@@ -1,0 +1,3 @@
+Comprobación de la evidencia de la línea base
+830 resultados coinciden en métricas, omisiones, tableros y coordenadas.
+Campaña principal: FFD 17726, CutLess 17711, 600 válidos, 6 a favor de CutLess, 293 empates y 1 a favor de FFD.

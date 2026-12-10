@@ -1,0 +1,28 @@
+test_contrato_info_desperdicio_generar_grafico (cutless.tests.test_packing.PackingTests.test_contrato_info_desperdicio_generar_grafico) ... ok
+test_contrato_info_desperdicio_optimizar_corte (cutless.tests.test_packing.PackingTests.test_contrato_info_desperdicio_optimizar_corte) ... ok
+test_generar_grafico_usa_motor (cutless.tests.test_packing.PackingTests.test_generar_grafico_usa_motor) ... ok
+test_normalizar_info_desperdicio_dict_parcial (cutless.tests.test_packing.PackingTests.test_normalizar_info_desperdicio_dict_parcial) ... ok
+test_optimizar_corte_coloca_piezas (cutless.tests.test_packing.PackingTests.test_optimizar_corte_coloca_piezas) ... ok
+test_pieza_cabe_con_rotacion (cutless.tests.test_packing.PackingTests.test_pieza_cabe_con_rotacion) ... ok
+test_pieza_demasiado_grande_no_colocada (cutless.tests.test_packing.PackingTests.test_pieza_demasiado_grande_no_colocada) ... ok
+test_preparar_contexto_resultado_con_info_completa (cutless.tests.test_packing.PackingTests.test_preparar_contexto_resultado_con_info_completa) ... ok
+test_preparar_contexto_tolera_info_por_tablero (cutless.tests.test_packing.PackingTests.test_preparar_contexto_tolera_info_por_tablero) ... ok
+test_editar_y_duplicar_conservan_unidad_y_dimensiones_originales (cutless.tests.test_precision_rnf09.PrecisionEdicionTests.test_editar_y_duplicar_conservan_unidad_y_dimensiones_originales) ... /workspace/optimizador_materiales/.venv/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /workspace/optimizador_materiales/cut/staticfiles/
+  mw_instance = middleware(adapted_handler)
+ok
+test_guardar_y_volver_a_editar_no_altera_dimensiones (cutless.tests.test_precision_rnf09.PrecisionEdicionTests.test_guardar_y_volver_a_editar_no_altera_dimensiones) ... ok
+test_milimetros_en_material_plantilla_y_optimizacion (cutless.tests.test_precision_rnf09.PrecisionEdicionTests.test_milimetros_en_material_plantilla_y_optimizacion) ... ok
+test_pieza_imposible_se_reporta_y_no_crea_tablero (cutless.tests.test_precision_rnf09.HeuristicaDocumentadaTests.test_pieza_imposible_se_reporta_y_no_crea_tablero) ... ok
+test_rectangulos_libres_en_caso_determinista_con_rotacion (cutless.tests.test_precision_rnf09.HeuristicaDocumentadaTests.test_rectangulos_libres_en_caso_determinista_con_rotacion) ... ok
+test_casos_aleatorios_y_cincuenta_piezas_sin_solapamientos (cutless.tests.test_precision_rnf09.PrecisionDimensionalTests.test_casos_aleatorios_y_cincuenta_piezas_sin_solapamientos) ... ok
+test_conversiones_conservan_tolerancia_en_todas_las_unidades (cutless.tests.test_precision_rnf09.PrecisionDimensionalTests.test_conversiones_conservan_tolerancia_en_todas_las_unidades) ... ok
+test_dos_piezas_60_9_necesitan_dos_tableros_con_sierra (cutless.tests.test_precision_rnf09.PrecisionDimensionalTests.test_dos_piezas_60_9_necesitan_dos_tableros_con_sierra) ... ok
+test_reserva_de_sierra_alcanza_perimetro_sin_omitir_pieza (cutless.tests.test_precision_rnf09.PrecisionDimensionalTests.test_reserva_de_sierra_alcanza_perimetro_sin_omitir_pieza) ... ok
+test_sierra_tres_mm_equivale_a_cero_tres_cm (cutless.tests.test_precision_rnf09.PrecisionDimensionalTests.test_sierra_tres_mm_equivale_a_cero_tres_cm) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.782s
+
+OK
+Found 19 test(s).
+System check identified no issues (0 silenced).

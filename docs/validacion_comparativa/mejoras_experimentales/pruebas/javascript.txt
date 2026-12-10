@@ -1,0 +1,104 @@
+cola_recuperacion_confirmada
+✔ firma el cuerpo exacto y confirma el acuse explícito de Django (107.083154ms)
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+cola_recuperacion_vencida
+cola_recuperacion_sobre_invalido
+cola_recuperacion_sobre_invalido
+cola_recuperacion_sobre_invalido
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+cola_recuperacion_sin_acuse
+✔ reintenta sin seguir redirects ni tomar la página de arranque por un acuse (15.830372ms)
+✔ descarta sobres inválidos, demasiado grandes o vencidos sin llamar a Django (3.317029ms)
+✔ una URL insegura o una firma sin configurar impiden la entrega (0.573994ms)
+✔ los errores del callback registran solo un evento fijo (6.950721ms)
+✔ 403 reintenta sin registrar el contenido de la respuesta (2.390388ms)
+✔ 429 y 503 respetan Retry-After válido y dejan de insistir al vencer el sobre (42.331928ms)
+✔ el timeout permite otra entrega del mismo id y respeta el acuse terminal (6.124027ms)
+✔ el texto accesible conserva el total real, incluido cero y singular (0.824624ms)
+✔ valida resumen, página y texto especial recibido como datos (0.524071ms)
+✔ rechaza destinos externos, rutas de otro módulo y esquemas arbitrarios (0.389029ms)
+✔ el selector de presupuestos interpreta OPT como un código completo (7.062996ms)
+✔ el visor conserva el ID para descargar y el código para mostrar (5.963428ms)
+✔ corregir elimina el nodo del aviso y su icono, y permite mostrar un error nuevo (1.309963ms)
+✔ cantidad acepta enteros de 1 a 100 y rechaza excesos, negativos y fracciones (0.722304ms)
+✔ explica mil metros y convierte rangos de tablero y piezas (1.245321ms)
+✔ sierra limita de 0 a 10 mm sin depender de la unidad del tablero (0.571693ms)
+✔ acepta medidas físicas equivalentes en las cinco unidades (35.698464ms)
+✔ Django y JavaScript comparten los mismos casos de lectura CLP (3.702941ms)
+✔ acepta números finitos y BigInt sin convertir valores ausentes a cero (0.28477ms)
+✔ convierte el total CLP a USD con redondeo y muestra las fechas individuales (99.048704ms)
+✔ redondea solo las tarjetas CLP y convierte con el dólar original (7.673981ms)
+✔ muestra la UF aún sin dólar y deja la conversión sin tipo de cambio (4.483842ms)
+✔ sin indicadores muestra el aviso y oculta los valores (9.991699ms)
+✔ el cambio rápido depende de la cuenta y del tema guardado antes del primer pintado (22.605777ms)
+✔ el tema del perfil prevalece desde el primer pintado (43.782268ms)
+✔ sin perfil usa preferencia guardada o sistema, incluso sin almacenamiento (6.15967ms)
+✔ aplica tamaño antes del contenido y respeta perfil o preferencia local (5.704403ms)
+✔ confirmación oculta la lupa desde la apertura hasta el cierre completo (4.066465ms)
+✔ solo los visores de lectura reciben los controles y una confirmación anidada los oculta (3.846677ms)
+✔ pantallas de carga, tutoriales y diálogos nativos suspenden los controles (1.547175ms)
+✔ los paneles offcanvas tampoco muestran la lupa durante su apertura (1.408823ms)
+✔ el menú plegable oculta la lupa y la devuelve al cerrarse (0.995174ms)
+✔ en vista móvil la lupa permanece oculta incluso dentro del visor (1.188246ms)
+✔ en móvil bloquea el fondo y restaura la posición al terminar el cierre (36.396895ms)
+✔ en escritorio no bloquea ni cambia el desplazamiento (1.778033ms)
+✔ cambiar de móvil a escritorio libera un menú abierto (1.899449ms)
+✔ conserva una restricción de foco previa y libera al abandonar la página (1.03256ms)
+✔ cada etiqueta clonada apunta al campo de su propia fila (1.454234ms)
+✔ eliminar una fila intermedia y añadir otra no duplica IDs ni pierde datos (1.419005ms)
+✔ si se elimina la primera fila, la siguiente conserva sus valores y se convierte en la primera (0.194801ms)
+✔ inicializar dos veces no duplica eventos; añadir limpia datos y conserva las filas previas (0.912221ms)
+✔ el evento de eliminar reindexa y no permite retirar la última fila (0.431727ms)
+✔ el límite se aplica a tipos de pieza, no a la cantidad de unidades (2.743917ms)
+✔ busca por nombre sin distinguir mayúsculas, tildes o espacios exteriores (3.014189ms)
+✔ busca prefijos exactos con o sin + y devuelve todos los países que los comparten (0.335233ms)
+✔ prioriza códigos exactos y conserva el catálogo original al abrirlo completo (0.211664ms)
+✔ omite instancias sin selector, etiqueta, ID u opciones (0.787014ms)
+✔ serializa nombres con comillas, comas, saltos y Unicode usando CSV reversible (0.993185ms)
+✔ valida límites físicos de piezas en las cinco unidades (0.252692ms)
+✔ conversiones conocidas conservan seis decimales (2.906838ms)
+✔ barrido dimensional coincide con la fórmula anterior y mantiene tolerancia de 0,01 cm (19.206578ms)
+✔ las etiquetas de tablero y todas las piezas cambian; sierra permanece en mm (0.950101ms)
+✔ en Inicio se presentan medidas de material sin cambiar selección ni precio (4.062516ms)
+✔ Editar conserva las etiquetas del selector de material si no solicita actualizarlas (1.111126ms)
+✔ tolera formularios sin campos opcionales (35.301249ms)
+✔ 90 → 60 interpola desde el porcentaje anterior y termina exactamente en 60 (3.72216ms)
+✔ navegación rápida continúa desde el valor visible y cancela la transición anterior (1.795954ms)
+✔ escala roja a verde, límites y movimiento reducido (2.596617ms)
+✔ el gráfico total mantiene un estado independiente del tablero (1.18836ms)
+✔ 100 piezas en 20 tipos se muestran sin porcentaje inventado (4.236752ms)
+✔ abrir dos veces no duplica la espera (2.624978ms)
+✔ una espera larga avisa sin ocultar el skeleton ni reenviar (1.864723ms)
+✔ volver por historial restaura el formulario y el estado inert anterior (1.547906ms)
+✔ un envío cancelado por validación no muestra la espera (1.879126ms)
+✔ un envío válido muestra el skeleton y bloquea un segundo envío (1.707504ms)
+✔ costos condicionales: sin costos (1.912385ms)
+✔ costos condicionales: solo mano de obra (2.902052ms)
+✔ costos condicionales: precio cero y mano de obra (1.241989ms)
+✔ costos condicionales: precio y material (1.29924ms)
+✔ secuencia superior a inferior en escritorio, agrupando dibujo y resumen (4.026419ms)
+✔ en móvil piezas aparece antes que el resumen (2.03351ms)
+✔ movimiento reducido y entradas desde historial no crean overlays (3.018022ms)
+✔ salir durante la secuencia restaura el contenido (1.018675ms)
+✔ detecta espacios internos al escribir y evita el envío sin cambiar el valor (4.94128ms)
+✔ omite espacios exteriores y permite los caracteres que Django acepta (0.721214ms)
+✔ conserva el error de duplicado al salir del campo y lo limpia al editar (2.34695ms)
+✔ deja otros caracteres inválidos a Django y conserva su respuesta (1.699743ms)
+✔ la comprobación de espacios se limita al formulario de registro (1.217846ms)
+✔ H15: Enter implícito del formulario avanza y el clic de omitir pertenece a su formulario (4.20056ms)
+✔ H15: continuar con el mouse avanza sin enviar y guardar después habilita el POST (1.367773ms)
+✔ H17: un POST sin confirmación conserva el borrador al reabrir; un éxito lo retira (4.052235ms)
+✔ H17: un error conserva opciones válidas del servidor y recupera la elección no renderizada (1.527367ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2926.443536

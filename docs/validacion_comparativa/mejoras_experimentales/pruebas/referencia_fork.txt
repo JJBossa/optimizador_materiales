@@ -1,0 +1,4 @@
+ref: refs/heads/main	HEAD
+03f1a76ea01d1ea2fe3a046991ec1f857883fb51	HEAD
+03f1a76ea01d1ea2fe3a046991ec1f857883fb51	refs/heads/main
+2f89c9a424ee57e2024f02743a96bb64ed00dae1	refs/heads/test/cutless-validacion-comparativa-algoritmos
