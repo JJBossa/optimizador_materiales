@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load static moneda %}
+{% load espesor static moneda %}
 
 {% block body_class %}management-page{% endblock %}
 
@@ -77,6 +77,7 @@
             </td>
             <td role="cell"><span class="mobile-table-label" aria-hidden="true">Dimensiones</span>
               {{ material.ancho|floatformat:2 }} × {{ material.alto|floatformat:2 }} cm
+              <br><small>Espesor: {{ material.espesor_mm|espesor_legible }}</small>
             </td>
             <td role="cell"><span class="mobile-table-label" aria-hidden="true">Precio</span>
               {% if material.precio != None %}
@@ -140,6 +141,7 @@
             </td>
             <td role="cell"><span class="mobile-table-label" aria-hidden="true">Dimensiones</span>
               {{ material.ancho|floatformat:2 }} × {{ material.alto|floatformat:2 }} cm
+              <br><small>Espesor: {{ material.espesor_mm|espesor_legible }}</small>
             </td>
             <td role="cell"><span class="mobile-table-label" aria-hidden="true">Precio</span>
               {% if material.precio != None %}

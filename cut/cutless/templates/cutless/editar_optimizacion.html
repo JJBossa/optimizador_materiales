@@ -11,6 +11,7 @@
 <script src="{% static 'cutless/js/piece-formset.js' %}?v=2"></script>
 {{ materiales_data|json_script:"materiales-data" }}
 <script src="{% static 'cutless/js/medidas-pred.js' %}?v=presets-2"></script>
+<script src="{% static 'cutless/js/espesor-material.js' %}?v=cl01" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -26,6 +27,7 @@
 
 <form method="post" action="{% url 'cutless:editar_optimizacion' optimizacion.id %}" id="optimizacion-form" data-loading-optimization>
     {% csrf_token %}
+    {{ tablero_form.medida_habitual }}
     {% include 'cutless/includes/optimization-name-field.html' with field=tablero_form.nombre_optimizacion %}
 
     <!-- Sección: Dimensiones del Tablero -->
@@ -75,6 +77,9 @@
             {% if tablero_form.alto.errors %}
               <div class="text-danger">{{ tablero_form.alto.errors }}</div>
             {% endif %}
+          </div>
+          <div class="col-md-6 mb-3">
+            {% include 'cutless/includes/espesor-field.html' with campo=tablero_form.espesor_mm only %}
           </div>
         </div>
         <!-- Opciones avanzadas -->

@@ -11,7 +11,7 @@ from ..units import (
 )
 from .descripciones import DescripcionLimitadaField, DescripcionModeloMixin, TextoLimitadoTextarea, supera_limite_texto
 from .nombres import LIMITE_NOMBRE, NombreLimitadoField, NombreModeloMixin
-from .numeros import DecimalEntradaField, MedidaEntradaField
+from .numeros import DecimalEntradaField, EspesorEntradaField, MedidaEntradaField
 from .piezas import validar_nombres_piezas
 
 CONTRATO_PIEZAS = {
@@ -109,10 +109,11 @@ class PlantillaForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelForm):
 
     class Meta:
         model = Plantilla
-        fields = ['nombre', 'descripcion', 'categoria', 'ancho_tablero', 'alto_tablero', 'unidad_medida', 'piezas', 'permitir_rotacion', 'margen_corte']
+        fields = ['nombre', 'descripcion', 'categoria', 'ancho_tablero', 'alto_tablero', 'unidad_medida', 'espesor_mm', 'piezas', 'permitir_rotacion', 'margen_corte']
         field_classes = {
             'nombre': NombreLimitadoField, 'descripcion': DescripcionLimitadaField,
             'ancho_tablero': MedidaEntradaField, 'alto_tablero': MedidaEntradaField,
+            'espesor_mm': EspesorEntradaField,
         }
         widgets = {
             'nombre': forms.TextInput(attrs={
@@ -128,6 +129,7 @@ class PlantillaForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelForm):
                 'class': 'form-select'
             }),
             'ancho_tablero': forms.TextInput(attrs={'class': 'form-control'}),
+            'espesor_mm': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej.: 11,1'}),
             'alto_tablero': forms.TextInput(attrs={'class': 'form-control'}),
             'unidad_medida': forms.Select(attrs={
                 'class': 'form-select'
@@ -153,6 +155,11 @@ class PlantillaForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelForm):
             'margen_corte': 'Margen de Corte (mm)',
         }
     
+    def clean_espesor_mm(self):
+        if self.add_prefix('espesor_mm') not in self.data:
+            return self.origen_tablero.espesor_mm
+        return self.cleaned_data['espesor_mm']
+
     def clean_piezas(self):
         texto = self.cleaned_data['piezas']
         try:

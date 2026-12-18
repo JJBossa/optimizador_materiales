@@ -1,3 +1,4 @@
+from decimal import Decimal
 from types import SimpleNamespace
 
 from django import forms
@@ -8,8 +9,11 @@ from ..units import (
     CENTIMETROS_POR_UNIDAD, LADO_MAX_CM, LADO_PIEZA_MIN_CM, LADO_TABLERO_MIN_CM,
     margen_en_cm, margen_en_mm, medida_tablero_en_cm,
 )
+from .materials import MaterialSelect
 from .nombres import NombreLimitadoField
-from .numeros import CantidadEntradaField, DecimalEntradaField, ImporteEntradaField, MedidaEntradaField
+from .numeros import (
+    CantidadEntradaField, DecimalEntradaField, EspesorEntradaField, ImporteEntradaField, MedidaEntradaField,
+)
 from .piezas import NombrePiezaField
 
 from ..materiales import precio_material_valido
@@ -104,6 +108,8 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
         medidas = {campo: getattr(origen, campo) for campo in (
             'ancho_tablero', 'alto_tablero', 'unidad_medida', 'margen_corte',
         )}
+        medidas['espesor_mm'] = str(origen.espesor_mm) if origen.espesor_mm is not None else None
+        medidas['material_id'] = getattr(origen, 'material_id', None)
         return signing.dumps((usuario.pk, medidas), salt=cls._sal_origen)
 
     def clean_origen_medidas(self):
@@ -116,6 +122,8 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
             raise forms.ValidationError('Vuelve a cargar los datos de origen y reintenta.') from None
         if usuario_id != getattr(self.usuario, 'pk', None):
             raise forms.ValidationError('Vuelve a cargar los datos de origen y reintenta.')
+        if medidas.get('espesor_mm') is not None:
+            medidas['espesor_mm'] = Decimal(medidas['espesor_mm'])
         return SimpleNamespace(**medidas)
 
     medida_habitual = forms.ChoiceField(required=False,
@@ -178,6 +186,10 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
         help_text="Ingresa el alto del tablero"
     )
     
+    espesor_mm = EspesorEntradaField(
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej.: 11,1'}),
+    )
+
     permitir_rotacion = forms.BooleanField(
         label="Permitir rotación automática",
         required=False,
@@ -215,7 +227,7 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
         queryset=Material.objects.none(),  # Se actualizará en __init__
         required=False,
         empty_label="Seleccionar material (opcional)",
-        widget=forms.Select(attrs={
+        widget=MaterialSelect(attrs={
             'class': 'form-select',
             'id': 'material_select'
         }),
@@ -429,6 +441,14 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
         if 'unidad_medida' in datos:
             datos['unidad_medida'] = self.unidad_medidas
         material = datos.get('material')
+        if self.add_prefix('espesor_mm') not in self.data:
+            # Los envíos antiguos no pueden borrar el valor ya guardado.
+            origen = self.origen_tablero
+            if origen is not None and (self.add_prefix('material') not in self.data
+                    or getattr(origen, 'material_id', None) == getattr(material, 'pk', None)):
+                datos['espesor_mm'] = getattr(origen, 'espesor_mm', None)
+            else:
+                datos['espesor_mm'] = material.espesor_mm if material else None
         if material and 'precio_tablero' in datos and datos['precio_tablero'] is None:
             if precio_material_valido(material.precio):
                 datos['precio_tablero'] = material.precio

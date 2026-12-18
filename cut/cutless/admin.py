@@ -4,19 +4,33 @@ from django.db.models import Q
 
 from usuarios.views import es_admin
 
-from .forms.materials import MaterialAdminForm
+from .espesor import espesor_legible
+from .forms.materials import MaterialAdminForm, MaterialSelect
 from .forms.nombres import LIMITE_NOMBRE, NombreLimitadoField, NombreModeloMixin
-from .forms.numeros import ImporteDecimalField
+from .forms.numeros import EspesorEntradaField, ImporteDecimalField
 from .forms.piezas import texto_de_textarea, validar_nombres_piezas
 from .formato_clp import formatear_clp
 from .models import Optimizacion, Material
 from .pieces import FormatoPiezasInvalido, parsear_piezas_desde_texto, serializar_piezas
 
 
+@admin.display(description='Espesor', ordering='espesor_mm')
+def mostrar_espesor(obj):
+    return espesor_legible(obj.espesor_mm)
+
+
 class OptimizacionAdminForm(NombreModeloMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['piezas'].strip = False
+
+    def clean_espesor_mm(self):
+        if self.add_prefix('espesor_mm') in self.data:
+            return self.cleaned_data['espesor_mm']
+        material = self.cleaned_data.get('material')
+        if self.instance._state.adding or (material and material.pk != self.instance.material_id):
+            return material.espesor_mm if material else None
+        return self.instance.espesor_mm
 
     def clean_piezas(self):
         texto = self.cleaned_data['piezas']
@@ -41,7 +55,8 @@ class OptimizacionAdminForm(NombreModeloMixin, forms.ModelForm):
     class Meta:
         model = Optimizacion
         fields = '__all__'
-        field_classes = {'nombre': NombreLimitadoField}
+        field_classes = {'nombre': NombreLimitadoField, 'espesor_mm': EspesorEntradaField}
+        widgets = {'material': MaterialSelect}
         help_texts = {
             'piezas': 'Una pieza por línea (nombre,ancho,alto,cantidad) o el formato interno guardado. '
                       f'Cada nombre nuevo admite hasta {LIMITE_NOMBRE} caracteres.',
@@ -51,10 +66,13 @@ class OptimizacionAdminForm(NombreModeloMixin, forms.ModelForm):
 @admin.register(Optimizacion)
 class OptimizacionAdmin(admin.ModelAdmin):
     form = OptimizacionAdminForm
-    list_display = ('codigo', 'usuario', 'fecha', 'ancho_tablero', 'alto_tablero', 'aprovechamiento_total', 'costo_total_display')
+    list_display = ('codigo', 'usuario', 'fecha', 'ancho_tablero', 'alto_tablero', mostrar_espesor, 'aprovechamiento_total', 'costo_total_display')
     search_fields = ('usuario__username',)
     ordering = ('-fecha',)
     list_filter = ('fecha', 'aprovechamiento_total')
+
+    class Media:
+        js = ('cutless/js/espesor-material.js',)
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
         if db_field.name in ('precio_tablero', 'mano_obra'):
@@ -71,7 +89,7 @@ class OptimizacionAdmin(admin.ModelAdmin):
 @admin.register(Material)
 class MaterialAdmin(admin.ModelAdmin):
     form = MaterialAdminForm
-    list_display = ('nombre', 'ancho', 'alto', 'unidad_medida', 'precio_display', 'es_predefinido', 'usuario', 'fecha_creacion')
+    list_display = ('nombre', 'ancho', 'alto', 'unidad_medida', mostrar_espesor, 'precio_display', 'es_predefinido', 'usuario', 'fecha_creacion')
     search_fields = ('nombre', 'descripcion')
     list_filter = ('es_predefinido', 'unidad_medida', 'fecha_creacion')
     ordering = ('-es_predefinido', 'nombre')
