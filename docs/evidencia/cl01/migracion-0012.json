@@ -1,0 +1,174 @@
+{
+  "escenario": "Registros sintéticos creados con la aplicación en la revisión anterior a CL-01",
+  "revision_antes": "03f1a76ea01d1ea2fe3a046991ec1f857883fb51",
+  "revision_despues": "68ea51c7bf74a15a02abd1837c47a6725f2bb4a8",
+  "migracion": "0011_presupuesto_estado_emitido → 0012_espesor_materiales",
+  "motores": {
+    "SQLite 3.50.4": {
+      "sha256_antes": "475aabc3d0c52058b03417c7439c75f81e496293ca214a61b6b3b3fd4b701bbb",
+      "sha256_despues": "475aabc3d0c52058b03417c7439c75f81e496293ca214a61b6b3b3fd4b701bbb",
+      "tablas": {
+        "cutless_material": {
+          "filas": 1,
+          "sha256": "dcac21576847949c57df6aba117d66f38f9f0063a55e6c3f80d3a780873035b8"
+        },
+        "cutless_optimizacion": {
+          "filas": 2,
+          "sha256": "56032a6f5129d0fecde283cfde6c8f684cac85207af14e1839ccb14f21917a2d"
+        },
+        "cutless_plantilla": {
+          "filas": 1,
+          "sha256": "ce310aeb0f2d599292166e2630b5eff1fdf5411e9a5007f8e58c6e7ff68a5e1f"
+        },
+        "cutless_presupuesto": {
+          "filas": 3,
+          "sha256": "10b6be93eb8523b1c081a7f6c54752b7a13a7ea50de1a5859c415734cfdceea1"
+        },
+        "cutless_tablerooptimizacion": {
+          "filas": 4,
+          "sha256": "54125ef738925c2755c4d43629c9c3c5662df9c7811e745b56ac09431f524d98"
+        },
+        "cutless_contadoroptimizacion": {
+          "filas": 1,
+          "sha256": "87671d76eb1216fbafc2326d1bb36b021ae83a0747435d8fd08cd88644788321"
+        },
+        "cutless_presupuesto_optimizaciones": {
+          "filas": 6,
+          "sha256": "7f84844ce251e7f91cc543b23aa29e08f088a702cc70b45cd171daca7c487973"
+        }
+      },
+      "resultados_cd01_recuperados": [
+        {
+          "caso": "CD-01-R0",
+          "tableros": 2,
+          "uso_pct": 71.55,
+          "area_usada_cm2": 42600.0,
+          "desperdicio_cm2": 16936.0,
+          "costo_total_clp": "57251.00",
+          "sha256_resultado": "4bf4d1224b9b5ac2d7e108cadc1404935b127357e293870d31fa7c5aa7256187"
+        },
+        {
+          "caso": "CD-01-R1",
+          "tableros": 2,
+          "uso_pct": 71.55,
+          "area_usada_cm2": 42600.0,
+          "desperdicio_cm2": 16936.0,
+          "costo_total_clp": "57251.00",
+          "sha256_resultado": "4bf4d1224b9b5ac2d7e108cadc1404935b127357e293870d31fa7c5aa7256187"
+        }
+      ],
+      "presupuestos": [
+        {
+          "estado": "borrador",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "estado": "emitido",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "9b522b08283a38f1e026b58e45db07aee0253c6740f44e1a624d33d561adeca1"
+        },
+        {
+          "estado": "enviado",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      ],
+      "archivos": {
+        "optimizaciones/tableros/tablero-de-ensayo.png": "3c6066e9b71509a5245e34e3e754fa2755afb77374b3a2b9a46536159f9eeaad",
+        "pdfs/plan-de-ensayo.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e",
+        "presupuestos/cotizacion-emitida.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e",
+        "presupuestos/cotizacion-legada.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e"
+      }
+    },
+    "PostgreSQL 16.2": {
+      "sha256_antes": "fc3943b83dc5d9acbf7222242e644f48c9a9b18f690a6091deffd6ccb74b23e2",
+      "sha256_despues": "fc3943b83dc5d9acbf7222242e644f48c9a9b18f690a6091deffd6ccb74b23e2",
+      "tablas": {
+        "cutless_material": {
+          "filas": 1,
+          "sha256": "9cbb7abddf1d778868bfc01be3ea9de517900b6ef7e82dbbfc7af003629cc6e4"
+        },
+        "cutless_optimizacion": {
+          "filas": 2,
+          "sha256": "95d9d190eaa5e0da6e6642e4c5cd29ad4b62ae72baf13004efda5aa6b3d60450"
+        },
+        "cutless_plantilla": {
+          "filas": 1,
+          "sha256": "f0a916dfd15e4ba4eec05de281a00555a00c375ba08288e83be137522a86f9d6"
+        },
+        "cutless_presupuesto": {
+          "filas": 3,
+          "sha256": "076d78e685654c03aaec519c9506bc19bc15e723b0c3fc14199dcd3681823434"
+        },
+        "cutless_tablerooptimizacion": {
+          "filas": 4,
+          "sha256": "54125ef738925c2755c4d43629c9c3c5662df9c7811e745b56ac09431f524d98"
+        },
+        "cutless_contadoroptimizacion": {
+          "filas": 1,
+          "sha256": "87671d76eb1216fbafc2326d1bb36b021ae83a0747435d8fd08cd88644788321"
+        },
+        "cutless_presupuesto_optimizaciones": {
+          "filas": 6,
+          "sha256": "7f84844ce251e7f91cc543b23aa29e08f088a702cc70b45cd171daca7c487973"
+        }
+      },
+      "resultados_cd01_recuperados": [
+        {
+          "caso": "CD-01-R0",
+          "tableros": 2,
+          "uso_pct": 71.55,
+          "area_usada_cm2": 42600.0,
+          "desperdicio_cm2": 16936.0,
+          "costo_total_clp": "57251.00",
+          "sha256_resultado": "4bf4d1224b9b5ac2d7e108cadc1404935b127357e293870d31fa7c5aa7256187"
+        },
+        {
+          "caso": "CD-01-R1",
+          "tableros": 2,
+          "uso_pct": 71.55,
+          "area_usada_cm2": 42600.0,
+          "desperdicio_cm2": 16936.0,
+          "costo_total_clp": "57251.00",
+          "sha256_resultado": "4bf4d1224b9b5ac2d7e108cadc1404935b127357e293870d31fa7c5aa7256187"
+        }
+      ],
+      "presupuestos": [
+        {
+          "estado": "borrador",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        {
+          "estado": "emitido",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "9b522b08283a38f1e026b58e45db07aee0253c6740f44e1a624d33d561adeca1"
+        },
+        {
+          "estado": "enviado",
+          "total_guardado_clp": "123251.50",
+          "total_vigente_clp": "123251.50",
+          "tableros": 4,
+          "sha256_detalle_emitido": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      ],
+      "archivos": {
+        "optimizaciones/tableros/tablero-de-ensayo.png": "3c6066e9b71509a5245e34e3e754fa2755afb77374b3a2b9a46536159f9eeaad",
+        "pdfs/plan-de-ensayo.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e",
+        "presupuestos/cotizacion-emitida.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e",
+        "presupuestos/cotizacion-legada.pdf": "b0f11a4926c364ca6046fe65f77ff9b1191ea737f1e128c58d48b46ee1797f9e"
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from django.utils.functional import cached_property
 from .direcciones import NOMBRES_PAISES
+from .espesor import ESPESOR_MAX_MM, campo_espesor_mm
 from .units import UNIDADES_CHOICES as OPCIONES_UNIDAD
 
 class Material(models.Model):
@@ -27,6 +28,7 @@ class Material(models.Model):
     nombre = models.CharField(max_length=100, help_text="Nombre del material (ej: MDF 18mm, Contrachapado)")
     ancho = models.FloatField(help_text="Ancho del tablero en cm")
     alto = models.FloatField(help_text="Alto del tablero en cm")
+    espesor_mm = campo_espesor_mm()
     unidad_medida = models.CharField(
         max_length=2, 
         choices=UNIDADES_CHOICES, 
@@ -52,6 +54,12 @@ class Material(models.Model):
         verbose_name = "Material"
         verbose_name_plural = "Materiales"
         ordering = ['-es_predefinido', 'nombre']
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(espesor_mm__gt=0, espesor_mm__lte=ESPESOR_MAX_MM),
+                name='material_espesor_mm_positivo',
+            ),
+        ]
     
     def __str__(self):
         return f"{self.nombre} ({self.ancho}×{self.alto} {self.get_unidad_medida_display()})"
@@ -146,6 +154,7 @@ class Optimizacion(models.Model):
     fecha = models.DateTimeField(auto_now_add=True)
     ancho_tablero = models.FloatField()  # Siempre guardado en cm (permite decimales)
     alto_tablero = models.FloatField()  # Siempre guardado en cm (permite decimales)
+    espesor_mm = campo_espesor_mm()
     unidad_medida = models.CharField(max_length=2, choices=UNIDADES_CHOICES, default='cm', 
                                      help_text="Unidad de medida usada por el usuario")
     piezas = models.TextField(help_text="Listado de piezas en formato ancho,alto,cantidad")
@@ -250,6 +259,10 @@ class Optimizacion(models.Model):
         constraints = [
             models.UniqueConstraint(fields=['usuario', 'correlativo'], name='opt_correlativo_usuario_unico'),
             models.CheckConstraint(condition=Q(correlativo__gt=0), name='opt_correlativo_positivo'),
+            models.CheckConstraint(
+                condition=Q(espesor_mm__gt=0, espesor_mm__lte=ESPESOR_MAX_MM),
+                name='opt_espesor_mm_positivo',
+            ),
         ]
 
     def save(self, *, force_insert=False, force_update=False, using=None, update_fields=None):
@@ -573,7 +586,8 @@ class Presupuesto(models.Model):
                   'unidad_medida', 'aprovechamiento_total', 'num_tableros', 'piezas')
         lineas = [
             {**{campo: getattr(opt, campo) for campo in campos},
-             'material': opt.material.nombre if opt.material else None}
+             'material': opt.material.nombre if opt.material else None,
+             'espesor_mm': str(opt.espesor_mm) if opt.espesor_mm is not None else None}
             for opt in optimizaciones
         ]
         self.detalle_emitido = {
@@ -637,6 +651,7 @@ class Plantilla(models.Model):
     )
     ancho_tablero = models.FloatField(help_text="Ancho del tablero en cm")
     alto_tablero = models.FloatField(help_text="Alto del tablero en cm")
+    espesor_mm = campo_espesor_mm()
     unidad_medida = models.CharField(
         max_length=2,
         choices=Material.UNIDADES_CHOICES,
@@ -658,6 +673,12 @@ class Plantilla(models.Model):
         verbose_name_plural = "Plantillas"
         ordering = ['-es_predefinida', 'categoria', 'nombre']
         unique_together = [['usuario', 'nombre']]  # Un usuario no puede tener dos plantillas con el mismo nombre
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(espesor_mm__gt=0, espesor_mm__lte=ESPESOR_MAX_MM),
+                name='plantilla_espesor_mm_positivo',
+            ),
+        ]
     
     def __str__(self):
         return self.nombre

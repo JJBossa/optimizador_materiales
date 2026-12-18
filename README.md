@@ -129,6 +129,7 @@ El margen se introduce en milímetros: 0 permite corte sin separación; el valor
 
 Todo cambio técnico, corrección de seguridad, nueva funcionalidad u optimización debe quedar documentado en Markdown dentro de `docs/`, conforme a las convenciones del repositorio.
 
+- [CL-01 · Espesor de materiales y validación de la migración](docs/CL_01_ESPESOR_MATERIALES.md)
 - [Registro de cambios de noviembre de 2026](docs/REGISTRO_CAMBIOS_NOVIEMBRE_2026.md)
 - [Auditoría integral de CutLess](docs/AUDITORIA_INTEGRAL_CUTLESS.md)
 - [Recuperación de contraseñas con Brevo y Cloudflare Queues](docs/RECUPERACION_PASSWORD_BREVO.md)

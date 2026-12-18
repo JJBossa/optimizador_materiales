@@ -3,16 +3,29 @@ from decimal import Decimal
 
 from django import forms
 
+from ..espesor import espesor_para_entrada
 from ..formatos_numericos import AYUDA_DECIMAL
 from ..materiales import dimension_material_valida, precio_material_valido, validar_precio_material
 from ..models import Material
 from ..units import convertir_a_cm, convertir_desde_cm
 from .descripciones import DescripcionLimitadaField, DescripcionModeloMixin, TextoLimitadoTextarea
 from .nombres import NombreLimitadoField, NombreModeloMixin
-from .numeros import DecimalEntradaField, ImporteEntradaField
+from .numeros import DecimalEntradaField, EspesorEntradaField, ImporteEntradaField
 
 _AYUDA_DECIMAL = AYUDA_DECIMAL
 _AYUDA_DIMENSION = f'{_AYUDA_DECIMAL} Para tres decimales ambiguos, añade un cero final (ej.: 12,3450).'
+
+
+class MaterialSelect(forms.Select):
+    def __init__(self, attrs=None, choices=()):
+        super().__init__(attrs={**(attrs or {}), 'data-espesor-material': True}, choices=choices)
+
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        opcion = super().create_option(name, value, label, selected, index, subindex, attrs)
+        material = getattr(value, 'instance', None)
+        if material is not None and material.espesor_mm is not None:
+            opcion['attrs']['data-espesor-mm'] = espesor_para_entrada(material.espesor_mm)
+        return opcion
 
 
 class MaterialBaseForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelForm):
@@ -23,10 +36,11 @@ class MaterialBaseForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelFor
 
     class Meta:
         model = Material
-        fields = ('nombre', 'ancho', 'alto', 'unidad_medida', 'precio', 'descripcion')
+        fields = ('nombre', 'ancho', 'alto', 'unidad_medida', 'espesor_mm', 'precio', 'descripcion')
         field_classes = {
             'nombre': NombreLimitadoField, 'descripcion': DescripcionLimitadaField,
             'ancho': DecimalEntradaField, 'alto': DecimalEntradaField, 'precio': ImporteEntradaField,
+            'espesor_mm': EspesorEntradaField,
         }
         help_texts = {
             'ancho': _AYUDA_DIMENSION,
@@ -88,12 +102,19 @@ class MaterialBaseForm(DescripcionModeloMixin, NombreModeloMixin, forms.ModelFor
                 self.add_error('precio', error)
         return datos
 
+    def clean_espesor_mm(self):
+        if self.add_prefix('espesor_mm') not in self.data:
+            return self.instance.espesor_mm
+        return self.cleaned_data['espesor_mm']
+
     def campos_actualizacion(self):
         campos = set(self.changed_data).difference(self.medidas)
         campos.update(
             campo for campo, original in self.medidas_originales.items()
             if self.cleaned_data[campo] != original
         )
+        if self.add_prefix('espesor_mm') not in self.data:
+            campos.discard('espesor_mm')
         campos.add('fecha_actualizacion')
         return campos
 
@@ -112,6 +133,7 @@ class MaterialForm(MaterialBaseForm):
             'unidad_medida': forms.Select(attrs={
                 'class': 'form-select'
             }),
+            'espesor_mm': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej.: 11,1'}),
             'precio': forms.TextInput(attrs={
                 'class': 'form-control', 'title': _AYUDA_DECIMAL, 'placeholder': 'Opcional',
             }),
@@ -137,7 +159,7 @@ class MaterialAdminForm(MaterialBaseForm):
     medidas_en_cm = True
 
     class Meta(MaterialBaseForm.Meta):
-        fields = ('usuario', 'nombre', 'ancho', 'alto', 'unidad_medida', 'precio', 'es_predefinido', 'descripcion')
+        fields = ('usuario', 'nombre', 'ancho', 'alto', 'unidad_medida', 'espesor_mm', 'precio', 'es_predefinido', 'descripcion')
         widgets = {'descripcion': TextoLimitadoTextarea(attrs={'class': 'vLargeTextField'})}
         labels = {'ancho': 'Ancho (cm)', 'alto': 'Alto (cm)', 'unidad_medida': 'Unidad de presentación'}
         help_texts = {

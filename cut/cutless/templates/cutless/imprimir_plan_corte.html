@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    {% load l10n %}
+    {% load espesor l10n %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plan de Corte {{ optimizacion.etiqueta }}</title>
@@ -34,6 +34,7 @@
             <div class="tablero-imagen-container">
                 <div class="tablero-imagen">
                     <h2>Tablero {{ item.numero }} de {{ num_tableros }}</h2>
+                    <p>Espesor: {{ optimizacion.espesor_mm|espesor_legible }}</p>
                     {% include 'cutless/includes/board-drawing.html' %}
                     <table><thead><tr><th>Referencia</th><th>Pieza</th><th>Medidas ({{ unidad_medida }})</th><th>Cantidad</th></tr></thead><tbody>
                     {% for pieza in item.catalogo %}<tr><td>P{{ pieza.numero }}</td><td>{{ pieza.nombre }}</td><td>{{ pieza.ancho }} × {{ pieza.alto }}</td><td>{{ pieza.cantidad }}</td></tr>{% endfor %}

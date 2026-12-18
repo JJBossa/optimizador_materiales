@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load static l10n %}
+{% load espesor static l10n %}
 
 {% block body_class %}review-page result-page{% endblock %}
 
@@ -25,6 +25,7 @@ try {
     <div class="page-header__text">
       <h1 class="page-title">Resultado del plan de corte</h1>
       <p class="text-muted mb-0">{{ optimizacion.etiqueta }}</p>
+      <p class="text-muted mb-0">Espesor: {{ optimizacion.espesor_mm|espesor_legible }}</p>
     </div>
     <div class="page-header__actions">
       <a href="{% url 'cutless:renombrar_optimizacion' optimizacion.id %}" class="btn btn-secondary" data-action="secondary" data-icon="edit">{% if optimizacion.nombre %}Cambiar nombre{% else %}Nombrar trabajo{% endif %}</a>

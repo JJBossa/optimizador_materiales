@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load static initial_assets %}
+{% load espesor static initial_assets %}
 
 {% block body_class %}review-page history-page{% endblock %}
 
@@ -179,6 +179,7 @@
                 <strong>Fecha:</strong> {{ optimizacion.fecha|date:"d/m/Y" }}<br>
                 <strong>Hora:</strong> {{ optimizacion.fecha|date:"H:i" }} <span class="text-annotation">(Chile)</span><br>
                 <strong>Tablero:</strong> {{ item.ancho_mostrar }} × {{ item.alto_mostrar }} {{ item.unidad_medida }}<br>
+                <strong>Espesor:</strong> {{ optimizacion.espesor_mm|espesor_legible }}<br>
                 <strong>Aprovechamiento:</strong>
                 <span class="badge
                      {% if optimizacion.aprovechamiento_total < 30 %}bg-danger

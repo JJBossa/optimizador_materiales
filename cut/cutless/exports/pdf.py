@@ -10,6 +10,7 @@ from reportlab.pdfgen import canvas
 
 from django.conf import settings
 
+from ..espesor import espesor_legible
 from ..packing import normalizar_info_desperdicio
 from ..render import _info_desperdicio_desde_optimizacion
 from ..pieces import parsear_piezas_desde_texto
@@ -68,17 +69,18 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     simbolo = obtener_simbolo_unidad(unidad)
     
     c.drawString(2.5*cm, height - 160, f"• Dimensiones del tablero: {ancho_mostrar} × {alto_mostrar} {simbolo}")
-    c.drawString(2.5*cm, height - 175, f"• Tableros generados: {len(imagenes_base64)}")
+    c.drawString(2.5*cm, height - 175, f"• Espesor: {espesor_legible(optimizacion.espesor_mm)}")
+    c.drawString(2.5*cm, height - 190, f"• Tableros generados: {len(imagenes_base64)}")
     
     c.setFont("Helvetica-Bold", 12)
     c.setFillColorRGB(0, 0.5, 0)
-    c.drawString(2.5*cm, height - 195, f"• Aprovechamiento: {optimizacion.aprovechamiento_total:.2f}%")
+    c.drawString(2.5*cm, height - 210, f"• Aprovechamiento: {optimizacion.aprovechamiento_total:.2f}%")
     c.setFillColorRGB(0, 0, 0)
     
     # Información de costos (si existe)
     costo_total = optimizacion.get_costo_total()
     if costo_total or optimizacion.precio_tablero or optimizacion.mano_obra:
-        y_pos_costo = height - 220
+        y_pos_costo = height - 235
         c.setFont("Helvetica-Bold", 12)
         c.setFillColorRGB(0, 0.5, 0.8)
         c.drawString(2*cm, y_pos_costo, "Información de Costos:")
@@ -112,7 +114,7 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
         # Ajustar posición inicial de piezas
         height_piezas = y_pos_costo - 10
     else:
-        height_piezas = height - 225
+        height_piezas = height - 240
 
     # Encabezado de lista de piezas
     # Tabla de piezas detallada
@@ -351,6 +353,8 @@ def generar_pdf_presupuesto(presupuesto, archivo_salida=None):
         alto = convertir_desde_cm(optimizacion.alto_tablero, unidad)
         parrafo(optimizacion.etiqueta, 'Heading3')
         parrafo(f'Dimensiones: {ancho:g} × {alto:g} {simbolo} · Tableros: {optimizacion.num_tableros or 0}')
+        if not presupuesto.es_historico and hasattr(optimizacion, 'espesor_mm'):
+            parrafo(f'Espesor: {espesor_legible(optimizacion.espesor_mm)}')
         parrafo(f'Aprovechamiento: {optimizacion.aprovechamiento_total:.2f}%')
         if optimizacion.material:
             parrafo(f'Material: {optimizacion.material.nombre}')

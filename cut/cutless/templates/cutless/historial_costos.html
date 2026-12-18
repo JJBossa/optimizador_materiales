@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load static moneda %}
+{% load espesor static moneda %}
 
 {% block body_class %}analysis-page costs-page{% endblock %}
 
@@ -181,6 +181,7 @@
             </td>
             <td role="cell"><span class="mobile-table-label" aria-hidden="true">Dimensiones</span>
               <div>{{ item.optimizacion.ancho_tablero }} × {{ item.optimizacion.alto_tablero }} cm</div>
+              <small>Espesor: {{ item.optimizacion.espesor_mm|espesor_legible }}</small><br>
               {% if item.optimizacion.unidad_medida != 'cm' %}
               <small class="material-info">{{ item.optimizacion.get_unidad_medida_display }}</small>
               {% endif %}
