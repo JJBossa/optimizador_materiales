@@ -5,16 +5,22 @@ import textwrap
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
+from PIL import Image, ImageDraw, ImageFont
+from PIL.PngImagePlugin import PngInfo
 
+from ..espesor import espesor_legible, espesor_valor
 from ..services.board_presentation import preparar_plano_horizontal
 from ..units import convertir_desde_cm
 
 
-def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None, nombre=None):
+def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None, nombre=None, *, espesor_mm=None):
     plano = preparar_plano_horizontal(vista, unidad, margen)
     catalogo = vista['catalogo']
+    espesor = espesor_valor(espesor_mm)
+    nota_espesor = f'Espesor de tablero: {espesor_legible(espesor_mm)}'
     # Altura por contenido: la tabla crece sin reducir la letra del plano.
-    rows = [max(1, len(textwrap.wrap(p['nombre'], 32))) for p in catalogo]
+    nombres = [textwrap.wrap(p['nombre'], 27) for p in catalogo]
+    rows = [max(1, len(lineas)) for lineas in nombres]
     table_height = .45 + sum(.34 * lines for lines in rows)
     board_height = 12 * plano['alto'] / plano['ancho'] + .8
     name_lines = textwrap.wrap(nombre or "", 72)
@@ -30,6 +36,7 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
              f"Aprovechamiento: {info.get('porcentaje_uso', 0):.2f}% · "
              f"Piezas: {info.get('num_piezas', 0)} · "
              f"Desperdicio: {info.get('desperdicio', 0):.2f} cm²", fontsize=11)
+    fig.text(.955, 1-(.65+name_height)/height, nota_espesor, ha='right', fontsize=11, weight='bold')
     ax = fig.add_axes([.065, (table_height+.7)/height, .9, board_height/height])
     ax.set_aspect('equal')
     ax.set_xlim(plano['origen'], plano['ancho']+plano['pad']*.3)
@@ -65,13 +72,13 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
         text.set_clip_path(patch)
     table_ax = fig.add_axes([.055, .3/height, .9, table_height/height])
     table_ax.axis('off')
-    cells = [[str(i), '\n'.join(textwrap.wrap(p['nombre'], 32)),
+    cells = [[str(i), '\n'.join(lineas),
               f"{convertir_desde_cm(p['ancho'], unidad):g} × {convertir_desde_cm(p['alto'], unidad):g}",
-              str(p['cantidad']), f"{p['ancho']*p['alto']*p['cantidad']/10000:.3f}", f"P{p['numero']}"]
-             for i, p in enumerate(catalogo, 1)]
+              espesor, str(p['cantidad']), f"{p['ancho']*p['alto']*p['cantidad']/10000:.3f}", f"P{p['numero']}"]
+             for i, (p, lineas) in enumerate(zip(catalogo, nombres), 1)]
     table = table_ax.table(cellText=cells,
-        colLabels=['#', 'Nombre de la pieza', f'Medidas ({unidad})', 'Cantidad', 'Área (m²)', 'Referencia'],
-        colWidths=[.05, .36, .23, .11, .12, .13], cellLoc='left', bbox=[0, 0, 1, 1])
+        colLabels=['#', 'Nombre de la pieza', f'Medidas ({unidad})', 'Espesor (mm)', 'Cantidad', 'Área (m²)', 'Referencia'],
+        colWidths=[.04, .28, .21, .13, .10, .11, .13], cellLoc='left', bbox=[0, 0, 1, 1])
     table.auto_set_font_size(False); table.set_fontsize(10)
     for (row, col), cell in table.get_celld().items():
         cell.set_edgecolor('#B7B8AB'); cell.set_linewidth(.4)
@@ -79,9 +86,27 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
             cell.set_facecolor('#F4F3EE'); cell.set_text_props(weight='bold')
         else:
             cell.set_height(.34 * rows[row-1]/table_height)
-            if col == 5: cell.set_facecolor(catalogo[row-1]['color'])
+            if col == 6: cell.set_facecolor(catalogo[row-1]['color'])
     table_ax.set_title('Detalle de piezas', loc='left', fontsize=13, weight='bold', pad=12)
     buffer = io.BytesIO()
-    fig.savefig(buffer, format='png', dpi=180)
+    fig.savefig(buffer, format='png', dpi=180, metadata={'Description': nota_espesor})
+    buffer.seek(0)
+    return buffer
+
+
+def anotar_png_historico(imagen, espesor_mm):
+    """Añade una cabecera a la descarga, conservando los píxeles del plano guardado."""
+    nota_espesor = f'Espesor de tablero: {espesor_legible(espesor_mm)}'
+    altura_cabecera = 44
+    fuente = ImageFont.load_default(size=18)
+    ancho_texto = fuente.getlength(nota_espesor)
+    with Image.open(imagen) as original:
+        salida = Image.new('RGBA', (max(original.width, int(ancho_texto) + 32), original.height + altura_cabecera), 'white')
+        salida.paste(original.convert('RGBA'), (0, altura_cabecera))
+    ImageDraw.Draw(salida).text((16, altura_cabecera / 2), nota_espesor, anchor='lm', fill='#1C1008', font=fuente)
+    metadatos = PngInfo()
+    metadatos.add_text('Description', nota_espesor)
+    buffer = io.BytesIO()
+    salida.save(buffer, format='PNG', pnginfo=metadatos)
     buffer.seek(0)
     return buffer

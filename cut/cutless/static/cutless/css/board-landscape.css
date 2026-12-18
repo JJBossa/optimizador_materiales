@@ -9,7 +9,16 @@ body:is(.result-page,.history-page) .cut-layout .board-open { width:100%; border
 body:is(.result-page,.history-page) .cut-layout .board-open > .board-drawing { display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto; }
 body:is(.result-page,.history-page) .cut-layout .board-data { padding:0; max-height:none; overflow:visible; border:0; }
 .board-dimensions { fill:currentColor; color:var(--cl-text-primary); }
-.cut-pieces .board-pieces { min-width:560px; }
+.board-thickness {
+  color:var(--cl-text-primary);
+  font:500 .95rem/1.5 var(--cl-font-body);
+  letter-spacing:normal;
+  text-transform:none;
+}
+.board-open > .board-thickness, :is(#board-viewer-thickness,#history-board-thickness) { margin:0 0 12px; }
+.board-open > .board-thickness { display:block; text-align:left; }
+.board-thickness strong { margin-inline-start:.3em; font-weight:700; }
+.cut-pieces .board-pieces { min-width:630px; }
 body:is(.result-page,.history-page) .cut-pieces .board-pieces td, body:is(.result-page,.history-page) .cut-pieces .board-pieces th { padding:12px 10px; font-size:1rem; }
 body:is(.result-page,.history-page) .cut-pieces .board-pieces td span.board-color { display:inline-block; margin-right:8px; vertical-align:middle; }
 .cut-pieces .board-note { margin:16px; }
@@ -21,6 +30,7 @@ body:is(.result-page,.history-page) .cut-pieces .board-pieces td span.board-colo
 .donut-value { stroke:var(--cl-blue); }
 .cut-key-data { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; gap:12px; }
 .cut-key-data > div { border:1px solid var(--cl-border); border-radius:8px; padding:12px; min-width:0; }
+.cut-key-data > div:nth-child(-n+2) { display:flex; flex-direction:column; justify-content:space-between; }
 .cut-key-data dt { font-size:.9rem; font-weight:500; line-height:1.4; }
 .cut-key-data dt span { margin-right:4px; }
 .cut-key-data dd { font-size:1.15rem; font-weight:600; margin:6px 0 0; }

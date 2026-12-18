@@ -14,6 +14,7 @@
   const position = document.getElementById('history-board-position');
   const pieces = document.getElementById('history-board-pieces');
   const details = document.getElementById('history-board-data');
+  const thickness = document.getElementById('history-board-thickness');
   const recovery = document.getElementById('history-board-recovery');
   const login = document.getElementById('history-board-login');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,6 +33,7 @@
   }
   function loading() {
     element.classList.remove('history-legacy');
+    thickness.hidden = true;
     recovery.hidden = true; login.hidden = true;
     status.setAttribute('role', 'status');
     status.textContent = `Cargando tablero ${index + 1}…`;
@@ -103,6 +105,7 @@
       total = result.total;
       const documentPanel = new DOMParser().parseFromString(result.html, 'text/html');
       const svg = documentPanel.querySelector('svg.board-drawing');
+      const measure = documentPanel.querySelector('.board-thickness');
       const table = documentPanel.querySelector('.cut-pieces');
       const summary = documentPanel.querySelector('.board-data');
       const sections = summary ? Array.from(summary.children) : [];
@@ -117,6 +120,10 @@
         viewport.setAttribute('aria-busy', 'false'); controls(false);
         if (image.complete) paint(true);
       } else throw new Error('carga');
+      if (measure) {
+        thickness.replaceChildren(...measure.childNodes);
+        thickness.hidden = false;
+      }
       position.textContent = `Tablero ${index + 1} de ${total}`;
       // Ceder un pintado al dibujo antes de insertar el resumen y las tablas.
       await frame(); if (!current()) return;

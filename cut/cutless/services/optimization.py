@@ -209,7 +209,7 @@ def obtener_resultado_optimizacion(optimizacion, numero_lista=None, persistir_si
             for tb in info['info_tableros']:
                 buffer = generar_png_tablero(tb['vista_web'], optimizacion.unidad_medida or 'cm',
                     optimizacion.margen_corte, tb['numero'], len(info['info_tableros']), tb,
-                    codigo=optimizacion.codigo, nombre=optimizacion.nombre)
+                    codigo=optimizacion.codigo, nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
                 imagenes.append(base64.b64encode(buffer.getvalue()).decode('ascii'))
                 buffer.close()
             return imagenes, optimizacion.aprovechamiento_total, info
@@ -343,6 +343,8 @@ def respuesta_pdf_optimizacion(optimizacion, numero_lista=None):
 
 def respuesta_png_tablero(optimizacion, tablero_num, numero_lista=None):
     """Exporta el plano actual, compartido por todas las rutas de descarga PNG."""
+    from ..exports.board_png import anotar_png_historico, generar_png_tablero
+
     nombre = nombre_descarga_png_tablero(numero_lista, optimizacion, tablero_num)
     imagenes, _, info = obtener_resultado_optimizacion(
         optimizacion, numero_lista=numero_lista, persistir_si_falta=False, generar_imagenes=False,
@@ -352,12 +354,12 @@ def respuesta_png_tablero(optimizacion, tablero_num, numero_lista=None):
     datos = next((tb for tb in info['info_tableros'] if tb['numero'] == tablero_num), {})
     vista = datos.get('vista_web')
     if vista:
-        from ..exports.board_png import generar_png_tablero
         buffer = generar_png_tablero(vista, optimizacion.unidad_medida or 'cm',
-            optimizacion.margen_corte, tablero_num, len(imagenes), datos, codigo=optimizacion.codigo, nombre=optimizacion.nombre)
+            optimizacion.margen_corte, tablero_num, len(imagenes), datos, codigo=optimizacion.codigo,
+            nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
     else:
-        # Un registro histórico sin coordenadas solo permite recuperar su imagen.
-        buffer = io.BytesIO(base64.b64decode(imagenes[tablero_num-1]))
+        imagen = io.BytesIO(base64.b64decode(imagenes[tablero_num-1]))
+        buffer = anotar_png_historico(imagen, optimizacion.espesor_mm)
     return FileResponse(buffer, as_attachment=True, filename=nombre, content_type='image/png')
 
 

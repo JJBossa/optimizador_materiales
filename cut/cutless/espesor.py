@@ -23,7 +23,12 @@ def espesor_para_entrada(valor):
     return format(valor.normalize(), 'f').replace('.', ',')
 
 
-def espesor_legible(valor):
+def espesor_valor(valor):
     if valor in (None, ''):
         return 'No especificado'
-    return f'{espesor_para_entrada(Decimal(valor))} mm'
+    return espesor_para_entrada(Decimal(valor))
+
+
+def espesor_legible(valor):
+    texto = espesor_valor(valor)
+    return texto if valor in (None, '') else f'{texto} mm'

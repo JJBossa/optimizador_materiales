@@ -1,9 +1,12 @@
 """Plano vectorial horizontal compartido con la presentación web, sin recalcular cortes."""
 from reportlab.lib.colors import HexColor
+
+from cutless.espesor import espesor_legible, espesor_valor
 from cutless.services.board_presentation import preparar_plano_horizontal
+from cutless.units import convertir_desde_cm
 
 
-def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info=None, codigo=None, nombre=None):
+def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info=None, codigo=None, nombre=None, *, espesor_mm=None):
     plano = preparar_plano_horizontal(vista, unidad, margen)
     c.setFillColor(HexColor('#1C1008'))
     c.setFont('Helvetica-Bold', 16)
@@ -18,6 +21,8 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
     if info:
         c.setFont('Helvetica', 10)
         c.drawString(40, height-65-extra, f"Aprovechamiento: {info.get('porcentaje_uso', 0):.2f}% · Piezas: {info.get('num_piezas', 0)} · Desperdicio: {info.get('desperdicio', 0):.2f} cm²")
+    c.setFont('Helvetica-Bold', 10)
+    c.drawRightString(width-40, height-65-extra, f'Espesor de tablero: {espesor_legible(espesor_mm)}')
     scale = min((width - 100) / plano['ancho'], (height * .44) / plano['alto'])
     left = (width - plano['ancho'] * scale) / 2
     top = height - 100 - extra
@@ -72,8 +77,9 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
     c.setFont('Helvetica-Bold', 12)
     c.drawString(40, y, 'Detalle de piezas')
     y -= 24
-    columns = [40, 78, 260, 390, 460]
-    headers = ['Ref.', 'Nombre', f'Medidas ({unidad})', 'Cantidad', 'Área (m²)']
+    columns = [40, 78, 237, 345, 440, 509]
+    headers = ['Ref.', 'Nombre', f'Medidas ({unidad})', 'Espesor (mm)', 'Cantidad', 'Área (m²)']
+    espesor = espesor_valor(espesor_mm)
     def encabezado(y):
         c.setFillColor(HexColor('#1C1008')); c.setFont('Helvetica-Bold', 10)
         for x, text in zip(columns, headers): c.drawString(x, y, text)
@@ -85,11 +91,10 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
             encabezado(y); y -= 25
         c.setFillColor(HexColor(pieza['color'])); c.rect(40, y-2, 9, 9, fill=1, stroke=0)
         c.setFillColor(HexColor('#1C1008')); c.setFont('Helvetica', 10)
-        from cutless.units import convertir_desde_cm
         values = [f"P{pieza['numero']}", pieza['nombre'],
                   f"{convertir_desde_cm(pieza['ancho'], unidad):g} × {convertir_desde_cm(pieza['alto'], unidad):g}",
-                  str(pieza['cantidad']), f"{pieza['ancho']*pieza['alto']*pieza['cantidad']/10000:.3f}"]
-        for x, text, limit in zip(columns, values, [30, 170, 120, 60, 80]):
+                  espesor, str(pieza['cantidad']), f"{pieza['ancho']*pieza['alto']*pieza['cantidad']/10000:.3f}"]
+        for x, text, limit in zip(columns, values, [25, 148, 102, 89, 63, 63]):
             while c.stringWidth(text, 'Helvetica', 10) > limit and len(text) > 1:
                 text = text[:-2] + '…'
             c.drawString(x+(12 if x == 40 else 0), y, text)

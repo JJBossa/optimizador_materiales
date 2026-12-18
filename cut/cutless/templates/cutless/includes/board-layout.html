@@ -1,9 +1,11 @@
-{% load l10n %}
+{% load espesor medidas l10n %}
+{% with espesor=optimizacion.espesor_mm %}
 <div class="cut-layout">
   <div class="cut-main">
     <section class="card cut-drawing-card" data-result-stage="drawing"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='drawing' %}</div>
       <div class="card-header"><h2>Distribución del tablero</h2><a href="{% url 'cutless:descargar_png_tablero' optimizacion.id item.numero %}" class="btn btn-secondary" data-descarga="png" data-action="secondary" data-icon="image">Descargar PNG</a></div>
-      <button type="button" class="board-open" data-open-board="{{ item.numero }}" aria-label="Abrir visor del tablero {{ item.numero }}">
+      <button type="button" class="board-open" data-open-board="{{ item.numero }}" aria-label="Abrir visor del tablero {{ item.numero }}" aria-describedby="board-thickness-{{ item.numero }}">
+        <span class="board-thickness" id="board-thickness-{{ item.numero }}">Espesor de tablero <strong>{{ espesor|espesor_legible }}</strong></span>
         {% include 'cutless/includes/board-drawing.html' %}
         <span>Abrir visor del tablero</span>
       </button>
@@ -11,12 +13,12 @@
     <section class="card cut-pieces" data-result-stage="pieces"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='pieces' %}</div>
       <h2 class="card-header">Detalle de piezas</h2>
       {% if item.catalogo %}
-      <div class="table-responsive"><table role="table" class="table board-pieces mb-0 mobile-table-cards"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">#</th><th role="columnheader" scope="col">Nombre de la pieza</th><th role="columnheader" scope="col">Medidas ({{ unidad_medida }})</th><th role="columnheader" scope="col">Cantidad</th><th role="columnheader" scope="col">Área (m²)</th><th role="columnheader" scope="col">Referencia</th></tr></thead><tbody role="rowgroup">
-        {% for pieza in item.catalogo %}<tr role="row"><td role="cell"><span class="mobile-table-label" aria-hidden="true">N.º</span>{{ forloop.counter }}</td><td role="cell" class="mobile-table-wide"><span class="mobile-table-label" aria-hidden="true">Nombre de la pieza</span><span class="board-color" style="background-color:{{ pieza.color }}" aria-hidden="true"></span><strong>{{ pieza.nombre }}</strong></td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Medidas ({{ unidad_medida }})</span>{{ pieza.ancho|floatformat:"-6" }} × {{ pieza.alto|floatformat:"-6" }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Cantidad</span>{{ pieza.cantidad }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Área (m²)</span>{{ pieza.area_m2|floatformat:3 }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Referencia</span>P{{ pieza.numero }}</td></tr>{% endfor %}
+      <div class="table-responsive"><table role="table" class="table board-pieces mb-0 mobile-table-cards"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">#</th><th role="columnheader" scope="col">Nombre de la pieza</th><th role="columnheader" scope="col">Medidas ({{ unidad_medida }})</th><th role="columnheader" scope="col">Espesor (mm)</th><th role="columnheader" scope="col">Cantidad</th><th role="columnheader" scope="col">Área (m²)</th><th role="columnheader" scope="col">Referencia</th></tr></thead><tbody role="rowgroup">
+        {% for pieza in item.catalogo %}<tr role="row"><td role="cell"><span class="mobile-table-label" aria-hidden="true">N.º</span>{{ forloop.counter }}</td><td role="cell" class="mobile-table-wide"><span class="mobile-table-label" aria-hidden="true">Nombre de la pieza</span><span class="board-color" style="background-color:{{ pieza.color }}" aria-hidden="true"></span><strong>{{ pieza.nombre }}</strong></td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Medidas ({{ unidad_medida }})</span>{{ pieza.ancho|medida_legible }} × {{ pieza.alto|medida_legible }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Espesor (mm)</span>{{ espesor|espesor_valor }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Cantidad</span>{{ pieza.cantidad }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Área (m²)</span>{{ pieza.area_m2|floatformat:3 }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Referencia</span>P{{ pieza.numero }}</td></tr>{% endfor %}
       </tbody></table></div>
       <p class="board-note">Área total de cada tipo en este tablero. Las medidas conservan la orientación solicitada.</p>
       {% else %}
-      <div class="table-responsive"><table role="table" class="table mobile-table-cards"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pieza solicitada</th><th role="columnheader" scope="col">Medidas ({{ unidad_medida }})</th><th role="columnheader" scope="col">Cantidad total</th></tr></thead><tbody role="rowgroup">{% for pieza in piezas_con_nombre %}<tr role="row"><td role="cell" class="mobile-table-wide"><span class="mobile-table-label" aria-hidden="true">Pieza solicitada</span>{{ pieza.nombre }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Medidas ({{ unidad_medida }})</span>{{ pieza.ancho }} × {{ pieza.alto }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Cantidad total</span>{{ pieza.cantidad }}</td></tr>{% endfor %}</tbody></table></div>
+      <div class="table-responsive"><table role="table" class="table mobile-table-cards"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pieza solicitada</th><th role="columnheader" scope="col">Medidas ({{ unidad_medida }})</th><th role="columnheader" scope="col">Espesor (mm)</th><th role="columnheader" scope="col">Cantidad total</th></tr></thead><tbody role="rowgroup">{% for pieza in piezas_con_nombre %}<tr role="row"><td role="cell" class="mobile-table-wide"><span class="mobile-table-label" aria-hidden="true">Pieza solicitada</span>{{ pieza.nombre }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Medidas ({{ unidad_medida }})</span>{{ pieza.ancho|medida_legible }} × {{ pieza.alto|medida_legible }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Espesor (mm)</span>{{ espesor|espesor_valor }}</td><td role="cell"><span class="mobile-table-label" aria-hidden="true">Cantidad total</span>{{ pieza.cantidad }}</td></tr>{% endfor %}</tbody></table></div>
       <p class="board-note">Resultado anterior sin coordenadas guardadas: se conserva la imagen y la lista del pedido completo.</p>
       {% endif %}
     </section>
@@ -25,6 +27,8 @@
     <section class="card" data-result-stage="summary"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='summary' %}</div><h2 class="card-header">Resumen del corte</h2><div class="card-body">
       <div class="cut-utilization" data-utilization="{{ item.info.porcentaje_uso|unlocalize }}"><svg viewBox="0 0 42 42" role="img" aria-label="Aprovechamiento {{ item.info.porcentaje_uso|floatformat:2 }} por ciento"><circle class="donut-track" cx="21" cy="21" r="15.9155" fill="none" stroke-width="4"/><circle class="donut-value" cx="21" cy="21" r="15.9155" fill="none" stroke-width="4" stroke-dasharray="{{ item.info.porcentaje_uso|unlocalize }} 100" transform="rotate(-90 21 21)"/></svg><div><span>Aprovechamiento del tablero</span><strong>{{ item.info.porcentaje_uso|floatformat:2 }} %</strong><p>{% if item.info.porcentaje_uso >= 85 %}Se aprovecha la mayor parte del tablero.{% elif item.info.porcentaje_uso >= 60 %}Queda espacio sin utilizar en el tablero.{% else %}Una parte importante queda sin utilizar.{% endif %}</p></div></div>
       <dl class="cut-key-data">
+        <div><dt>Dimensiones del tablero</dt><dd>{{ ancho_tablero_mostrar|medida_legible }} × {{ alto_tablero_mostrar|medida_legible }} {{ unidad_medida }}</dd></div>
+        <div><dt>Espesor de tablero</dt><dd>{{ espesor|espesor_legible }}</dd></div>
         <div><dt><span aria-hidden="true">◷</span> Desperdicio</dt><dd>{{ item.desperdicio_porcentaje|floatformat:2 }} %<small>{{ item.info.desperdicio|floatformat:2 }} {{ simbolo_area }}</small></dd></div>
         <div><dt><span aria-hidden="true">▧</span> Piezas en total</dt><dd>{{ info_desperdicio.num_piezas_colocadas }}</dd></div>
         <div><dt><span aria-hidden="true">▦</span> Tipos de pieza</dt><dd>{% if item.catalogo %}{{ item.catalogo|length }}{% else %}No disponible{% endif %}</dd></div>
@@ -35,7 +39,8 @@
       <p class="board-note">En este tablero: {{ item.info.num_piezas }} piezas. Área utilizada total: {{ info_desperdicio.area_usada_total|floatformat:2 }} {{ simbolo_area }}. Desperdicio total: {{ info_desperdicio.desperdicio_total|floatformat:2 }} {{ simbolo_area }}.</p>
     </div></section>
     <section class="card" data-result-stage="technical"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='technical' %}</div><h2 class="card-header">Detalles técnicos</h2><dl class="cut-technical card-body">
-      <div><dt>Tamaño del tablero</dt><dd>{{ ancho_tablero_mostrar }} × {{ alto_tablero_mostrar }} {{ unidad_medida }}</dd></div>
+      <div><dt>Dimensiones del tablero</dt><dd>{{ ancho_tablero_mostrar|medida_legible }} × {{ alto_tablero_mostrar|medida_legible }} {{ unidad_medida }}</dd></div>
+      <div><dt>Espesor de tablero</dt><dd>{{ espesor|espesor_legible }}</dd></div>
       <div><dt>Unidad de medida</dt><dd>{{ unidad_medida }}</dd></div>
       <div><dt>Ancho de sierra</dt><dd>{{ margen_mm|floatformat:2 }} mm</dd></div>
       <div><dt>Permite girar piezas</dt><dd>{{ optimizacion.permitir_rotacion|yesno:'Sí,No' }}</dd></div>
@@ -44,3 +49,4 @@
     {% if mostrar_costos %}{% include 'cutless/includes/result-costs.html' %}{% endif %}
   </aside>
 </div>
+{% endwith %}

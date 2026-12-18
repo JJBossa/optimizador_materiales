@@ -6,6 +6,7 @@
     const viewport = document.getElementById('board-viewport');
     const canvas = document.getElementById('board-canvas');
     const data = document.getElementById('board-viewer-data');
+    const thickness = document.getElementById('board-viewer-thickness');
     const previous = document.getElementById('board-previous');
     const next = document.getElementById('board-next');
     const zoomIn = document.getElementById('board-zoom-in');
@@ -42,6 +43,7 @@
         current = index;
         document.dispatchEvent(new CustomEvent('cutless:board-selected', {detail: {index}}));
         const card = cards[index];
+        thickness.replaceChildren(...card.querySelector('.board-thickness').cloneNode(true).childNodes);
         drawing = card.querySelector('.board-drawing').cloneNode(true);
         canvas.replaceChildren(drawing);
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate([{opacity:.2},{opacity:1}], {duration:220});

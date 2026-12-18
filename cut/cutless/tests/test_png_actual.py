@@ -43,6 +43,17 @@ class DescargaPngActualTests(TestCase):
             response = self.client.get(reverse('cutless:descargar_png_tablero',args=[self.opt.pk,2]))
         self.assertRedirects(response, reverse('cutless:historial'), fetch_redirect_response=False)
 
+    def test_png_historico_conserva_pixeles_y_muestra_espesor_no_especificado(self):
+        with patch('cutless.services.optimization.obtener_resultado_optimizacion',
+                   return_value=(self.imagenes, 16.12, {'info_tableros': [{'numero': 1}]})):
+            respuesta = self.client.get(reverse('cutless:descargar_png', args=[self.opt.pk]))
+            datos = b''.join(respuesta.streaming_content)
+        with Image.open(io.BytesIO(base64.b64decode(self.imagenes[0]))) as original:
+            with Image.open(io.BytesIO(datos)) as descarga:
+                self.assertEqual(descarga.info['Description'], 'Espesor de tablero: No especificado')
+                plano = descarga.crop((0, descarga.height - original.height, original.width, descarga.height))
+                self.assertEqual(plano.convert('RGB').tobytes(), original.tobytes())
+
     def test_otro_usuario_no_puede_descargar(self):
         self.client.force_login(User.objects.create_user('otro_png'))
         response = self.client.get(reverse('cutless:descargar_png',args=[self.opt.pk]))

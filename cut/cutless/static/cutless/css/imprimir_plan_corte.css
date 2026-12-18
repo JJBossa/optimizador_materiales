@@ -170,8 +170,17 @@ body {
 
 .tablero-imagen { flex-direction:column; gap:20px; height:auto; }
 .tablero-imagen svg { width:100%; height:auto; color:#1C1008; }
+.print-board-header { width:100%; }
+.print-board-header dl { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 32px; margin:0; }
+.print-board-header dd { margin:0; }
 .tablero-imagen table { width:100%; border-collapse:collapse; font-size:12pt; }
+.tablero-imagen caption { caption-side:top; text-align:left; color:inherit; font-weight:700; }
 .tablero-imagen :is(th,td) { text-align:left; padding:8px; border-bottom:1px solid #B7B8AB; }
+@media screen and (max-width:600px) {
+ .tablero-imagen-container { padding:16px; }
+ .tablero-imagen table { font-size:.875rem; }
+ .tablero-imagen :is(th,td) { padding:4px; }
+}
 @media print {
  @page { size:letter portrait; margin:12mm; }
  .tablero-page { display:block; min-height:0; height:auto; break-after:page; }

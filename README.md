@@ -132,6 +132,7 @@ Todo cambio técnico, corrección de seguridad, nueva funcionalidad u optimizaci
 - [CL-01 · Espesor de materiales y validación de la migración](docs/CL_01_ESPESOR_MATERIALES.md)
 - [CL-01A · Espesor de tablero y medidas habituales](docs/CL_01A_CORRECCION_ESPESOR.md)
 - [CL-01B · Validación de entradas y diagnóstico del catálogo compartido](docs/CL_01B_VALIDACION_ESPESORES.md)
+- [CL-01C · Visualización del espesor en resultados, planos y exportaciones](docs/CL_01C_VISUALIZACION_ESPESOR.md)
 - [Registro de cambios de noviembre de 2026](docs/REGISTRO_CAMBIOS_NOVIEMBRE_2026.md)
 - [Auditoría integral de CutLess](docs/AUDITORIA_INTEGRAL_CUTLESS.md)
 - [Recuperación de contraseñas con Brevo y Cloudflare Queues](docs/RECUPERACION_PASSWORD_BREVO.md)

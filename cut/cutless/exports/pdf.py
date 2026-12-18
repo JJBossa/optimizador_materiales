@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 
 from django.conf import settings
 
-from ..espesor import espesor_legible
+from ..espesor import espesor_legible, espesor_valor
 from ..packing import normalizar_info_desperdicio
 from ..render import _info_desperdicio_desde_optimizacion
 from ..pieces import parsear_piezas_desde_texto
@@ -68,8 +68,9 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     alto_mostrar = convertir_desde_cm(optimizacion.alto_tablero, unidad)
     simbolo = obtener_simbolo_unidad(unidad)
     
-    c.drawString(2.5*cm, height - 160, f"• Dimensiones del tablero: {ancho_mostrar} × {alto_mostrar} {simbolo}")
-    c.drawString(2.5*cm, height - 175, f"• Espesor: {espesor_legible(optimizacion.espesor_mm)}")
+    c.drawString(2.5*cm, height - 160, f"• Dimensiones del tablero: {ancho_mostrar:g} × {alto_mostrar:g} {simbolo}")
+    nota_espesor = f"Espesor de tablero: {espesor_legible(optimizacion.espesor_mm)}"
+    c.drawString(2.5*cm, height - 175, f"• {nota_espesor}")
     c.drawString(2.5*cm, height - 190, f"• Tableros generados: {len(imagenes_base64)}")
     
     c.setFont("Helvetica-Bold", 12)
@@ -120,22 +121,19 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     # Tabla de piezas detallada
     c.setFont("Helvetica-Bold", 12)
     c.drawString(2*cm, height_piezas, "Lista de Piezas:")
-    c.setFont("Helvetica-Bold", 10)
-    
-    # Encabezados de tabla
-    y_pos = height_piezas - 20
-    c.drawString(2.5*cm, y_pos, "Cant.")
-    c.drawString(4*cm, y_pos, "Nombre")
-    c.drawString(9*cm, y_pos, "Dimensiones")
-    c.drawString(14*cm, y_pos, "Área unit.")
-    c.drawString(17.5*cm, y_pos, "Área total")
-    
-    # Línea separadora
-    y_pos -= 5
-    c.line(2*cm, y_pos, width - 2*cm, y_pos)
-    y_pos -= 15
-    
-    c.setFont("Helvetica", 9)
+    columnas = (60, 102, 232, 340, 421, 493)
+    encabezados = ('Cant.', 'Nombre', f'Medidas ({simbolo})', 'Espesor (mm)', 'Área unit.', 'Área total')
+
+    def encabezado_piezas(y):
+        c.setFont("Helvetica-Bold", 10)
+        for x, texto in zip(columnas, encabezados):
+            c.drawString(x, y, texto)
+        c.line(2*cm, y - 5, width - 2*cm, y - 5)
+        c.setFont("Helvetica", 9)
+        return y - 20
+
+    y_pos = encabezado_piezas(height_piezas - 20)
+    espesor = espesor_valor(optimizacion.espesor_mm)
     total_area_piezas = 0
     total_cantidad_piezas = 0
     
@@ -146,22 +144,11 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     estilo_pieza = ParagraphStyle('Nombre de pieza', fontName='Helvetica', fontSize=9, leading=11)
     for pieza in parsear_piezas_desde_texto(optimizacion.piezas, optimizacion.unidad_medida, estricto=True):
         nombre = Paragraph(escape(pieza['nombre']).replace('\n', '<br/>'), estilo_pieza)
-        _, alto_nombre = nombre.wrap(4.8*cm, height)
+        _, alto_nombre = nombre.wrap(columnas[2] - columnas[1] - 8, height)
         alto_fila = max(15, alto_nombre + 4)
         if y_pos - alto_fila < 120:
             c.showPage()
-            y_pos = height - 50
-            # Reimprimir encabezados si hay nueva página
-            c.setFont("Helvetica-Bold", 10)
-            c.drawString(2.5*cm, y_pos, "Cant.")
-            c.drawString(4*cm, y_pos, "Nombre")
-            c.drawString(9*cm, y_pos, "Dimensiones")
-            c.drawString(14*cm, y_pos, "Área unit.")
-            c.drawString(17.5*cm, y_pos, "Área total")
-            y_pos -= 5
-            c.line(2*cm, y_pos, width - 2*cm, y_pos)
-            y_pos -= 15
-            c.setFont("Helvetica", 9)
+            y_pos = encabezado_piezas(height - 50)
         
         cantidad = pieza['cantidad']
         ancho_cm, alto_cm = pieza['ancho_cm'], pieza['alto_cm']
@@ -180,11 +167,12 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
         alto_mostrar = convertir_desde_cm(alto_cm, optimizacion.unidad_medida)
 
         # Dibujar fila
-        c.drawString(2.5*cm, y_pos, str(cantidad))
-        nombre.drawOn(c, 4*cm, y_pos + 9 - alto_nombre)
-        c.drawString(9*cm, y_pos, f"{ancho_mostrar} × {alto_mostrar} {obtener_simbolo_unidad(optimizacion.unidad_medida)}")
-        c.drawString(14*cm, y_pos, f"{area_unit_mostrar} {simbolo_area}")
-        c.drawString(17.5*cm, y_pos, f"{area_total_mostrar} {simbolo_area}")
+        c.drawString(columnas[0], y_pos, str(cantidad))
+        nombre.drawOn(c, columnas[1], y_pos + 9 - alto_nombre)
+        valores = (f"{ancho_mostrar:g} × {alto_mostrar:g}", espesor,
+                   f"{area_unit_mostrar} {simbolo_area}", f"{area_total_mostrar} {simbolo_area}")
+        for x, texto in zip(columnas[2:], valores):
+            c.drawString(x, y_pos, texto)
 
         total_area_piezas += area_total_cm2
         total_cantidad_piezas += cantidad
@@ -215,6 +203,7 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     margen_cm = getattr(optimizacion, 'margen_corte', 0.3)
     margen_mm = round(margen_cm * 10, 1)  # Convertir de cm a mm
     c.drawString(2.5*cm, y_pos, f"• Margen de corte (kerf): {margen_mm} mm")
+    c.drawString(12*cm, y_pos, f"• {nota_espesor}")
     
     y_pos -= 30
     c.setFont("Helvetica-Bold", 12)
@@ -269,13 +258,16 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
         vista = info_tableros[i-1].get('vista_web') if i <= len(info_tableros) else None
         if vista:
             dibujar_tablero(c, vista, unidad, optimizacion.margen_corte, i,
-                            len(imagenes_base64), width, height, info_tableros[i-1], codigo=optimizacion.codigo, nombre=optimizacion.nombre)
+                            len(imagenes_base64), width, height, info_tableros[i-1], codigo=optimizacion.codigo,
+                            nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
         elif img_base64 and not img_base64.isspace():
             image = ImageReader(io.BytesIO(base64.b64decode(img_base64)))
             iw, ih = image.getSize()
             ratio = min((width-80)/iw, (height-120)/ih)
             c.setFont('Helvetica-Bold', 16)
             c.drawCentredString(width/2, height-40, f'Tablero {i} de {len(imagenes_base64)}')
+            c.setFont('Helvetica-Bold', 10)
+            c.drawCentredString(width/2, height-56, nota_espesor)
             c.drawImage(image, (width-iw*ratio)/2, (height-ih*ratio)/2,
                         width=iw*ratio, height=ih*ratio, mask='auto')
 
