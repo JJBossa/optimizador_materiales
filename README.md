@@ -33,7 +33,7 @@ Para inicializar el catálogo compartido, opcionalmente:
 .\.venv\Scripts\python.exe cut/manage.py crear_materiales_predefinidos
 ```
 
-Este comando crea materiales faltantes y puede actualizar sus descripciones.
+Este comando crea las fichas predefinidas faltantes y completa sus espesores nulos. Las fichas existentes conservan sus demás datos.
 
 En Linux/macOS usa `python3 -m venv .venv` y sustituye `.\.venv\Scripts\python.exe` por `./.venv/bin/python`.
 
@@ -131,6 +131,7 @@ Todo cambio técnico, corrección de seguridad, nueva funcionalidad u optimizaci
 
 - [CL-01 · Espesor de materiales y validación de la migración](docs/CL_01_ESPESOR_MATERIALES.md)
 - [CL-01A · Espesor de tablero y medidas habituales](docs/CL_01A_CORRECCION_ESPESOR.md)
+- [CL-01B · Validación de entradas y diagnóstico del catálogo compartido](docs/CL_01B_VALIDACION_ESPESORES.md)
 - [Registro de cambios de noviembre de 2026](docs/REGISTRO_CAMBIOS_NOVIEMBRE_2026.md)
 - [Auditoría integral de CutLess](docs/AUDITORIA_INTEGRAL_CUTLESS.md)
 - [Recuperación de contraseñas con Brevo y Cloudflare Queues](docs/RECUPERACION_PASSWORD_BREVO.md)

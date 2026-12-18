@@ -1,4 +1,4 @@
-/* Recorrido CL-01A en Chromium con las fichas sintéticas del fixture CL-01A. */
+/* Recorridos CL-01A y CL-01B en Chromium con fichas sintéticas. */
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
@@ -62,6 +62,72 @@ async function capturar(page, nombre) {
   }
 }
 
+async function pegar(campo, texto) {
+  await campo.evaluate(async (input, valor) => {
+    await navigator.clipboard.writeText(valor);
+    input.dataset.pegado = 'pendiente';
+    input.addEventListener('paste', () => { input.dataset.pegado = 'recibido'; }, {once: true});
+  }, texto);
+  await campo.press('Control+v');
+  await campo.page().waitForFunction(input => input.dataset.pegado === 'recibido', await campo.elementHandle());
+}
+
+async function verificarEntradaTablero(page, probarPegado = false) {
+  for (const selector of ['#ancho_tablero', '#alto_tablero', '#id_espesor_mm', '#margen_corte']) {
+    const campo = page.locator(selector);
+    const original = await campo.inputValue();
+    assert.equal(await campo.getAttribute('inputmode'), 'decimal', selector);
+    await campo.fill('12,34');
+    await campo.press('End');
+    await campo.pressSequentially('e +-.,');
+    assert.equal(await campo.inputValue(), '12,34', selector);
+    await page.keyboard.insertText('３');
+    assert.equal(await campo.inputValue(), '12,34', selector);
+
+    await campo.press('Home');
+    await campo.press('ArrowRight');
+    await campo.press('Delete');
+    await campo.press('2');
+    await campo.press('End');
+    await campo.press('Backspace');
+    assert.equal(await campo.inputValue(), '12,3', selector);
+
+    await campo.press('Control+a');
+    await page.keyboard.insertText('.5');
+    assert.equal(await campo.inputValue(), '.5', selector);
+    await campo.press('Control+a');
+    await campo.press('Backspace');
+    assert.equal(await campo.inputValue(), '', selector);
+
+    if (probarPegado) {
+      await campo.fill('12,3');
+      await campo.press('Control+a');
+      for (const invalido of ['1e3', '+12', '-12', '12,3.4', '12,,3', '1 234', '12\n34']) {
+        await pegar(campo, invalido);
+        assert.equal(await campo.inputValue(), '12,3', selector);
+        assert.deepEqual(await campo.evaluate(input => [input.selectionStart, input.selectionEnd]), [0, 4]);
+      }
+      await pegar(campo, '13.5');
+      assert.equal(await campo.inputValue(), '13.5', selector);
+      await campo.press('Control+a');
+      await pegar(campo, '12,34');
+      assert.equal(await campo.inputValue(), '12,34', selector);
+
+      // Imita una sustitución que el navegador no deje cancelar.
+      await campo.evaluate(input => {
+        input.setSelectionRange(1, 4);
+        const options = {bubbles: true, inputType: 'insertReplacementText', data: 'x'};
+        input.dispatchEvent(new InputEvent('beforeinput', options));
+        input.value = '1x4';
+        input.dispatchEvent(new InputEvent('input', options));
+      });
+      assert.equal(await campo.inputValue(), '12,34', selector);
+      assert.deepEqual(await campo.evaluate(input => [input.selectionStart, input.selectionEnd]), [1, 4]);
+    }
+    await campo.fill(original);
+  }
+}
+
 async function recorrer(page, usuario, movil, conCostos) {
   await login(page, usuario);
   const biblioteca = page.locator('#material_select');
@@ -91,6 +157,11 @@ async function recorrer(page, usuario, movil, conCostos) {
     await capturar(page, 'escritorio-medidas.png');
     await page.locator('#tableros-dropdown').click();
   }
+  await verificarEntradaTablero(page, true);
+  await elegir(page, 'osb-122x244');
+  await page.locator('#ancho_tablero').pressSequentially('x');
+  assert.equal(await espesor.inputValue(), '11,1');
+  assert.equal(await page.locator('#medida_habitual').inputValue(), 'osb-122x244');
   await page.locator('#ancho_tablero').fill('123');
   assert.equal(await espesor.inputValue(), '');
   assert.equal(await page.locator('#medida_habitual').inputValue(), '');
@@ -127,10 +198,28 @@ async function recorrer(page, usuario, movil, conCostos) {
       await espesor.scrollIntoViewIfNeeded();
       await capturar(page, 'escritorio-edicion.png');
     }
+    await verificarEntradaTablero(page);
   }
 
-  // Una pieza más grande que el tablero es válida como entrada, pero el servidor rechaza el plan.
   await page.goto(base + usuario.editar);
+  // Simula que el cliente se salta el filtro y recupera el texto enviado con el error.
+  const [formularioInvalido] = await Promise.all([
+    page.waitForNavigation(),
+    page.locator('#optimizacion-form').evaluate(form => {
+      form.elements.namedItem('espesor_mm').value = '1e3';
+      HTMLFormElement.prototype.submit.call(form);
+    }),
+  ]);
+  assert.equal(formularioInvalido.status(), 200);
+  await page.getByText('Ingresa un espesor positivo en mm con hasta tres decimales.', {exact: true}).waitFor();
+  assert.equal(await espesor.inputValue(), '1e3');
+  await espesor.press('End');
+  await espesor.press('Backspace');
+  assert.equal(await espesor.inputValue(), '1e');
+  await espesor.press('Backspace');
+  assert.equal(await espesor.inputValue(), '1');
+
+  // Una pieza más grande que el tablero es válida como entrada, pero el servidor rechaza el plan.
   await espesor.fill('7,3');
   await page.locator('[name="form-0-ancho"]').fill('130');
   await page.locator('[name="form-0-alto"]').fill('250');
@@ -143,7 +232,7 @@ async function recorrer(page, usuario, movil, conCostos) {
   assert.equal(await espesor.inputValue(), '7,3');
   await page.goto(base + usuario.editar);
   assert.equal(await espesor.inputValue(), '8,4');
-  console.log(`${movil ? 'Móvil' : 'Escritorio'}, ${conCostos ? 'con' : 'sin'} costos: correcto`);
+  console.log(`${movil ? 'Móvil' : 'Escritorio'}, ${conCostos ? 'con' : 'sin'} costos: seis fichas y entradas correctas`);
 }
 
 async function editarFicha(page, nombre, espesor) {
@@ -168,6 +257,7 @@ async function editarFicha(page, nombre, espesor) {
         const context = await browser.newContext({
           viewport: movil ? {width: 390, height: 844} : {width: 1440, height: 1100},
           isMobile: movil, hasTouch: movil,
+          permissions: ['clipboard-read', 'clipboard-write'],
         });
         try {
           const page = await context.newPage();
