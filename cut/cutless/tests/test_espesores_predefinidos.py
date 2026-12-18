@@ -70,6 +70,28 @@ class CrearMaterialesPredefinidosTests(TestCase):
 
 
 class MigracionEspesoresPredefinidosTests(TransactionTestCase):
+    def test_catalogo_vacio_requiere_el_comando_despues_de_migrar(self):
+        origen = [('cutless', '0012_espesor_materiales')]
+        destino = [('cutless', '0013_espesores_materiales_predefinidos')]
+        ejecutor = MigrationExecutor(connection)
+        ejecutor.migrate(origen)
+        try:
+            self.assertFalse(Material.objects.filter(es_predefinido=True).exists())
+            ejecutor = MigrationExecutor(connection)
+            ejecutor.migrate(destino)
+            self.assertIn(destino[0], ejecutor.recorder.applied_migrations())
+            self.assertFalse(Material.objects.filter(es_predefinido=True).exists())
+        finally:
+            ejecutor = MigrationExecutor(connection)
+            ejecutor.migrate(ejecutor.loader.graph.leaf_nodes())
+
+        for _ in range(2):
+            call_command('crear_materiales_predefinidos', stdout=StringIO())
+            fichas = Material.objects.filter(es_predefinido=True).values_list('nombre', 'ancho', 'alto', 'espesor_mm')
+            self.assertEqual(fichas.count(), len(ESPESORES_ESPERADOS))
+            self.assertEqual({(nombre, ancho, alto): espesor for nombre, ancho, alto, espesor in fichas},
+                             ESPESORES_ESPERADOS)
+
     def test_completa_solo_espesores_nulos_en_el_catalogo_estandar(self):
         origen = [('cutless', '0012_espesor_materiales')]
         ejecutor = MigrationExecutor(connection)
