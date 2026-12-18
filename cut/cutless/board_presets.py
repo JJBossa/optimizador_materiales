@@ -1,9 +1,29 @@
 """Medidas habituales y procedencia del material, sin inferir especies por tamaño."""
+from django.db.models import Q
+
+from .models import Material
+
+
 CATALOGO = (
     ('osb-122x244', 'OSB', 122, 244), ('mdf-122x244', 'MDF', 122, 244),
     ('mdf-183x244', 'MDF', 183, 244), ('melamina-183x244', 'Melamina', 183, 244),
     ('contrachapado', 'Contrachapado', 122, 244), ('tablero-152x244', 'Tablero', 152, 244),
 )
+
+
+def espesores_habituales():
+    """Consulta el catálogo compartido por nombre y medidas internas en cm."""
+    claves = {(nombre, ancho, alto): clave for clave, nombre, ancho, alto in CATALOGO}
+    medidas = Q()
+    for nombre, ancho, alto in claves:
+        medidas |= Q(nombre=nombre, ancho=ancho, alto=alto)
+
+    espesores = {}
+    fichas = (Material.objects.filter(medidas, es_predefinido=True)
+              .order_by('pk').values_list('nombre', 'ancho', 'alto', 'espesor_mm'))
+    for nombre, ancho, alto, espesor in fichas:
+        espesores.setdefault(claves[nombre, ancho, alto], espesor)
+    return espesores
 
 
 def medida_valida(clave, ancho_cm, alto_cm):

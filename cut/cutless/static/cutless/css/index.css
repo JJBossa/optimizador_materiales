@@ -434,6 +434,29 @@ img.cl-icon--hint {
   background: var(--cl-ash-light) !important;
 }
 
+#medidas-pred-container .dropdown-item {
+  white-space: normal;
+}
+
+.board-measure-row {
+  display: grid;
+  gap: var(--cl-space-md) var(--cl-space-lg);
+  margin-bottom: var(--cl-space-md);
+}
+
+@media (min-width: 768px) {
+  .board-measure-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-measure-field {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+  }
+}
+
 /* ── Dimensiones en grid 2 columnas ──────────────────────── */
 
 /* Fila de inputs de dimensiones: ancho + alto uno al lado del otro */

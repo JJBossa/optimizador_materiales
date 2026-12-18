@@ -1,8 +1,10 @@
 import base64
 import io
+from decimal import Decimal
 from unittest.mock import patch
 from PIL import Image
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from cutless.board_presets import descripcion_material
@@ -96,3 +98,51 @@ class BoardPresetTests(TestCase):
         from cutless.views.common import _materiales_data_index
         material = Material.objects.create(usuario=self.user, nombre='Precio cero', ancho=122, alto=244, precio=0)
         self.assertEqual(_materiales_data_index(self.user)[str(material.pk)]['precio'], 0)
+
+    def test_preset_thickness_only_uses_the_public_catalog(self):
+        call_command('crear_materiales_predefinidos', stdout=io.StringIO())
+        Material.objects.filter(nombre='OSB', es_predefinido=True).update(espesor_mm=Decimal('13.25'), precio=25000)
+        Material.objects.filter(nombre='Tablero', es_predefinido=True).update(espesor_mm=None)
+        otro = User.objects.create_user('propietario_privado')
+        Material.objects.create(usuario=otro, nombre='OSB', ancho=122, alto=244, espesor_mm=Decimal('23'))
+
+        for permiso in (True, False):
+            with self.subTest(permiso=permiso):
+                self.user.perfil.rol = 'usuario'
+                self.user.perfil.puede_ver_historial_costos = permiso
+                self.user.perfil.save()
+                response = self.client.get(reverse('cutless:index'))
+                opciones = response.context['tablero_form'].medidas_habituales
+                self.assertEqual([ficha['espesor_texto'] for ficha in opciones],
+                                 ['13,25', '18', '18', '18', '15', ''])
+                self.assertContains(response, 'No especificado')
+                self.assertNotContains(response, 'data-espesor-mm="23"')
+                if not permiso:
+                    self.assertEqual(response.context['materiales_data'], {})
+                    self.assertNotContains(response, 'id="material_select"')
+                    self.assertNotContains(response, '25000')
+
+    def test_preset_options_do_not_replace_historical_or_posted_thickness(self):
+        call_command('crear_materiales_predefinidos', stdout=io.StringIO())
+        self.opt.espesor_mm = Decimal('8.4')
+        self.opt.resultado_extra = {'medida_habitual': 'osb-122x244'}
+        self.opt.save()
+
+        for ruta in ('editar_optimizacion', 'duplicar_optimizacion'):
+            with self.subTest(ruta=ruta):
+                response = self.client.get(reverse('cutless:' + ruta, args=[self.opt.pk]))
+                formulario = response.context['tablero_form']
+                self.assertEqual(formulario['espesor_mm'].value(), '8,4')
+                self.assertEqual(formulario.medidas_habituales[0]['espesor_texto'], '11,1')
+                self.assertContains(response, 'Espesor de tablero (mm)')
+
+        response = self.client.post(reverse('cutless:editar_optimizacion', args=[self.opt.pk]), {
+            'ancho': 'x', 'alto': '244', 'unidad_medida': 'cm', 'margen_corte': '3',
+            'medida_habitual': 'osb-122x244', 'espesor_mm': '6,35',
+            'form-TOTAL_FORMS': '1', 'form-INITIAL_FORMS': '1',
+            'form-0-nombre': 'P', 'form-0-ancho': '10', 'form-0-alto': '10', 'form-0-cantidad': '1',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['tablero_form']['espesor_mm'].value(), '6,35')
+        self.opt.refresh_from_db()
+        self.assertEqual(self.opt.espesor_mm, Decimal('8.4'))
