@@ -1,105 +1,55 @@
-﻿"""
-Comando de management para crear materiales predefinidos del sistema.
-Basado en los tableros predefinidos del archivo medidas-pred.js
-"""
+"""Inicializa el catálogo de tableros estándar del sistema."""
+
+from decimal import Decimal
+
 from django.core.management.base import BaseCommand
+from django.db import connection, transaction
+
 from cutless.models import Material
 
-class Command(BaseCommand):
-    help = 'Crea los materiales predefinidos del sistema basados en tableros estándar'
 
+MATERIALES_PREDEFINIDOS = (
+    ('OSB', 122, 244, 'Tablero OSB estándar 122×244 cm', Decimal('11.1')),
+    ('MDF', 122, 244, 'Tablero MDF estándar 122×244 cm', Decimal('18')),
+    ('MDF', 183, 244, 'Tablero MDF estándar 183×244 cm', Decimal('18')),
+    ('Melamina', 183, 244, 'Tablero de Melamina estándar 183×244 cm', Decimal('18')),
+    ('Contrachapado', 122, 244, 'Tablero de Contrachapado estándar 122×244 cm', Decimal('15')),
+    ('Tablero', 152, 244, 'Tablero estándar 152×244 cm', Decimal('18')),
+)
+
+
+class Command(BaseCommand):
+    help = 'Crea los materiales predefinidos faltantes y completa sus espesores'
+
+    @transaction.atomic
     def handle(self, *args, **options):
-        # Materiales predefinidos basados en medidas-pred.js
-        materiales_predefinidos = [
-            {
-                'nombre': 'OSB',
-                'ancho': 122,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero OSB estándar 122×244 cm'
-            },
-            {
-                'nombre': 'MDF',
-                'ancho': 122,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero MDF estándar 122×244 cm'
-            },
-            {
-                'nombre': 'MDF',
-                'ancho': 183,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero MDF estándar 183×244 cm'
-            },
-            {
-                'nombre': 'Melamina',
-                'ancho': 183,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero de Melamina estándar 183×244 cm'
-            },
-            {
-                'nombre': 'Contrachapado',
-                'ancho': 122,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero de Contrachapado estándar 122×244 cm'
-            },
-            {
-                'nombre': 'Tablero',
-                'ancho': 152,
-                'alto': 244,
-                'unidad_medida': 'cm',
-                'descripcion': 'Tablero estándar 152×244 cm'
-            },
-        ]
-        
+        if connection.vendor == 'postgresql':
+            # Serializa las altas concurrentes aunque el catálogo todavía esté vacío.
+            tabla = connection.ops.quote_name(Material._meta.db_table)
+            with connection.cursor() as cursor:
+                cursor.execute(f'LOCK TABLE {tabla} IN SHARE ROW EXCLUSIVE MODE')
+
         creados = 0
         actualizados = 0
-        
-        for mat_data in materiales_predefinidos:
-            # Buscar si ya existe un material predefinido con estas dimensiones y nombre
-            material, created = Material.objects.get_or_create(
-                es_predefinido=True,
-                nombre=mat_data['nombre'],
-                ancho=mat_data['ancho'],
-                alto=mat_data['alto'],
-                defaults={
-                    'unidad_medida': mat_data['unidad_medida'],
-                    'descripcion': mat_data['descripcion'],
-                    'usuario': None,  # Materiales predefinidos no tienen usuario
-                }
-            )
-            
-            if created:
-                creados += 1
-                self.stdout.write(
-                    self.style.SUCCESS(
-                        f'[OK] Creado: {material.nombre} ({material.ancho}x{material.alto} cm)'
-                    )
+        for nombre, ancho, alto, descripcion, espesor in MATERIALES_PREDEFINIDOS:
+            clave = {'es_predefinido': True, 'nombre': nombre, 'ancho': ancho, 'alto': alto}
+            materiales = Material.objects.filter(**clave)
+            etiqueta = f'{nombre} ({ancho}x{alto} cm)'
+            if not materiales.exists():
+                Material.objects.create(
+                    **clave, unidad_medida='cm', descripcion=descripcion, espesor_mm=espesor,
                 )
-            else:
-                # Actualizar descripción si cambió
-                if material.descripcion != mat_data['descripcion']:
-                    material.descripcion = mat_data['descripcion']
-                    material.save()
-                    actualizados += 1
-                    self.stdout.write(
-                        self.style.WARNING(
-                            f'[ACTUALIZADO] {material.nombre} ({material.ancho}x{material.alto} cm)'
-                        )
-                    )
-                else:
-                    self.stdout.write(
-                        self.style.NOTICE(
-                            f'[YA EXISTE] {material.nombre} ({material.ancho}x{material.alto} cm)'
-                        )
-                    )
-        
-        self.stdout.write(
-            self.style.SUCCESS(
-                f'\nProceso completado: {creados} creados, {actualizados} actualizados'
-            )
-        )
+                creados += 1
+                self.stdout.write(self.style.SUCCESS(f'[OK] Creado: {etiqueta}'))
+                continue
 
+            completados = materiales.filter(espesor_mm__isnull=True).update(espesor_mm=espesor)
+            actualizados += completados
+            if completados:
+                self.stdout.write(self.style.SUCCESS(f'[ACTUALIZADO] Espesor: {etiqueta}'))
+            else:
+                self.stdout.write(self.style.NOTICE(f'[YA EXISTE] {etiqueta}'))
+
+        self.stdout.write(self.style.SUCCESS(
+            f'\nProceso completado: {creados} creados, {actualizados} actualizados',
+        ))

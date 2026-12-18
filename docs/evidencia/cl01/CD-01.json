@@ -1,0 +1,3716 @@
+{
+  "antes": {
+    "R0 (omitido)": {
+      "espesor_mm": null,
+      "sha256_resultado": "327347d851e23db6b1a3c5ce47e1832761319efed48563b878a116e035330caf",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": false,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R1 (omitido)": {
+      "espesor_mm": null,
+      "sha256_resultado": "380b4e87e952a36fb16e06365852a9a6f01acd1a62ee95604ededb2970a7d451",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": true,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    }
+  },
+  "despues": {
+    "R0 (omitido)": {
+      "espesor_mm": null,
+      "sha256_resultado": "327347d851e23db6b1a3c5ce47e1832761319efed48563b878a116e035330caf",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": false,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R0 (6,35)": {
+      "espesor_mm": "6.350",
+      "sha256_resultado": "327347d851e23db6b1a3c5ce47e1832761319efed48563b878a116e035330caf",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": false,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R0 (11,1)": {
+      "espesor_mm": "11.100",
+      "sha256_resultado": "327347d851e23db6b1a3c5ce47e1832761319efed48563b878a116e035330caf",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": false,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R0 (18)": {
+      "espesor_mm": "18.000",
+      "sha256_resultado": "327347d851e23db6b1a3c5ce47e1832761319efed48563b878a116e035330caf",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": false,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R1 (omitido)": {
+      "espesor_mm": null,
+      "sha256_resultado": "380b4e87e952a36fb16e06365852a9a6f01acd1a62ee95604ededb2970a7d451",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": true,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R1 (6,35)": {
+      "espesor_mm": "6.350",
+      "sha256_resultado": "380b4e87e952a36fb16e06365852a9a6f01acd1a62ee95604ededb2970a7d451",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": true,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R1 (11,1)": {
+      "espesor_mm": "11.100",
+      "sha256_resultado": "380b4e87e952a36fb16e06365852a9a6f01acd1a62ee95604ededb2970a7d451",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": true,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    },
+    "R1 (18)": {
+      "espesor_mm": "18.000",
+      "sha256_resultado": "380b4e87e952a36fb16e06365852a9a6f01acd1a62ee95604ededb2970a7d451",
+      "resultado": {
+        "num_tableros": 2,
+        "aprovechamiento_total": 71.55,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "resultado_extra": {
+          "piezas_no_colocadas": [],
+          "num_piezas_solicitadas": 9,
+          "num_piezas_colocadas": 9,
+          "vistas_web": {
+            "1": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "centro_x": 30.0,
+                  "centro_y": 92.5,
+                  "numero": 4,
+                  "color": "#FFA07A",
+                  "nombre": "D",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 185.3,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 207.8,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 0.0,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 22.5,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 60.3,
+                  "y": 45.3,
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "centro_x": 82.8,
+                  "centro_y": 67.8,
+                  "numero": 5,
+                  "color": "#98D8C8",
+                  "nombre": "E",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 4,
+                  "nombre": "D",
+                  "ancho": 60.0,
+                  "alto": 185.0,
+                  "color": "#FFA07A",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 5,
+                  "nombre": "E",
+                  "ancho": 45.0,
+                  "alto": 45.0,
+                  "color": "#98D8C8",
+                  "cantidad": 2
+                }
+              ]
+            },
+            "2": {
+              "ancho": 122.0,
+              "alto": 244.0,
+              "tamano_numero": 6.71,
+              "piezas": [
+                {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 32.5,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 65.3,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 97.8,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 130.6,
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "centro_x": 40.0,
+                  "centro_y": 163.1,
+                  "numero": 1,
+                  "color": "#FF6B6B",
+                  "nombre": "A",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 80.3,
+                  "y": 0.0,
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "centro_x": 95.3,
+                  "centro_y": 70.0,
+                  "numero": 3,
+                  "color": "#45B7D1",
+                  "nombre": "C",
+                  "rotada": false,
+                  "mostrar_numero": true
+                },
+                {
+                  "x": 0.0,
+                  "y": 195.89999999999998,
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "centro_x": 42.5,
+                  "centro_y": 218.39999999999998,
+                  "numero": 2,
+                  "color": "#4ECDC4",
+                  "nombre": "B",
+                  "rotada": false,
+                  "mostrar_numero": true
+                }
+              ],
+              "catalogo": [
+                {
+                  "numero": 1,
+                  "nombre": "A",
+                  "ancho": 80.0,
+                  "alto": 65.0,
+                  "color": "#FF6B6B",
+                  "cantidad": 3
+                },
+                {
+                  "numero": 2,
+                  "nombre": "B",
+                  "ancho": 85.0,
+                  "alto": 45.0,
+                  "color": "#4ECDC4",
+                  "cantidad": 1
+                },
+                {
+                  "numero": 3,
+                  "nombre": "C",
+                  "ancho": 30.0,
+                  "alto": 140.0,
+                  "color": "#45B7D1",
+                  "cantidad": 1
+                }
+              ]
+            }
+          }
+        },
+        "margen_corte": 0.3,
+        "permitir_rotacion": true,
+        "costo_total": "50000.00",
+        "tableros": [
+          {
+            "numero": 1,
+            "num_piezas": 4,
+            "area_usada": 18975.0,
+            "desperdicio": 10793.0,
+            "porcentaje_uso": 63.74
+          },
+          {
+            "numero": 2,
+            "num_piezas": 5,
+            "area_usada": 23625.0,
+            "desperdicio": 6143.0,
+            "porcentaje_uso": 79.36
+          }
+        ]
+      },
+      "validacion": {
+        "metricas": {
+          "solicitadas": 9,
+          "colocadas": 9,
+          "omitidas": 0,
+          "colocadas_pct": 100.0,
+          "tableros": 2,
+          "limite_area": 2,
+          "exceso_sobre_limite": 0,
+          "area_solicitada_cm2": 42600.0,
+          "area_disponible_cm2": 59536,
+          "area_usada_cm2": 42600.0,
+          "area_no_usada_cm2": 16936.0,
+          "aprovechamiento_pct": 71.55334587476484,
+          "no_usada_pct": 28.446654125235156,
+          "rotadas": 0,
+          "geometria_valida": true,
+          "completa": true,
+          "errores": []
+        },
+        "detalle_tableros": [
+          {
+            "tablero": 1,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 4,
+            "area_usada_cm2": 18975.0,
+            "area_no_usada_cm2": 10793.0,
+            "aprovechamiento_pct": 63.74294544477291
+          },
+          {
+            "tablero": 2,
+            "ancho_cm": 122,
+            "alto_cm": 244,
+            "piezas": 5,
+            "area_usada_cm2": 23625.0,
+            "area_no_usada_cm2": 6143.0,
+            "aprovechamiento_pct": 79.36374630475679
+          }
+        ],
+        "posiciones": [
+          {
+            "tablero": 1,
+            "posicion": 1,
+            "nombre": "D",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 60,
+            "alto_original_cm": 185,
+            "ancho_cm": 60.0,
+            "alto_cm": 185.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 2,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 185.3,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 3,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 1,
+            "posicion": 4,
+            "nombre": "E",
+            "x_cm": 60.3,
+            "y_cm": 45.3,
+            "ancho_original_cm": 45,
+            "alto_original_cm": 45,
+            "ancho_cm": 45.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 1,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 0.0,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 2,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 65.3,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 3,
+            "nombre": "A",
+            "x_cm": 0.0,
+            "y_cm": 130.6,
+            "ancho_original_cm": 80,
+            "alto_original_cm": 65,
+            "ancho_cm": 80.0,
+            "alto_cm": 65.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 4,
+            "nombre": "C",
+            "x_cm": 80.3,
+            "y_cm": 0.0,
+            "ancho_original_cm": 30,
+            "alto_original_cm": 140,
+            "ancho_cm": 30.0,
+            "alto_cm": 140.0,
+            "rotada": false
+          },
+          {
+            "tablero": 2,
+            "posicion": 5,
+            "nombre": "B",
+            "x_cm": 0.0,
+            "y_cm": 195.89999999999998,
+            "ancho_original_cm": 85,
+            "alto_original_cm": 45,
+            "ancho_cm": 85.0,
+            "alto_cm": 45.0,
+            "rotada": false
+          }
+        ],
+        "omitidas": []
+      }
+    }
+  }
+}

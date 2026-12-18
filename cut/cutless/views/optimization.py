@@ -164,8 +164,41 @@ def editar_optimizacion(request, pk):
                     "materiales_data": materiales_data,
                 })
             
-            margen_corte_cm = tablero_form.cleaned_data['margen_corte_cm']
-            
+            datos = tablero_form.cleaned_data
+            margen_corte_cm = datos['margen_corte_cm']
+            originales = [
+                {campo: pieza[campo] for campo in ('nombre', 'ancho', 'alto', 'cantidad')}
+                for pieza in piezas_data
+            ]
+            if unidad == optimizacion.unidad_medida and piezas_con_nombre == originales:
+                piezas_texto = optimizacion.piezas
+            else:
+                piezas_texto = serializar_piezas(piezas_con_nombre)
+
+            espesor = datos['espesor_mm']
+            medida_habitual = datos.get('medida_habitual', '')
+            cambios_plan = {
+                'nombre': datos['nombre_optimizacion'],
+                'ancho_tablero': ancho,
+                'alto_tablero': alto,
+                'unidad_medida': unidad,
+                'piezas': piezas_texto,
+                'permitir_rotacion': permitir_rotacion,
+                'margen_corte': margen_corte_cm,
+                **tablero_form.datos_costos(),
+            }
+            if (
+                espesor != optimizacion.espesor_mm
+                and medida_habitual == (optimizacion.resultado_extra or {}).get('medida_habitual', '')
+                and all(getattr(optimizacion, campo) == valor for campo, valor in cambios_plan.items())
+            ):
+                optimizacion.espesor_mm = espesor
+                optimizacion.save(update_fields=['espesor_mm'])
+                messages.success(request, 'Espesor actualizado.')
+                if optimizacion.resultado_generado:
+                    return redirect('cutless:resultado', pk=optimizacion.pk)
+                return redirect('cutless:historial')
+
             # Extraer nombres de piezas para colores consistentes
             nombres_piezas = [p['nombre'] for p in piezas_con_nombre]
             
@@ -192,39 +225,16 @@ def editar_optimizacion(request, pk):
             warn_omitidas = mensaje_advertencia_piezas_no_colocadas(info_desperdicio, unidad)
             if warn_omitidas:
                 messages.warning(request, warn_omitidas)
-            
-            
-            # Obtener número de tableros
-            num_tableros = len(info_desperdicio['info_tableros'])
-            
-            # Actualizar la optimización
-            originales = [
-                {campo: pieza[campo] for campo in ('nombre', 'ancho', 'alto', 'cantidad')}
-                for pieza in piezas_data
-            ]
-            if unidad == optimizacion.unidad_medida and piezas_con_nombre == originales:
-                piezas_texto = optimizacion.piezas
-            else:
-                piezas_texto = serializar_piezas(piezas_con_nombre)
-            
-            optimizacion.nombre = tablero_form.cleaned_data['nombre_optimizacion']
-            optimizacion.ancho_tablero = ancho
-            optimizacion.alto_tablero = alto
-            optimizacion.unidad_medida = unidad
-            optimizacion.piezas = piezas_texto
-            optimizacion.aprovechamiento_total = aprovechamiento
-            optimizacion.permitir_rotacion = permitir_rotacion
-            optimizacion.margen_corte = margen_corte_cm
-            optimizacion.num_tableros = num_tableros
-            if tablero_form.puede_editar_costos:
-                for campo, valor in tablero_form.datos_costos().items():
-                    setattr(optimizacion, campo, valor)
+
+            for campo, valor in cambios_plan.items():
+                setattr(optimizacion, campo, valor)
+            optimizacion.espesor_mm = espesor
             _ejecutar_con_aviso_error(request, persistir_resultado_optimizacion,
                 optimizacion,
                 imagenes_base64,
                 info_desperdicio,
                 aprovechamiento,
-                medida_habitual=tablero_form.cleaned_data.get('medida_habitual', ''),
+                medida_habitual=medida_habitual,
             )
 
             messages.success(request, f"✅ Optimización actualizada exitosamente. Aprovechamiento: {aprovechamiento:.2f}%")
@@ -245,6 +255,7 @@ def editar_optimizacion(request, pk):
             'unidad_medida': unidad_opt,
             'ancho': ancho_mostrar,
             'alto': alto_mostrar,
+            'espesor_mm': optimizacion.espesor_mm,
             'permitir_rotacion': getattr(optimizacion, 'permitir_rotacion', True),
             'margen_corte': margen_en_mm(optimizacion.margen_corte),  # Convertir de cm a mm
             'material': getattr(optimizacion, 'material', None),
@@ -360,7 +371,7 @@ def index(request):
             if not piezas:
                 messages.error(request, "❌ Debes agregar al menos una pieza con dimensiones válidas.")
                 return render(request, "cutless/index.html", {
-                    "tablero_form": TableroForm(user=request.user),
+                    "tablero_form": tablero_form,
                     "pieza_formset": pieza_formset,
                     "materiales_data": _materiales_data_index(request.user)
                 })
@@ -407,6 +418,7 @@ def index(request):
                 nombre=tablero_form.cleaned_data['nombre_optimizacion'],
                 ancho_tablero=ancho,  # Guardado en cm
                 alto_tablero=alto,  # Guardado en cm
+                espesor_mm=tablero_form.cleaned_data['espesor_mm'],
                 unidad_medida=unidad,  # Guardar unidad original
                 piezas=piezas_texto,
                 **costos,
@@ -518,6 +530,7 @@ def duplicar_optimizacion(request, pk):
         'medida_habitual': (optimizacion.resultado_extra or {}).get('medida_habitual', ''),
         'ancho': ancho_mostrar,
         'alto': alto_mostrar,
+        'espesor_mm': optimizacion.espesor_mm,
         'unidad_medida': unidad_original,
         'permitir_rotacion': optimizacion.permitir_rotacion,
         'margen_corte': margen_en_mm(optimizacion.margen_corte),

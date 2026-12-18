@@ -63,7 +63,7 @@
         </div>
 
         <div class="row mb-3">
-          <div class="col-md-4">
+          <div class="col-md-3">
             <label for="{{ form.ancho.id_for_label }}" class="form-label">
               {{ form.ancho.label }}
             </label>
@@ -76,7 +76,7 @@
               <small class="form-text text-muted">Material predefinido: se recomienda no cambiar las dimensiones</small>
             {% endif %}
           </div>
-          <div class="col-md-4">
+          <div class="col-md-3">
             <label for="{{ form.alto.id_for_label }}" class="form-label">
               {{ form.alto.label }}
             </label>
@@ -86,7 +86,7 @@
             {% endif %}
             <small class="form-text text-muted" id="{{ form.alto.auto_id }}_helptext">{{ form.alto.help_text }}</small>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-3">
             <label for="{{ form.unidad_medida.id_for_label }}" class="form-label">
               {{ form.unidad_medida.label }}
             </label>
@@ -94,6 +94,9 @@
             {% if form.unidad_medida.errors %}
               <div class="text-danger small">{{ form.unidad_medida.errors }}</div>
             {% endif %}
+          </div>
+          <div class="col-md-3">
+            {% include 'cutless/includes/espesor-field.html' with campo=form.espesor_mm only %}
           </div>
         </div>
 

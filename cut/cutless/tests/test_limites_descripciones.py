@@ -37,20 +37,6 @@ class ReglasTextoTests(SimpleTestCase):
                 campo.clean(bruto)
             self.assertEqual(error.exception.code, 'max_length')
 
-    def test_cambio_historico_omite_o_distingue_borrado_explicito(self):
-        for clase in (MaterialForm, MaterialAdminForm):
-            for enviado in ({}, {'descripcion': texto_de_textarea(HISTORICO)}, {'descripcion': ''}):
-                with self.subTest(clase=clase, enviado=enviado):
-                    material = Material(pk=19, nombre='Material', descripcion=HISTORICO, **TABLERO)
-                    material._state.adding = False
-                    formulario = clase({**TABLERO, 'nombre': material.nombre, 'precio': '500', **enviado},
-                                       instance=material)
-                    self.assertTrue(formulario.is_valid(), formulario.errors)
-                    borrado = enviado == {'descripcion': ''}
-                    self.assertEqual('descripcion' in formulario.changed_data, borrado)
-                    self.assertEqual('descripcion' in formulario.campos_actualizacion(), borrado)
-                    self.assertEqual(formulario.cleaned_data['descripcion'], '' if borrado else HISTORICO)
-
 
 class LimitesDescripcionesTests(TestCase):
     @classmethod
@@ -78,6 +64,20 @@ class LimitesDescripcionesTests(TestCase):
         self.assertContains(respuesta, f'id="id_{campo}_error"')
         self.assertContains(respuesta, 'aria-invalid="true"')
         self.assertContains(respuesta, 'Usa como máximo 150 caracteres')
+
+    def test_cambio_historico_omite_o_distingue_borrado_explicito(self):
+        for clase in (MaterialForm, MaterialAdminForm):
+            for enviado in ({}, {'descripcion': texto_de_textarea(HISTORICO)}, {'descripcion': ''}):
+                with self.subTest(clase=clase, enviado=enviado):
+                    material = Material(pk=19, nombre='Material', descripcion=HISTORICO, **TABLERO)
+                    material._state.adding = False
+                    formulario = clase({**TABLERO, 'nombre': material.nombre, 'precio': '500', **enviado},
+                                       instance=material)
+                    self.assertTrue(formulario.is_valid(), formulario.errors)
+                    borrado = enviado == {'descripcion': ''}
+                    self.assertEqual('descripcion' in formulario.changed_data, borrado)
+                    self.assertEqual('descripcion' in formulario.campos_actualizacion(), borrado)
+                    self.assertEqual(formulario.cleaned_data['descripcion'], '' if borrado else HISTORICO)
 
     def test_alta_edicion_y_guardado_parcial_de_los_cinco_campos(self):
         casos = (

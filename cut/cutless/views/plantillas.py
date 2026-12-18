@@ -79,6 +79,7 @@ def crear_plantilla(request):
             form.initial['nombre'] = f"Plantilla de {optimizacion.fecha.strftime('%d/%m/%Y')}"
             form.initial['ancho_tablero'] = ancho_mostrar
             form.initial['alto_tablero'] = alto_mostrar
+            form.initial['espesor_mm'] = optimizacion.espesor_mm
             form.initial['unidad_medida'] = unidad_opt
             form.initial['piezas'] = piezas_como_csv(optimizacion.piezas)
             form.initial['permitir_rotacion'] = optimizacion.permitir_rotacion
@@ -153,6 +154,7 @@ def usar_plantilla(request, pk):
         'ancho_tablero': medida_editable(plantilla.ancho_tablero, plantilla.unidad_medida),
         'alto_tablero': medida_editable(plantilla.alto_tablero, plantilla.unidad_medida),
         'margen_corte': margen_en_mm(plantilla.margen_corte),
+        'espesor_mm': plantilla.espesor_mm,
         'permitir_rotacion': plantilla.permitir_rotacion, 'piezas': piezas_como_csv(plantilla.piezas),
     }, instance=plantilla)
     if not validacion.is_valid():
@@ -175,6 +177,7 @@ def usar_plantilla(request, pk):
     tablero_form = TableroForm(user=request.user, initial={
         'ancho': ancho_mostrar,
         'alto': alto_mostrar,
+        'espesor_mm': plantilla.espesor_mm,
         'unidad_medida': unidad,
         'permitir_rotacion': plantilla.permitir_rotacion,
         'margen_corte': margen_mm,

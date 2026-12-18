@@ -1,6 +1,7 @@
 """Generacion de reportes Excel."""
 import io
 
+from ..espesor import espesor_legible
 from ..units import convertir_a_cm, convertir_desde_cm, obtener_factor_area_desde_cm2, obtener_simbolo_area, obtener_simbolo_unidad
 
 def celda_texto(hoja, fila, columna, texto):
@@ -78,6 +79,12 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
             ws1[f'B{row}'] = valor
         row += 1
     
+    ws1[f'A{row}'] = 'Espesor (mm):'
+    ws1[f'A{row}'].font = Font(bold=True)
+    ws1[f'B{row}'] = (optimizacion.espesor_mm if optimizacion.espesor_mm is not None
+                      else espesor_legible(None))
+    row += 1
+
     # Información de costos (si existe)
     costo_total = optimizacion.get_costo_total()
     if costo_total or optimizacion.precio_tablero or optimizacion.mano_obra:

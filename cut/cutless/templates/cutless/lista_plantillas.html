@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load static %}
+{% load espesor static %}
 
 {% block body_class %}templates-page{% endblock %}
 
@@ -79,6 +79,7 @@
             <p class="card-text">{{ plantilla.descripcion|truncatewords:15 }}</p>
             {% endif %}
             <p class="mb-2"><strong>Tablero:</strong> {{ plantilla.ancho_tablero|floatformat:2 }} × {{ plantilla.alto_tablero|floatformat:2 }} cm</p>
+            <p class="mb-2"><strong>Espesor:</strong> {{ plantilla.espesor_mm|espesor_legible }}</p>
             <p class="mb-2"><strong>Tipos de pieza:</strong> {{ plantilla.get_piezas_list|length }}</p>
             <p class="mb-0"><strong>Rotación:</strong> {% if plantilla.permitir_rotacion %}Sí{% else %}No{% endif %}</p>
           </div>
@@ -124,6 +125,7 @@
             <p class="card-text">{{ plantilla.descripcion|truncatewords:15 }}</p>
             {% endif %}
             <p class="mb-2"><strong>Tablero:</strong> {{ plantilla.ancho_tablero|floatformat:2 }} × {{ plantilla.alto_tablero|floatformat:2 }} cm</p>
+            <p class="mb-2"><strong>Espesor:</strong> {{ plantilla.espesor_mm|espesor_legible }}</p>
             <p class="mb-2"><strong>Tipos de pieza:</strong> {{ plantilla.get_piezas_list|length }}</p>
             <p class="mb-0"><strong>Rotación:</strong> {% if plantilla.permitir_rotacion %}Sí{% else %}No{% endif %}</p>
           </div>
