@@ -19,6 +19,23 @@ La migración `0012_espesor_materiales` añade las tres columnas y sus restricci
 
 Se revisaron el alta del optimizador, la edición de plan, el renombrado, la duplicación, el resultado persistido, el historial, las descargas y la impresión, los flujos desde plantilla y el cierre de presupuestos. El almacenamiento del espesor usa el formulario y los modelos. La geometría, la rotación, la sierra, las áreas, el desperdicio y el costo conservan sus entradas y fórmulas existentes.
 
+## Espesores iniciales de los materiales predefinidos
+
+| Material | Dimensiones (cm) | Espesor inicial (mm) |
+| --- | --- | ---: |
+| OSB | 122 × 244 | 11,1 |
+| MDF | 122 × 244 | 18 |
+| MDF | 183 × 244 | 18 |
+| Melamina | 183 × 244 | 18 |
+| Contrachapado | 122 × 244 | 15 |
+| Tablero | 152 × 244 | 18 |
+
+La migración de datos `0013_espesores_materiales_predefinidos` actualiza únicamente `espesor_mm` en las fichas predefinidas con nombre y dimensiones exactos de la tabla y cuyo espesor sea `NULL`. Las dimensiones se comparan en centímetros, que es la unidad interna del catálogo. La migración conserva los valores configurados, los precios, las fichas personalizadas y los registros de optimizaciones históricas, plantillas y presupuestos. Al retroceder a `0012`, los espesores registrados se conservan, ya que el campo admite ediciones posteriores.
+
+En instalaciones nuevas, `crear_materiales_predefinidos` agrega las fichas faltantes y completa los espesores nulos de las fichas correspondientes. Las fichas existentes conservan los demás campos, incluida la descripción. Los valores iniciales se pueden editar desde la administración de materiales. Las ejecuciones posteriores respetan todo espesor vigente.
+
+La regresión de este complemento pasó en SQLite 3.50.4 con 577 pruebas aprobadas y 12 omisiones, y en PostgreSQL 16.2 con 589 aprobadas. Ambas ejecuciones verificaron la migración desde `0012`, la conservación de precios y registros históricos, y la edición de un espesor seguido de una nueva ejecución del comando. También pasaron 83 pruebas de JavaScript. En una instalación vacía de cada motor, el comando dejó exactamente seis fichas con espesor, incluso con dos ejecuciones concurrentes en PostgreSQL. `packing.py` conservó el SHA-256 indicado en este informe.
+
 ## Conservación de datos al aplicar 0012
 
 La comprobación de cierre creó los datos desde la aplicación en `03f1a76`, con el esquema hasta `0011`. Con los mismos archivos y bases, `68ea51c` ejecutó la migración `0012` y leyó los registros existentes. Las capturas canónicas de antes y después fueron idénticas en cada motor.
