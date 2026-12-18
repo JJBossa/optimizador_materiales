@@ -291,7 +291,7 @@ async function editarFicha(page, nombre, espesor) {
       await page.locator('[name="form-0-alto"]').fill('50');
       await page.getByRole('button', {name: 'Generar plan de corte', exact: true}).click();
       await page.waitForURL(/\/resultado\/\d+\//);
-      await page.getByText('Espesor: 10,25 mm', {exact: true}).waitFor();
+      await page.locator('.board-thickness').getByText('10,25 mm', {exact: true}).waitFor();
 
       await page.goto(base + usuario.duplicar);
       assert.equal(await campoEspesor(page).inputValue(), '8,4');

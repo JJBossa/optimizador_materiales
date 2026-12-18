@@ -81,8 +81,8 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
     
     ws1[f'A{row}'] = 'Espesor (mm):'
     ws1[f'A{row}'].font = Font(bold=True)
-    ws1[f'B{row}'] = (optimizacion.espesor_mm if optimizacion.espesor_mm is not None
-                      else espesor_legible(None))
+    espesor = optimizacion.espesor_mm if optimizacion.espesor_mm is not None else espesor_legible(None)
+    ws1[f'B{row}'] = espesor
     row += 1
 
     # Información de costos (si existe)
@@ -136,7 +136,9 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
     ws2 = wb.create_sheet("Piezas")
     
     # Encabezados
-    headers = ['Nombre', 'Ancho', 'Alto', 'Cantidad', 'Área Unitaria', 'Área Total']
+    unidad_opt = getattr(optimizacion, 'unidad_medida', 'cm') or 'cm'
+    unidad = obtener_simbolo_unidad(unidad_opt)
+    headers = ['Nombre', f'Ancho ({unidad})', f'Alto ({unidad})', 'Cantidad', 'Área Unitaria', 'Área Total', 'Espesor (mm)']
     for col, header in enumerate(headers, start=1):
         cell = ws2.cell(row=1, column=col, value=header)
         cell.fill = header_fill
@@ -145,7 +147,6 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
         cell.border = border
     
     # Datos de piezas
-    unidad_opt = getattr(optimizacion, 'unidad_medida', 'cm') or 'cm'
     simbolo_area = obtener_simbolo_area(unidad_opt)
     factor_area = obtener_factor_area_desde_cm2(unidad_opt)
     
@@ -174,6 +175,7 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
         ws2.cell(row=idx, column=4, value=cantidad).border = border
         ws2.cell(row=idx, column=5, value=f"{area_unitaria_mostrar} {simbolo_area}").border = border
         ws2.cell(row=idx, column=6, value=f"{area_total_mostrar} {simbolo_area}").border = border
+        ws2.cell(row=idx, column=7, value=espesor).border = border
         
         total_area_piezas += area_total_cm2
         total_cantidad += cantidad
@@ -187,6 +189,7 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
     # Ajustar ancho de columnas
     for col in range(1, 7):
         ws2.column_dimensions[get_column_letter(col)].width = 15
+    ws2.column_dimensions['G'].width = 20
     
     # === HOJA 3: RESUMEN POR TABLERO ===
     ws3 = wb.create_sheet("Resumen por Tablero")

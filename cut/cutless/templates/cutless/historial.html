@@ -1,12 +1,12 @@
 {% extends 'cutless/base.html' %}
-{% load espesor static initial_assets %}
+{% load espesor medidas static initial_assets %}
 
 {% block body_class %}review-page history-page{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'cutless/css/historial.css' %}?v=history-actions-4">
 <link rel="stylesheet" href="{% static 'cutless/css/history-result-refinement.css' %}?v=history-selection-5">
-<link rel="stylesheet" href="{% static 'cutless/css/board-landscape.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'cutless/css/board-landscape.css' %}?v=cl01c">
 <noscript><style>
   @media (min-width: 768px) {
     .history-card-actions.management-action-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -178,8 +178,8 @@
               <p class="card-text">
                 <strong>Fecha:</strong> {{ optimizacion.fecha|date:"d/m/Y" }}<br>
                 <strong>Hora:</strong> {{ optimizacion.fecha|date:"H:i" }} <span class="text-annotation">(Chile)</span><br>
-                <strong>Tablero:</strong> {{ item.ancho_mostrar }} × {{ item.alto_mostrar }} {{ item.unidad_medida }}<br>
-                <strong>Espesor:</strong> {{ optimizacion.espesor_mm|espesor_legible }}<br>
+                <strong>Dimensiones del tablero:</strong> {{ item.ancho_mostrar|medida_legible }} × {{ item.alto_mostrar|medida_legible }} {{ item.unidad_medida }}<br>
+                <strong>Espesor de tablero:</strong> {{ optimizacion.espesor_mm|espesor_legible }}<br>
                 <strong>Aprovechamiento:</strong>
                 <span class="badge
                      {% if optimizacion.aprovechamiento_total < 30 %}bg-danger
@@ -197,7 +197,7 @@
                 </summary>
                 <div class="mt-2 piezas-details">
                   {% for pieza in piezas %}
-                    <div>• <strong>{{ pieza.nombre }}</strong>: {{ pieza.ancho }}×{{ pieza.alto }}cm (x{{ pieza.cantidad }})</div>
+                    <div>• <strong>{{ pieza.nombre }}</strong>: {{ pieza.ancho|medida_legible }} × {{ pieza.alto|medida_legible }} {{ item.unidad_medida }} (x{{ pieza.cantidad }})</div>
                   {% endfor %}
                 </div>
               </details>
@@ -363,7 +363,8 @@
           <p>Amplía con + y recorre el dibujo con las barras de desplazamiento o deslizando con el dedo.</p>
           <div id="history-board-status" role="status" aria-live="polite"></div>
           <div id="history-board-recovery" class="board-load-recovery" hidden><button type="button" id="history-board-retry" class="btn btn-secondary" data-action="secondary" data-icon="refresh">{% button_icon 'refresh' %}Volver a intentar</button><a href="{% url 'usuarios:login' %}" id="history-board-login" class="btn btn-secondary" hidden>Iniciar sesión</a></div>
-          <div id="history-board-viewport" tabindex="0" aria-label="Dibujo ampliado del tablero">
+          <p class="board-thickness" id="history-board-thickness" hidden></p>
+          <div id="history-board-viewport" tabindex="0" aria-label="Dibujo ampliado del tablero" aria-describedby="history-board-thickness">
             <div id="history-board-canvas"><img id="history-board-image" alt="" hidden></div>
           </div>
           <div id="history-board-pieces"></div>
@@ -375,7 +376,7 @@
     {% include 'cutless/includes/board-loading.html' %}
     <script src="{% static 'cutless/js/utilization.js' %}?v=2"></script>
 <script src="{% static 'cutless/js/modal-history.js' %}?v=2"></script>
-<script src="{% static 'cutless/js/history-board-viewer.js' %}?v=viewer-history-2" defer></script>
+<script src="{% static 'cutless/js/history-board-viewer.js' %}?v=cl01c" defer></script>
 <script>
 // Función para obtener el token CSRF de las cookies
 function getCookie(name) {

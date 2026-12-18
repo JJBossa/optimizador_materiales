@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    {% load espesor l10n %}
+    {% load espesor medidas l10n %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plan de Corte {{ optimizacion.etiqueta }}</title>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'cutless/css/imprimir_plan_corte.css' %}?v=review-2">
+    <link rel="stylesheet" href="{% static 'cutless/css/imprimir_plan_corte.css' %}?v=cl01c">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'cutless/css/print-preview-shell.css' %}?v=names-1" media="screen">
 <link rel="stylesheet" href="{% static 'cutless/css/buttons.css' %}?v=review-2"></head>
@@ -33,12 +33,23 @@
             <!-- Imagen del Plan de Corte (centrada y grande) -->
             <div class="tablero-imagen-container">
                 <div class="tablero-imagen">
-                    <h2>Tablero {{ item.numero }} de {{ num_tableros }}</h2>
-                    <p>Espesor: {{ optimizacion.espesor_mm|espesor_legible }}</p>
+                    <header class="print-board-header">
+                        <h2>Tablero {{ item.numero }} de {{ num_tableros }}</h2>
+                        <dl>
+                            <div><dt>Dimensiones del tablero</dt><dd>{{ ancho_tablero_mostrar|medida_legible }} × {{ alto_tablero_mostrar|medida_legible }} {{ unidad_medida }}</dd></div>
+                            <div><dt>Espesor de tablero</dt><dd>{{ optimizacion.espesor_mm|espesor_legible }}</dd></div>
+                        </dl>
+                    </header>
                     {% include 'cutless/includes/board-drawing.html' %}
-                    <table><thead><tr><th>Referencia</th><th>Pieza</th><th>Medidas ({{ unidad_medida }})</th><th>Cantidad</th></tr></thead><tbody>
-                    {% for pieza in item.catalogo %}<tr><td>P{{ pieza.numero }}</td><td>{{ pieza.nombre }}</td><td>{{ pieza.ancho }} × {{ pieza.alto }}</td><td>{{ pieza.cantidad }}</td></tr>{% endfor %}
-                    </tbody></table>
+                    <table>
+                        <caption>{% if item.catalogo %}Detalle de piezas{% else %}Piezas solicitadas en el pedido{% endif %}</caption>
+                        <thead><tr>{% if item.catalogo %}<th scope="col">Referencia</th>{% endif %}<th scope="col">Pieza</th><th scope="col">Medidas ({{ unidad_medida }})</th><th scope="col">Espesor (mm)</th><th scope="col">Cantidad</th></tr></thead>
+                        <tbody>
+                        {% for pieza in item.catalogo|default:piezas_con_nombre %}
+                            <tr>{% if item.catalogo %}<td>P{{ pieza.numero }}</td>{% endif %}<td>{{ pieza.nombre }}</td><td>{{ pieza.ancho|medida_legible }} × {{ pieza.alto|medida_legible }}</td><td>{{ optimizacion.espesor_mm|espesor_valor }}</td><td>{{ pieza.cantidad }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

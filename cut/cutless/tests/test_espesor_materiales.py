@@ -9,6 +9,8 @@ from django.test import TestCase, TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 from openpyxl import load_workbook
+from PIL import Image
+from reportlab import rl_config
 
 from cutless.models import Material, Optimizacion, Plantilla, Presupuesto, TableroOptimizacion
 
@@ -120,20 +122,54 @@ class EspesorTests(TestCase):
                          .status_code, 302)
         self.assertEqual(Optimizacion.objects.latest('pk').espesor_mm, Decimal('11.1'))
 
-    def test_consulta_y_exportacion_excel_muestran_espesor_o_desconocido_sin_recalcular(self):
-        for entrada, esperado, excel in (('11,1', '11,1 mm', 11.1), ('', 'No especificado', 'No especificado')):
-            self.assertEqual(self.post_plan(espesor_mm=entrada).status_code, 302)
-            plan = Optimizacion.objects.latest('pk')
-            with patch('cutless.services.optimization._regenerar_grafico', side_effect=AssertionError('No recalcular')):
-                for ruta in ('resultado', 'imprimir_plan_corte'):
-                    self.assertContains(self.client.get(reverse('cutless:' + ruta, args=[plan.pk])), esperado)
-                self.assertContains(self.client.get(reverse('cutless:historial')), esperado)
-                response = self.client.get(reverse('cutless:descargar_excel', args=[plan.pk]))
-                with BytesIO(response.content) as archivo:
-                    libro = load_workbook(archivo)
-                    resumen = dict(libro['Resumen'].values)
-                    self.assertEqual(resumen['Espesor (mm):'], excel)
-                    libro.close()
+    def test_consulta_y_exportaciones_muestran_espesor_historico_sin_recalcular(self):
+        casos = (
+            ('11,1', '11,1 mm', 11.1, 'm', '1,22', '2,44', '0,4', '0,5'),
+            ('18', '18 mm', 18, 'mm', '1220', '2440', '400', '500'),
+            ('', 'No especificado', 'No especificado', 'cm', '122', '244', '40', '50'),
+        )
+        for entrada, esperado, excel, unidad, ancho, alto, ancho_pieza, alto_pieza in casos:
+            with self.subTest(espesor=entrada, unidad=unidad):
+                self.assertEqual(self.post_plan(
+                    material=self.material.pk, ancho=ancho, alto=alto, unidad_medida=unidad, espesor_mm=entrada,
+                    **{'form-0-ancho': ancho_pieza, 'form-0-alto': alto_pieza},
+                ).status_code, 302)
+                plan = Optimizacion.objects.latest('pk')
+                Material.objects.filter(pk=self.material.pk).update(espesor_mm=Decimal('25'))
+                antes = Optimizacion.objects.filter(pk=plan.pk).values().get()
+                tableros = list(plan.tableros.values())
+                with patch('cutless.services.optimization._regenerar_grafico', side_effect=AssertionError('No recalcular')):
+                    for ruta in ('resultado', 'imprimir_plan_corte'):
+                        respuesta = self.client.get(reverse('cutless:' + ruta, args=[plan.pk]))
+                        self.assertContains(respuesta, esperado)
+                        self.assertContains(respuesta, 'Espesor (mm)')
+                        self.assertContains(respuesta, f'{ancho} × {alto} {unidad}')
+                    self.assertContains(self.client.get(reverse('cutless:historial')), esperado)
+
+                    visor_url = reverse('cutless:api_tableros', args=[plan.pk])
+                    visor = self.client.get(visor_url, {'modo': 'visor', 'presentacion': 'horizontal', 'tablero': 1})
+                    self.assertIn(f'<strong>{esperado}</strong>', visor.json()['panel'])
+
+                    respuesta = self.client.get(reverse('cutless:descargar_excel', args=[plan.pk]))
+                    with BytesIO(respuesta.content) as archivo:
+                        libro = load_workbook(archivo)
+                        self.assertEqual(dict(libro['Resumen'].values)['Espesor (mm):'], excel)
+                        self.assertEqual(libro['Piezas']['B1'].value, f'Ancho ({unidad})')
+                        self.assertEqual(libro['Piezas']['G1'].value, 'Espesor (mm)')
+                        self.assertEqual(libro['Piezas']['G2'].value, excel)
+                        libro.close()
+
+                    with patch.object(rl_config, 'pageCompression', 0):
+                        respuesta = self.client.get(reverse('cutless:descargar_pdf', args=[plan.pk]))
+                        pdf = b''.join(respuesta.streaming_content)
+                    self.assertGreaterEqual(pdf.count(f'Espesor de tablero: {esperado}'.encode('ascii')), 3)
+                    self.assertGreaterEqual(pdf.count(rb'Espesor \(mm\)'), 2)
+
+                    respuesta = self.client.get(reverse('cutless:descargar_png', args=[plan.pk]))
+                    with Image.open(BytesIO(b''.join(respuesta.streaming_content))) as png:
+                        self.assertEqual(png.info['Description'], f'Espesor de tablero: {esperado}')
+                self.assertEqual(Optimizacion.objects.filter(pk=plan.pk).values().get(), antes)
+                self.assertEqual(list(plan.tableros.values()), tableros)
 
     def test_presupuesto_emitido_congela_espesor_y_mantiene_total(self):
         self.assertEqual(self.post_plan(espesor_mm='11,1').status_code, 302)

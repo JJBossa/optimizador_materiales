@@ -118,8 +118,8 @@ def historial(request):
         numero_mostrado = opt.correlativo
         piezas_procesadas = parsear_piezas_desde_texto(opt.piezas, opt.unidad_medida)
         unidad_opt = getattr(opt, 'unidad_medida', 'cm') or 'cm'
-        ancho_mostrar = round(convertir_desde_cm(opt.ancho_tablero, unidad_opt), 2)
-        alto_mostrar = round(convertir_desde_cm(opt.alto_tablero, unidad_opt), 2)
+        ancho_mostrar = convertir_desde_cm(opt.ancho_tablero, unidad_opt)
+        alto_mostrar = convertir_desde_cm(opt.alto_tablero, unidad_opt)
         # Miniatura derivada del primer tablero, sin regenerar ni guardar archivos.
         vistas = (opt.resultado_extra or {}).get('vistas_web', {})
         vista = vistas.get('1')

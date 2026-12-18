@@ -1,5 +1,5 @@
 {% extends 'cutless/base.html' %}
-{% load espesor static l10n %}
+{% load static l10n %}
 
 {% block body_class %}review-page result-page{% endblock %}
 
@@ -15,9 +15,9 @@ try {
   }
 } catch (_) {}
 </script>
-<link rel="stylesheet" href="{% static 'cutless/css/resultado.css' %}?v=cleanup-2">
+<link rel="stylesheet" href="{% static 'cutless/css/resultado.css' %}?v=cl01c">
 <link rel="stylesheet" href="{% static 'cutless/css/history-result-refinement.css' %}?v=cleanup-2">
-<link rel="stylesheet" href="{% static 'cutless/css/board-landscape.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'cutless/css/board-landscape.css' %}?v=cl01c">
 {% endblock %}
 
 {% block content %}
@@ -25,7 +25,6 @@ try {
     <div class="page-header__text">
       <h1 class="page-title">Resultado del plan de corte</h1>
       <p class="text-muted mb-0">{{ optimizacion.etiqueta }}</p>
-      <p class="text-muted mb-0">Espesor: {{ optimizacion.espesor_mm|espesor_legible }}</p>
     </div>
     <div class="page-header__actions">
       <a href="{% url 'cutless:renombrar_optimizacion' optimizacion.id %}" class="btn btn-secondary" data-action="secondary" data-icon="edit">{% if optimizacion.nombre %}Cambiar nombre{% else %}Nombrar trabajo{% endif %}</a>
@@ -150,10 +149,10 @@ try {
       <div class="board-zoom"><button type="button" class="btn btn-secondary btn-icon" id="board-zoom-out" aria-label="Reducir tablero" data-action="secondary" data-icon="minus"></button><output id="board-zoom-value" aria-live="polite">100%</output><button type="button" class="btn btn-secondary btn-icon" id="board-zoom-in" aria-label="Ampliar tablero" data-action="secondary" data-icon="plus"></button><button type="button" class="btn btn-secondary" id="board-fit" data-action="secondary" data-icon="expand">Ajustar tablero</button></div>
     </div>
     <div class="modal-body board-viewer-body">
-      <section class="board-canvas-section"><p class="board-note" id="board-navigation-help">Amplía con + y recorre el dibujo con las barras de desplazamiento o deslizando con el dedo.</p><div id="board-viewport" tabindex="0" aria-label="Dibujo ampliado del tablero" aria-describedby="board-navigation-help"><div id="board-canvas"></div></div></section>
+      <section class="board-canvas-section"><p class="board-note" id="board-navigation-help">Amplía con + y recorre el dibujo con las barras de desplazamiento o deslizando con el dedo.</p><p class="board-thickness" id="board-viewer-thickness"></p><div id="board-viewport" tabindex="0" aria-label="Dibujo ampliado del tablero" aria-describedby="board-navigation-help board-viewer-thickness"><div id="board-canvas"></div></div></section>
       <aside id="board-viewer-data" aria-label="Medidas y piezas del tablero"></aside>
     </div>
   </div></div>
 </div>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'cutless/js/result-reveal.js' %}?v=2"></script><script src="{% static 'cutless/js/utilization.js' %}?v=1"></script><script src="{% static 'cutless/js/board-deck.js' %}?v=utilization-1"></script><script src="{% static 'cutless/js/board-viewer.js' %}?v=utilization-1"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'cutless/js/result-reveal.js' %}?v=2"></script><script src="{% static 'cutless/js/utilization.js' %}?v=1"></script><script src="{% static 'cutless/js/board-deck.js' %}?v=utilization-1"></script><script src="{% static 'cutless/js/board-viewer.js' %}?v=cl01c"></script>{% endblock %}
