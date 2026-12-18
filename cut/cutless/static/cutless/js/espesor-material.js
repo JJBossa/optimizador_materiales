@@ -7,6 +7,7 @@
     material.addEventListener('change', () => {
         if (material.value === materialAnterior) return;
         materialAnterior = material.value;
+        if (window.cambioDesdeDropdown) return;
         espesor.value = material.selectedOptions[0]?.dataset.espesorMm ?? '';
     });
 })();

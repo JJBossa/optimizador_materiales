@@ -10,9 +10,12 @@
       {% for medida in tablero_form.medidas_habituales %}
       <li><a class="dropdown-item" href="#" data-medida="{{ medida.clave }}"
              data-nombre="{{ medida.nombre }}" data-ancho-cm="{{ medida.ancho_cm|unlocalize }}"
-             data-alto-cm="{{ medida.alto_cm|unlocalize }}">{{ medida.nombre }} ({{ medida.ancho_texto }}×{{ medida.alto_texto }} {{ medida.unidad }})</a></li>
+             data-alto-cm="{{ medida.alto_cm|unlocalize }}" data-espesor-mm="{{ medida.espesor_texto }}">
+        <span data-medida-dimensiones>{{ medida.nombre }} ({{ medida.ancho_texto }}×{{ medida.alto_texto }} {{ medida.unidad }})</span>
+        · {% if medida.espesor_texto %}{{ medida.espesor_texto }} mm{% else %}No especificado{% endif %}
+      </a></li>
       {% endfor %}
     </ul>
   </div>
-  <p class="form-text">Puedes elegir un tipo y medida habitual o escribir tus propias medidas abajo. La selección habitual se guarda con el corte. Si hay un material coincidente, también se seleccionará y se actualizará su precio.</p>
+  <p class="form-text">Elige un tablero para completar sus medidas y espesor, o ingrésalos manualmente.{% if tablero_form.puede_editar_costos %} Si hay un material coincidente en tu biblioteca, también se seleccionará para los costos.{% endif %}</p>
 </div>

@@ -1,0 +1,54 @@
+{% load initial_assets %}
+<div class="board-measure-row">
+  <div class="board-measure-field">
+    <label for="ancho_tablero" id="label_ancho">
+      {% inline_asset 'icons/ancho.svg' 'cl-icon cl-icon--label' 18 %}
+      Ancho del tablero <span id="unidad_ancho">({{ tablero_form.unidad_medida.value|default:"cm" }})</span>
+    </label>
+    <div>
+      {{ tablero_form.ancho }}
+      <small id="ancho_rango" class="form-text text-muted dimension-range" data-dimension-kind="tablero">{{ tablero_form.ancho.help_text }}</small>
+      {% if tablero_form.ancho.errors %}<div class="text-danger">{{ tablero_form.ancho.errors }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="board-measure-field">
+    <label for="alto_tablero" id="label_alto">
+      {% inline_asset 'icons/alto.png' 'cl-icon cl-icon--label' 18 %}
+      Alto del tablero <span id="unidad_alto">({{ tablero_form.unidad_medida.value|default:"cm" }})</span>
+    </label>
+    <div>
+      {{ tablero_form.alto }}
+      <small id="alto_rango" class="form-text text-muted dimension-range" data-dimension-kind="tablero">{{ tablero_form.alto.help_text }}</small>
+      {% if tablero_form.alto.errors %}<div class="text-danger">{{ tablero_form.alto.errors }}</div>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="board-measure-row">
+  <div class="board-measure-field">
+    <label for="{{ tablero_form.espesor_mm.id_for_label }}">{{ tablero_form.espesor_mm.label }}</label>
+    <div>
+      {{ tablero_form.espesor_mm }}
+      <small class="form-text text-muted" id="{{ tablero_form.espesor_mm.auto_id }}_helptext">{{ tablero_form.espesor_mm.help_text }}</small>
+      {% if tablero_form.espesor_mm.errors %}<div class="text-danger">{{ tablero_form.espesor_mm.errors }}</div>{% endif %}
+    </div>
+  </div>
+  <div class="board-measure-field">
+    <label for="{{ tablero_form.margen_corte.id_for_label }}">
+      {% inline_asset 'icons/margen.png' 'cl-icon cl-icon--label' 18 %}
+      Ancho de corte de la sierra <span class="unidad-margen">(mm)</span>
+    </label>
+    <div>
+      {{ tablero_form.margen_corte }}
+      <small id="margen_corte_rango" class="form-text text-muted dimension-range" data-dimension-kind="sierra">Rango permitido: de 0 a 10 mm. 0 significa sin separación.</small>
+      {% if tablero_form.margen_corte.errors %}<div class="text-danger">{{ tablero_form.margen_corte.errors }}</div>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="form-check">
+  {{ tablero_form.permitir_rotacion }}
+  <label class="form-check-label" for="{{ tablero_form.permitir_rotacion.id_for_label }}">
+    {% inline_asset 'icons/rotacion.svg' 'cl-icon cl-icon--label' 18 %}
+    {{ tablero_form.permitir_rotacion.label }}
+  </label>
+  <small id="{{ tablero_form.permitir_rotacion.auto_id }}_helptext" class="form-text text-muted d-block">{{ tablero_form.permitir_rotacion.help_text }}</small>
+</div>

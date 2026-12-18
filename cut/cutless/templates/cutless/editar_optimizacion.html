@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'cutless/css/index.css' %}?v=vis06">
+<link rel="stylesheet" href="{% static 'cutless/css/index.css' %}?v=cl01a">
 {% endblock %}
 
 {% block extra_js %}
@@ -10,8 +10,8 @@
 <script src="{% static 'cutless/js/units.js' %}?v=1"></script>
 <script src="{% static 'cutless/js/piece-formset.js' %}?v=2"></script>
 {{ materiales_data|json_script:"materiales-data" }}
-<script src="{% static 'cutless/js/medidas-pred.js' %}?v=presets-2"></script>
-<script src="{% static 'cutless/js/espesor-material.js' %}?v=cl01" defer></script>
+<script src="{% static 'cutless/js/medidas-pred.js' %}?v=cl01a"></script>
+<script src="{% static 'cutless/js/espesor-material.js' %}?v=cl01a" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -27,7 +27,6 @@
 
 <form method="post" action="{% url 'cutless:editar_optimizacion' optimizacion.id %}" id="optimizacion-form" data-loading-optimization>
     {% csrf_token %}
-    {{ tablero_form.medida_habitual }}
     {% include 'cutless/includes/optimization-name-field.html' with field=tablero_form.nombre_optimizacion %}
 
     <!-- Sección: Dimensiones del Tablero -->
@@ -42,8 +41,7 @@
         </button>
       </div>
       <div class="card-body">
-        <!-- Dropdown de tableros predefinidos se creará aquí dinámicamente -->
-        <div id="medidas-pred-container"></div>
+        {% include 'cutless/includes/medidas-habituales.html' %}
         <div class="row mb-3">
           <div class="col-md-12">
             <div class="d-flex align-items-end gap-3">
@@ -59,50 +57,7 @@
             </div>
           </div>
         </div>
-        <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="ancho_tablero" id="label_ancho">Ancho del tablero <span id="unidad_ancho">({{ tablero_form.unidad_medida.value|default:"cm" }})</span></label>
-            {{ tablero_form.ancho }}
-            <small class="form-text text-muted">{{ tablero_form.ancho.help_text }}</small>
-            <small id="ancho_rango" class="form-text text-muted dimension-range" data-dimension-kind="tablero">{{ tablero_form.ancho.help_text }}</small>
-            {% if tablero_form.ancho.errors %}
-              <div class="text-danger">{{ tablero_form.ancho.errors }}</div>
-            {% endif %}
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="alto_tablero" id="label_alto">Alto del tablero <span id="unidad_alto">({{ tablero_form.unidad_medida.value|default:"cm" }})</span></label>
-            {{ tablero_form.alto }}
-            <small class="form-text text-muted">{{ tablero_form.alto.help_text }}</small>
-            <small id="alto_rango" class="form-text text-muted dimension-range" data-dimension-kind="tablero">{{ tablero_form.alto.help_text }}</small>
-            {% if tablero_form.alto.errors %}
-              <div class="text-danger">{{ tablero_form.alto.errors }}</div>
-            {% endif %}
-          </div>
-          <div class="col-md-6 mb-3">
-            {% include 'cutless/includes/espesor-field.html' with campo=tablero_form.espesor_mm only %}
-          </div>
-        </div>
-        <!-- Opciones avanzadas -->
-        <div class="row mt-3">
-          <div class="col-md-6 mb-3">
-            <div class="form-check">
-              {{ tablero_form.permitir_rotacion }}
-              <label class="form-check-label" for="{{ tablero_form.permitir_rotacion.id_for_label }}">
-                {{ tablero_form.permitir_rotacion.label }}
-              </label>
-              <small class="form-text text-muted d-block">{{ tablero_form.permitir_rotacion.help_text }}</small>
-            </div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="{{ tablero_form.margen_corte.id_for_label }}">{{ tablero_form.margen_corte.label }} <span class="unidad-margen">(mm)</span></label>
-            {{ tablero_form.margen_corte }}
-            <small class="form-text text-muted">{{ tablero_form.margen_corte.help_text }}</small>
-            <small id="margen_corte_rango" class="form-text text-muted dimension-range" data-dimension-kind="sierra">Rango permitido: de 0 a 10 mm. 0 significa sin separación.</small>
-            {% if tablero_form.margen_corte.errors %}
-              <div class="text-danger">{{ tablero_form.margen_corte.errors }}</div>
-            {% endif %}
-          </div>
-        </div>
+        {% include 'cutless/includes/tablero-campos.html' %}
       </div>
     </div>
 

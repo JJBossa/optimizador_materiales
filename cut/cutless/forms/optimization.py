@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from django import forms
 from django.core import signing
 from django.db.models import Q
+from django.utils.functional import cached_property
 from ..units import UNIDADES_CHOICES as OPCIONES_UNIDAD
 from ..units import (
     CENTIMETROS_POR_UNIDAD, LADO_MAX_CM, LADO_PIEZA_MIN_CM, LADO_TABLERO_MIN_CM,
@@ -19,7 +20,8 @@ from .piezas import NombrePiezaField
 from ..materiales import precio_material_valido
 from ..models import Material, Cliente, Proyecto
 from ..permissions import usuario_tiene_permiso
-from ..board_presets import CATALOGO, medida_valida
+from ..board_presets import CATALOGO, espesores_habituales, medida_valida
+from ..espesor import espesor_para_entrada
 
 class NombreOptimizacionForm(forms.Form):
     nombre_optimizacion = NombreLimitadoField(
@@ -131,18 +133,25 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
         widget=forms.HiddenInput(attrs={'id': 'medida_habitual'}))
     UNIDADES_CHOICES = OPCIONES_UNIDAD
     
-    @property
+    @cached_property
     def medidas_habituales(self):
         from ..units import convertir_desde_cm
         unidad = self['unidad_medida'].value() or 'cm'
         if unidad not in dict(self.UNIDADES_CHOICES):
             unidad = 'cm'
-        catalogo = CATALOGO
-        return [dict(clave=clave, nombre=nombre, ancho_cm=ancho, alto_cm=alto,
-                     ancho=convertir_desde_cm(ancho, unidad), alto=convertir_desde_cm(alto, unidad), unidad=unidad,
-                     ancho_texto=format(convertir_desde_cm(ancho, unidad), '.6f').rstrip('0').rstrip('.').replace('.', ','),
-                     alto_texto=format(convertir_desde_cm(alto, unidad), '.6f').rstrip('0').rstrip('.').replace('.', ','))
-                for clave, nombre, ancho, alto in catalogo]
+        espesores = espesores_habituales()
+        opciones = []
+        for clave, nombre, ancho, alto in CATALOGO:
+            ancho_unidad = convertir_desde_cm(ancho, unidad)
+            alto_unidad = convertir_desde_cm(alto, unidad)
+            espesor = espesores.get(clave)
+            opciones.append(dict(
+                clave=clave, nombre=nombre, ancho_cm=ancho, alto_cm=alto, unidad=unidad,
+                ancho_texto=format(ancho_unidad, '.6f').rstrip('0').rstrip('.').replace('.', ','),
+                alto_texto=format(alto_unidad, '.6f').rstrip('0').rstrip('.').replace('.', ','),
+                espesor_texto=espesor_para_entrada(espesor) if espesor is not None else '',
+            ))
+        return opciones
 
     @property
     def ejemplo_unidad(self):
@@ -187,18 +196,19 @@ class TableroForm(MedidasClarasMixin, NombreOptimizacionForm):
     )
     
     espesor_mm = EspesorEntradaField(
+        label='Espesor de tablero (mm)',
         widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ej.: 11,1'}),
     )
 
     permitir_rotacion = forms.BooleanField(
-        label="Permitir rotación automática",
+        label="Permitir girar las piezas",
         required=False,
         initial=True,
         widget=forms.CheckboxInput(attrs={
             'class': 'form-check-input',
             'id': 'permitir_rotacion'
         }),
-        help_text="El sistema intentará rotar piezas 90° si mejora el aprovechamiento"
+        help_text="El cálculo puede girarlas 90°. Desactívalo si debes respetar la veta o el dibujo."
     )
     
     margen_corte = DecimalEntradaField(
