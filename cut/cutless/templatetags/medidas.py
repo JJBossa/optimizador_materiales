@@ -19,9 +19,10 @@ def medida_legible(valor):
 
 @register.simple_tag
 def rotulo_plano(retazo, plano, solo_impresion=False):
-    if solo_impresion:
-        # El CSS de impresión limita la altura del SVG a 115 mm.
-        escala = min(510 / plano['vista_ancho'], (115 * 72 / 25.4) / plano['vista_alto'])
-        return rotulo_retazo(retazo, escala=escala, minimo=7, maximo=9)
-    # Referencia de 300 px para que el SVG sirva también en móviles y miniaturas.
-    return rotulo_retazo(retazo, escala=300/plano['vista_ancho'], minimo=9, maximo=11)
+    if not solo_impresion:
+        # El navegador ajusta el rótulo a partir del tamaño renderizado.
+        return dict(girar=retazo['girar_referencia'], referencia=retazo['texto_referencia'],
+                    medidas=0, separacion=0)
+    # El CSS de impresión limita la altura del SVG a 115 mm.
+    escala = min(510 / plano['vista_ancho'], (115 * 72 / 25.4) / plano['vista_alto'])
+    return rotulo_retazo(retazo, escala=escala, minimo=7, maximo=9)

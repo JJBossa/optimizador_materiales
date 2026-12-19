@@ -1,6 +1,6 @@
 {% load l10n medidas %}
         {% if item.plano %}{% with plano=item.plano %}
-        <svg class="board-drawing" viewBox="{{ plano.origen|unlocalize }} {{ plano.origen|unlocalize }} {{ plano.vista_ancho|unlocalize }} {{ plano.vista_alto|unlocalize }}" role="img" aria-label="Tablero horizontal {{ plano.cota_ancho }} por {{ plano.cota_alto }} {{ unidad_medida }}" xmlns="http://www.w3.org/2000/svg">
+        <svg class="board-drawing" viewBox="{{ plano.origen|unlocalize }} {{ plano.origen|unlocalize }} {{ plano.vista_ancho|unlocalize }} {{ plano.vista_alto|unlocalize }}" role="img" aria-label="Tablero horizontal {{ plano.cota_ancho }} por {{ plano.cota_alto }} {{ unidad_medida }}" xmlns="http://www.w3.org/2000/svg"{% if plano.sobrantes and not solo_impresion %} data-remnant-font-cap="{{ plano.texto_cota|unlocalize }}"{% endif %}>
           <defs><pattern id="scrap-{{ item.numero }}" width="4" height="4" patternUnits="userSpaceOnUse"><path class="board-scrap-hatch" d="M-1 1L1-1M0 4L4 0M3 5L5 3" stroke="#263238" stroke-width=".25" opacity=".35"/></pattern></defs>
           <rect class="board-sheet-background" width="{{ plano.ancho|unlocalize }}" height="{{ plano.alto|unlocalize }}" fill="#F4F3EE" stroke="#4E2D01" stroke-width="2" vector-effect="non-scaling-stroke"/>
           <g class="board-dimensions" font-size="{{ plano.texto_cota|unlocalize }}" text-anchor="middle">
@@ -16,9 +16,11 @@
             <defs><clipPath id="scrap-label-{{ item.numero }}-{{ resto.referencia }}"><rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}"/></clipPath></defs>
             {% rotulo_plano resto plano solo_impresion as rotulo %}
             <g clip-path="url(#scrap-label-{{ item.numero }}-{{ resto.referencia }})">
-              <g transform="translate({{ resto.cx|unlocalize }} {{ resto.cy|unlocalize }}){% if rotulo.girar %} rotate(-90){% endif %}" dominant-baseline="central" text-anchor="middle" fill="#164F53" pointer-events="none">
-                <text y="{% if rotulo.medidas %}-{{ rotulo.separacion|unlocalize }}{% else %}0{% endif %}" font-size="{{ rotulo.referencia|unlocalize }}" font-weight="700">{{ resto.referencia }}</text>
-                {% if rotulo.medidas %}<text y="{{ rotulo.separacion|unlocalize }}" font-size="{{ rotulo.medidas|unlocalize }}" data-remnant-dimensions="">{{ resto.medidas_plano }}</text>{% endif %}
+              <g transform="translate({{ resto.cx|unlocalize }} {{ resto.cy|unlocalize }})" dominant-baseline="central" text-anchor="middle" fill="#164F53" pointer-events="none">
+                <g{% if rotulo.girar %} transform="rotate(-90)"{% endif %}{% if not solo_impresion %} data-remnant-label="{{ rotulo.referencia|unlocalize }}"{% if rotulo.girar %} data-remnant-vertical=""{% endif %}{% endif %}>
+                  <text y="{% if rotulo.medidas %}-{{ rotulo.separacion|unlocalize }}{% else %}0{% endif %}" font-size="{{ rotulo.referencia|unlocalize }}" font-weight="700">{{ resto.referencia }}</text>
+                  {% if rotulo.medidas or not solo_impresion %}<text y="{{ rotulo.separacion|unlocalize }}" font-size="{{ rotulo.medidas|unlocalize }}" data-remnant-dimensions=""{% if not rotulo.medidas %} display="none"{% endif %}>{{ resto.medidas_plano }}</text>{% endif %}
+                </g>
               </g>
             </g>
           </g>

@@ -71,6 +71,26 @@ async function exportExamples(page) {
     }
 }
 
+async function verificarRotulosCD01(board, medidasVisibles) {
+    for (const ref of ['R01', 'R02', 'R03', 'R04']) {
+        const marcador = board.locator(`[data-remnant-marker="${ref}"]`);
+        const dimensiones = marcador.locator('[data-remnant-dimensions]');
+        await dimensiones.waitFor({state: medidasVisibles.includes(ref) ? 'visible' : 'hidden'});
+        assert.ok(await marcador.getByText(ref, {exact: true}).isVisible());
+    }
+    const fuera = await board.locator('[data-remnant-dimensions]:visible').evaluateAll(labels =>
+        labels.flatMap(label => {
+            const marcador = label.closest('[data-remnant-marker]');
+            const rect = marcador.querySelector('rect').getBoundingClientRect();
+            const [referencia, dimensiones] = Array.from(label.parentElement.children, nodo => nodo.getBoundingClientRect());
+            const dentro = box => box.left >= rect.left-.5 && box.top >= rect.top-.5 &&
+                box.right <= rect.right+.5 && box.bottom <= rect.bottom+.5;
+            const separadas = referencia.right <= dimensiones.left+.5 || referencia.bottom <= dimensiones.top+.5;
+            return dentro(referencia) && dentro(dimensiones) && separadas ? [] : [marcador.dataset.remnantMarker];
+        }));
+    assert.deepEqual(fuera, [], 'Los dos renglones quedan separados dentro de cada retazo');
+}
+
 async function run(browser, mobile) {
     const costs = !mobile;
     const mode = mobile ? 'movil' : 'escritorio';
@@ -94,10 +114,19 @@ async function run(browser, mobile) {
         await scraps.getByText('R01', {exact: true}).waitFor();
         assert.equal(await board.locator('.result-costs').count(), costs ? 1 : 0);
         assert.equal(await board.locator('[data-remnant-marker="R01"]').count(), 1);
+        await verificarRotulosCD01(board, mobile ? ['R02'] : ['R01', 'R02', 'R03', 'R04']);
         assert.equal(await board.locator(drawingLabel).textContent(), measures);
         const narrow = board.locator('[data-remnant-marker="R01"]');
-        assert.equal(await narrow.locator('[data-remnant-dimensions]').count(), 0);
         assert.match(await narrow.locator('title').textContent(), /R01 · .+ × .+/);
+        if (!mobile) {
+            assert.equal(await narrow.locator('[data-remnant-label]').getAttribute('transform'), 'rotate(-90)');
+            await page.setViewportSize({width: 1280, height: 900});
+            await verificarRotulosCD01(board, ['R01', 'R02', 'R03', 'R04']);
+            await page.setViewportSize({width: 390, height: 844});
+            await verificarRotulosCD01(board, ['R02']);
+            await page.setViewportSize({width: 1440, height: 1100});
+            await verificarRotulosCD01(board, ['R01', 'R02', 'R03', 'R04']);
+        }
         const firstId = await scraps.locator('.remnant-ref').first().getAttribute('title');
         assert.match(firstId, /OPT-\d+-V[\dA-F]{16}-T01-R01/);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
@@ -127,11 +156,21 @@ async function run(browser, mobile) {
             mobile ? '.navbar-custom { visibility: hidden !important; }' : undefined);
         await board.getByRole('button', {name: /Abrir visor del tablero/}).click();
         const viewer = page.locator('#modalTablero.show');
+        await viewer.locator(drawingLabel).waitFor();
+        const narrowInViewer = viewer.locator('[data-remnant-marker="R01"] [data-remnant-dimensions]');
+        await narrowInViewer.waitFor({state: mobile ? 'hidden' : 'visible'});
         await viewer.getByRole('button', {name: 'Ampliar tablero'}).click();
         assert.equal(await viewer.locator('#board-zoom-value').innerText(), '125%');
         assert.equal(await viewer.locator(drawingLabel).textContent(), measures);
         assert.equal(await viewer.locator('[data-remnant-filters]').evaluate(el => el.open), false);
-        if (mobile) await screenshot(viewer.locator('#board-viewport'), 'plano-movil.png');
+        if (mobile) {
+            await screenshot(viewer.locator('#board-viewport'), 'plano-movil.png');
+            const zoom = viewer.getByRole('button', {name: 'Ampliar tablero'});
+            for (let i = 0; i < 3; i++) await zoom.click();
+            await narrowInViewer.waitFor();
+            await viewer.getByRole('button', {name: 'Ajustar tablero'}).click();
+            await narrowInViewer.waitFor({state: 'hidden'});
+        }
         assert.equal(await viewer.locator('.remnant-ref').first().getAttribute('title'), firstId);
         await viewer.getByRole('button', {name: 'Tablero siguiente'}).click();
         assert.match(await viewer.locator('.remnant-ref').first().getAttribute('title'), /-T02-R01$/);
@@ -153,10 +192,15 @@ async function run(browser, mobile) {
         await page.goto(base + '/cutless/historial/');
         const id = result.split('/').filter(Boolean).at(-1);
         const thumbnail = page.locator(`[data-history-board-id="${id}"]`);
+        await thumbnail.locator(drawingLabel).waitFor();
         assert.equal(await thumbnail.locator(drawingLabel).textContent(), measures);
+        await thumbnail.locator('[data-remnant-marker="R01"] [data-remnant-dimensions]').waitFor({state: 'hidden'});
         await thumbnail.click();
         const history = page.locator('#modalImagen.show');
         await history.locator('.remnant-ref').first().waitFor();
+        await history.locator(drawingLabel).waitFor();
+        await history.locator('[data-remnant-marker="R01"] [data-remnant-dimensions]')
+            .waitFor({state: mobile ? 'hidden' : 'visible'});
         assert.equal(await history.locator('.remnant-ref').first().getAttribute('title'), firstId);
         assert.equal(await history.locator(drawingLabel).textContent(), measures);
         if (costs) await screenshot(history.locator('.history-landscape-main'), 'visor-historial.png');
