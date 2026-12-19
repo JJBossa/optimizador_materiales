@@ -1,4 +1,4 @@
-/* Recorridos CL-01A y CL-01B en Chromium con fichas sintéticas. */
+/* Recorridos de medidas habituales y validación de entradas con fichas sintéticas. */
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
@@ -17,6 +17,7 @@ const presets = [
 ];
 
 const campoEspesor = page => page.getByLabel('Espesor de tablero (mm)', {exact:true});
+const textoBoton = page => page.locator('#tableros-dropdown').textContent();
 async function login(page, usuario) {
   const url = base + fixture.login;
   await page.goto(url);
@@ -140,12 +141,19 @@ async function recorrer(page, usuario, movil, conCostos) {
   await verificarDisposicion(page, movil);
   const espesor = campoEspesor(page);
   assert.equal(await espesor.inputValue(), '');
+  assert.equal(await textoBoton(page), 'Elegir medidas habituales');
   for (const [clave, nombre, ancho, alto, valor] of presets) {
     await elegir(page, clave, `${nombre} · ${valor} mm`);
     assert.equal(await page.locator('#ancho_tablero').inputValue(), ancho);
     assert.equal(await page.locator('#alto_tablero').inputValue(), alto);
     assert.equal(await espesor.inputValue(), valor);
+    assert.equal(await textoBoton(page), `${nombre.replace('×', ' × ')} · ${valor} mm`);
   }
+
+  await elegir(page, 'contrachapado');
+  await espesor.fill('');
+  assert.equal(await textoBoton(page), 'Contrachapado (122 × 244 cm) · No especificado');
+  assert.ok(await page.locator('#tableros-dropdown').evaluate(button => button.scrollWidth <= button.clientWidth));
 
   await elegir(page, 'osb-122x244');
   if (movil && !conCostos) {
@@ -165,24 +173,34 @@ async function recorrer(page, usuario, movil, conCostos) {
   await page.locator('#ancho_tablero').fill('123');
   assert.equal(await espesor.inputValue(), '');
   assert.equal(await page.locator('#medida_habitual').inputValue(), '');
+  assert.equal(await textoBoton(page), 'Elegir medidas habituales');
 
   await elegir(page, 'osb-122x244');
+  await espesor.fill('9.50');
+  assert.equal(await espesor.inputValue(), '9.50');
+  assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 9,5 mm');
   await espesor.fill('9,5');
   await page.locator('#ancho_tablero').fill('123');
   assert.equal(await espesor.inputValue(), '9,5');
+  assert.equal(await textoBoton(page), 'Elegir medidas habituales');
 
   await page.locator('#unidad_medida_selector').selectOption('m');
   await elegir(page, 'mdf-122x244', 'MDF (1,22×2,44 m) · 18 mm');
   assert.equal(await page.locator('#ancho_tablero').inputValue(), '1.22');
   assert.equal(await espesor.inputValue(), '18');
+  assert.equal(await textoBoton(page), 'MDF (1,22 × 2,44 m) · 18 mm');
   await page.locator('#unidad_medida_selector').selectOption('cm');
   assert.equal(await espesor.inputValue(), '18');
+  assert.equal(await textoBoton(page), 'Elegir medidas habituales');
+  await elegir(page, 'mdf-122x244');
+  assert.equal(await textoBoton(page), 'MDF (122 × 244 cm) · 18 mm');
 
   if (conCostos) {
     await page.locator('#btnCostosToggle').click();
     await biblioteca.selectOption(fixture.material_privado);
     assert.equal(await espesor.inputValue(), '22,9');
     assert.equal(await page.locator('#medida_habitual').inputValue(), '');
+    assert.equal(await textoBoton(page), 'Elegir medidas habituales');
     await biblioteca.selectOption('');
     assert.equal(await espesor.inputValue(), '');
     await elegir(page, 'osb-122x244');
@@ -194,6 +212,10 @@ async function recorrer(page, usuario, movil, conCostos) {
     await verificarDisposicion(page, movil);
     assert.equal(await espesor.inputValue(), '8,4');
     assert.equal(await page.locator('#medida_habitual').inputValue(), 'osb-122x244');
+    assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 8,4 mm');
+    await espesor.fill('6,35');
+    assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 6,35 mm');
+    await espesor.fill('8,4');
     if (!movil && conCostos && ruta === usuario.editar) {
       await espesor.scrollIntoViewIfNeeded();
       await capturar(page, 'escritorio-edicion.png');
@@ -213,11 +235,13 @@ async function recorrer(page, usuario, movil, conCostos) {
   assert.equal(formularioInvalido.status(), 200);
   await page.getByText('Ingresa un espesor positivo en mm con hasta tres decimales.', {exact: true}).waitFor();
   assert.equal(await espesor.inputValue(), '1e3');
+  assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · No especificado');
   await espesor.press('End');
   await espesor.press('Backspace');
   assert.equal(await espesor.inputValue(), '1e');
   await espesor.press('Backspace');
   assert.equal(await espesor.inputValue(), '1');
+  assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 1 mm');
 
   // Una pieza más grande que el tablero es válida como entrada, pero el servidor rechaza el plan.
   await espesor.fill('7,3');
@@ -229,9 +253,13 @@ async function recorrer(page, usuario, movil, conCostos) {
   ]);
   assert.equal(rechazo.status(), 200);
   await page.getByText(/NO CABE/, {exact: false}).first().waitFor();
+  await page.waitForLoadState('domcontentloaded');
   assert.equal(await espesor.inputValue(), '7,3');
+  assert.equal(await page.locator('#medida_habitual').inputValue(), 'osb-122x244');
+  assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 7,3 mm');
   await page.goto(base + usuario.editar);
   assert.equal(await espesor.inputValue(), '8,4');
+  assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 8,4 mm');
   console.log(`${movil ? 'Móvil' : 'Escritorio'}, ${conCostos ? 'con' : 'sin'} costos: seis fichas y entradas correctas`);
 }
 
@@ -282,8 +310,10 @@ async function editarFicha(page, nombre, espesor) {
       await login(page, usuario);
       await elegir(page, 'osb-122x244', 'OSB (122×244 cm) · 13,25 mm');
       assert.equal(await campoEspesor(page).inputValue(), '13,25');
+      assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 13,25 mm');
       await elegir(page, 'tablero-152x244', 'Tablero (152×244 cm) · No especificado');
       assert.equal(await campoEspesor(page).inputValue(), '');
+      assert.equal(await textoBoton(page), 'Tablero (152 × 244 cm) · No especificado');
 
       await elegir(page, 'osb-122x244');
       await campoEspesor(page).fill('10,25');
@@ -295,6 +325,7 @@ async function editarFicha(page, nombre, espesor) {
 
       await page.goto(base + usuario.duplicar);
       assert.equal(await campoEspesor(page).inputValue(), '8,4');
+      assert.equal(await textoBoton(page), 'OSB (122 × 244 cm) · 8,4 mm');
       await page.close();
     }
     console.log('Edición del catálogo y espesor sin especificar: correcto');
