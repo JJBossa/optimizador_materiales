@@ -96,7 +96,7 @@ async function recorrer(page, caso) {
   await page.emulateMedia({media: 'print'});
   assert.equal(await page.locator('.print-board-header dd').first().innerText(), dimensiones);
   assert.equal(await page.locator('.print-board-header dd').last().innerText(), esperado);
-  assert.equal(await page.getByRole('columnheader', {name: 'Espesor (mm)'}).innerText(), 'Espesor (mm)');
+  assert.equal(await page.locator('.print-pieces-table').getByRole('columnheader', {name: 'Espesor (mm)'}).innerText(), 'Espesor (mm)');
   if (evidencia && guardar) await page.pdf({path: join(evidencia, 'impresion.pdf'), preferCSSPageSize: true});
   await page.emulateMedia({media: 'screen'});
 

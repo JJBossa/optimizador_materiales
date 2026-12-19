@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="{% static 'cutless/css/historial.css' %}?v=history-actions-4">
 <link rel="stylesheet" href="{% static 'cutless/css/history-result-refinement.css' %}?v=history-selection-5">
 <link rel="stylesheet" href="{% static 'cutless/css/board-landscape.css' %}?v=cl01c">
+<link rel="stylesheet" href="{% static 'cutless/css/remnants.css' %}">
 <noscript><style>
   @media (min-width: 768px) {
     .history-card-actions.management-action-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -203,6 +204,9 @@
               </details>
               {% endif %}
 
+              {% if item.retazos is not None %}
+              <p class="board-note"><strong>Retazos del tablero 1</strong> · {{ item.retazos.lista|length }} · {{ item.retazos.superficie|medida_legible }} {{ item.simbolo_retazos }}</p>
+              {% else %}<p class="board-note">{{ sin_geometria_retazos }}</p>{% endif %}
               <div class="history-card-actions mt-3 management-action-set">
                 <a href="{% url 'cutless:resultado' optimizacion.id %}" class="btn history-card-result btn-secondary" data-action="secondary" data-icon="eye">{% button_icon 'eye' %}Ver resultado</a>
                 <!-- Botones principales: Editar y Duplicar -->
@@ -235,6 +239,7 @@
                       </a>
                     </li>
                     <li>
+                      {% if item.miniatura %}<a class="dropdown-item" href="{% url 'cutless:imprimir_etiquetas' optimizacion.id %}">Imprimir etiquetas</a>{% endif %}
                       <a class="dropdown-item" href="{% url 'cutless:descargar_png' optimizacion.id %}" data-descarga="png">
                          Descargar PNG
                       </a>
@@ -376,7 +381,7 @@
     {% include 'cutless/includes/board-loading.html' %}
     <script src="{% static 'cutless/js/utilization.js' %}?v=2"></script>
 <script src="{% static 'cutless/js/modal-history.js' %}?v=2"></script>
-<script src="{% static 'cutless/js/history-board-viewer.js' %}?v=cl01c" defer></script>
+<script src="{% static 'cutless/js/remnants.js' %}" defer></script><script src="{% static 'cutless/js/history-board-viewer.js' %}?v=cl02" defer></script>
 <script>
 // Función para obtener el token CSRF de las cookies
 function getCookie(name) {

@@ -1,0 +1,50 @@
+.remnant-header,
+.remnant-filters,
+.remnant-selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+.remnant-header { justify-content: space-between; }
+.remnant-header h2 { font-size: 1.15rem; margin: 0; }
+.remnant-summary { margin-bottom: .35rem; }
+.remnant-prefix { font-size: .9rem; overflow-wrap: anywhere; }
+.remnant-prefix span { font-family: ui-monospace, monospace; }
+.remnant-filters { margin-bottom: 1rem; }
+.remnant-filters label { flex: 1 1 9rem; min-width: 0; max-width: 15rem; }
+.remnant-filters input { margin-top: .25rem; }
+.remnant-table td { overflow-wrap: anywhere; }
+.remnant-table th { overflow-wrap: normal; padding-inline: .55rem; }
+.remnant-ref { color: var(--cl-text-primary); text-decoration: underline dotted; }
+.remnant-choice,
+.remnant-selection-actions label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .5rem;
+    cursor: pointer;
+}
+.remnant-label-page input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+}
+.remnant-label-page .cut-remnants { margin-bottom: 1rem; }
+:is(.board-canvas-section, #history-board-pieces) > .cut-remnants { margin-top: 1rem; flex-shrink: 0; }
+[data-remnant-marker] { transition: opacity .15s; }
+[data-remnant-marker].remnant-filtered { opacity: .3; }
+[data-remnant-marker].remnant-highlight rect {
+    stroke: #135B64;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+[data-remnant-section] [hidden],
+[data-remnant-selection] [hidden] { display: none !important; }
+@media print {
+    .cut-remnants { margin-top: 1rem; }
+    .cut-remnants .mobile-table-label { display: none; }
+    .cut-remnants .remnant-header { display: block; }
+    .cut-remnants tr { break-inside: avoid; }
+}

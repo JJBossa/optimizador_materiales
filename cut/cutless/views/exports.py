@@ -1,7 +1,12 @@
+import json
+
 from django.contrib import messages
+from django.http import FileResponse, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_http_methods
 
 from ..models import Optimizacion
+from ..exports.remnant_labels import generar_etiquetas_retazos
 from ..services import (
     convertir_info_desperdicio_unidad,
     nombre_descarga_excel,
@@ -14,6 +19,9 @@ from ..utils import (
     generar_excel,
     parsear_piezas_desde_texto,
 )
+from ..services.board_presentation import preparar_plano_horizontal
+from ..services.optimization import info_resultado_guardado
+from ..services.remnants import SIN_GEOMETRIA, datos_retazos, retazos_del_plano
 from .common import exigir_piezas_completas
 
 
@@ -40,8 +48,8 @@ def descargar_excel(request, pk):
     _, _, info_desperdicio = obtener_resultado_optimizacion(
         optimizacion,
         numero_lista=numero_lista,
-        persistir_si_falta=True,
         generar_imagenes=False,
+        solo_guardado=True,
     )
 
     info_desperdicio_convertida = convertir_info_desperdicio_unidad(
@@ -50,13 +58,58 @@ def descargar_excel(request, pk):
 
     excel_buffer = generar_excel(optimizacion, info_desperdicio_convertida, piezas_con_nombre, numero_lista)
 
-    from django.http import HttpResponse
     response = HttpResponse(
         excel_buffer.read(),
         content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     )
     response['Content-Disposition'] = f'attachment; filename="{nombre_descarga_excel(numero_lista, optimizacion)}"'
     return response
+
+
+@require_http_methods(['GET', 'POST'])
+def imprimir_etiquetas(request, pk):
+    optimizacion = get_object_or_404(Optimizacion, pk=pk, usuario=request.user)
+    datos = datos_retazos(optimizacion)
+    tableros = []
+    disponibles = {}
+    for tablero in info_resultado_guardado(optimizacion)['info_tableros']:
+        numero = tablero['numero']
+        plano = preparar_plano_horizontal(tablero.get('vista_web'), datos['unidad'], optimizacion.margen_corte)
+        listado = retazos_del_plano(plano, numero, datos)
+        tableros.append({'numero': numero, 'retazos': listado})
+        if listado:
+            disponibles.update((r['identificador'], (numero, r)) for r in listado['lista'])
+
+    error = ''
+    estado = 200
+    if request.method == 'POST':
+        seleccion = request.POST.getlist('retazos')
+        if 'seleccion' in request.POST:
+            try:
+                seleccion = json.loads(request.POST['seleccion'])
+            except ValueError:
+                seleccion = []
+        if request.POST.get('todos') == '1':
+            seleccion = list(disponibles)
+        seleccion = (set(seleccion) if isinstance(seleccion, list)
+                     and all(isinstance(valor, str) for valor in seleccion) else set())
+        if request.POST.get('revision') != datos['revision']:
+            error, estado = 'El resultado cambió. Selecciona los retazos de la revisión actual.', 409
+        elif not seleccion or not seleccion.issubset(disponibles):
+            error, estado = 'Selecciona uno o más retazos de esta optimización.', 400
+        else:
+            etiquetas = [etiqueta for clave, etiqueta in disponibles.items() if clave in seleccion]
+            archivo = generar_etiquetas_retazos(etiquetas, datos)
+            respuesta = FileResponse(archivo, as_attachment=True,
+                filename=f"{datos['codigo']}-V{datos['revision']}-etiquetas.pdf")
+            respuesta['Cache-Control'] = 'private, no-store'
+            return respuesta
+    respuesta = render(request, 'cutless/imprimir_etiquetas.html', {
+        'optimizacion': optimizacion, 'tableros': tableros, 'datos_retazos': datos,
+        'sin_geometria_retazos': SIN_GEOMETRIA, 'hay_etiquetas': bool(disponibles), 'error': error,
+    }, status=estado)
+    respuesta['Cache-Control'] = 'private, no-store'
+    return respuesta
 
 
 @exigir_piezas_completas
@@ -91,7 +144,7 @@ def api_tableros_optimizacion(request, pk):
         # Compatibilidad de resultados anteriores sin geometría; conservar su lectura original.
     imagenes_base64, _, info = obtener_resultado_optimizacion(
         optimizacion,
-        persistir_si_falta=True,
+        solo_guardado=True,
     )
 
     respuesta = {
@@ -121,7 +174,7 @@ def imprimir_plan_corte(request, pk):
     """
     optimizacion = get_object_or_404(Optimizacion, pk=pk, usuario=request.user)
     
-    imagenes, _, info = obtener_resultado_optimizacion(optimizacion, persistir_si_falta=True, generar_imagenes=False)
+    imagenes, _, info = obtener_resultado_optimizacion(optimizacion, generar_imagenes=False, solo_guardado=True)
     contexto = preparar_contexto_resultado(optimizacion, imagenes, info)
     contexto['numero_lista'] = optimizacion.correlativo
     return render(request, 'cutless/imprimir_plan_corte.html', contexto)

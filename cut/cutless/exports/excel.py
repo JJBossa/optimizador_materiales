@@ -2,6 +2,8 @@
 import io
 
 from ..espesor import espesor_legible
+from ..services.board_presentation import preparar_plano_horizontal
+from ..services.remnants import SIN_GEOMETRIA, SIN_RETAZOS, USO_POTENCIAL, datos_retazos, retazos_del_plano
 from ..units import convertir_a_cm, convertir_desde_cm, obtener_factor_area_desde_cm2, obtener_simbolo_area, obtener_simbolo_unidad
 
 def celda_texto(hoja, fila, columna, texto):
@@ -315,12 +317,59 @@ def generar_excel(optimizacion, info_desperdicio, piezas_con_nombre, numero_list
     ws3.column_dimensions['F'].width = 16
     ws3.column_dimensions['G'].width = 12
 
+    _agregar_retazos(wb, optimizacion, info_tableros)
+
     # Guardar en buffer
     buffer = io.BytesIO()
     wb.save(buffer)
     buffer.seek(0)
     
     return buffer
+
+
+def _agregar_retazos(libro, optimizacion, tableros):
+    from openpyxl.styles import Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    hoja = libro.create_sheet('Retazos')
+    datos = datos_retazos(optimizacion)
+    filas_retazos = []
+    unidad = datos['unidad']
+    superficie = f"Superficie ({datos['simbolo_area']})"
+    hoja.append(['Retazos del tablero', datos['codigo'], f"Revisión {datos['revision']}"])
+    hoja.append([USO_POTENCIAL])
+    hoja.append(['Tablero', 'Cantidad', superficie, 'Estado'])
+    if not tableros:
+        hoja.append([None, None, None, SIN_GEOMETRIA])
+    for tablero in tableros:
+        numero = tablero['numero']
+        plano = preparar_plano_horizontal(tablero.get('vista_web'), unidad, optimizacion.margen_corte,
+                                         cantidad=tablero.get('num_piezas'))
+        listado = retazos_del_plano(plano, numero, datos)
+        if listado is None:
+            hoja.append([numero, None, None, SIN_GEOMETRIA])
+        else:
+            hoja.append([numero, len(listado['lista']), listado['superficie'],
+                         '' if listado['lista'] else SIN_RETAZOS])
+            filas_retazos.extend((numero, r) for r in listado['lista'])
+    hoja.append([])
+    fila_encabezado = hoja.max_row + 1
+    hoja.append(['Tablero', 'Ref.', 'Identificador', 'Material', f'Ancho ({unidad})', f'Alto ({unidad})',
+                 'Espesor (mm)', superficie])
+    for numero, retazo in filas_retazos:
+        hoja.append([numero, retazo['referencia'], retazo['identificador'], None,
+                     retazo['medida_ancho'], retazo['medida_alto'],
+                     datos['espesor_mm'] if datos['espesor_mm'] is not None else datos['espesor'],
+                     retazo['superficie']])
+        celda_texto(hoja, hoja.max_row, 4, datos['material'])
+    for fila in (1, 3, fila_encabezado):
+        for celda in hoja[fila]:
+            celda.font = Font(bold=True, color='164F53')
+            celda.fill = PatternFill('solid', fgColor='E3EFEC')
+    for indice, ancho in enumerate((24, 16, 47, 58, 17, 17, 20, 22), 1):
+        hoja.column_dimensions[get_column_letter(indice)].width = ancho
+    hoja.auto_filter.ref = f'A{fila_encabezado}:H{hoja.max_row}'
+    hoja.freeze_panes = 'A4'
 
 def generar_excel_historial_costos(optimizaciones_con_costo, estadisticas, fecha_desde=None, fecha_hasta=None):
     """

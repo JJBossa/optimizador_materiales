@@ -1,0 +1,55 @@
+{% load medidas l10n %}
+<section class="card cut-remnants" data-remnant-section{% if seleccion %} id="etiquetas-tablero-{{ item.numero }}"{% endif %}>
+  <div class="card-header remnant-header">
+    <h2>{% if seleccion %}Tablero {{ item.numero }}{% else %}Retazos del tablero{% endif %}</h2>
+    {% if item.retazos.lista and not seleccion %}
+    <a class="btn btn-secondary" data-action="secondary" data-icon="print" href="{% url 'cutless:imprimir_etiquetas' optimizacion.pk %}#etiquetas-tablero-{{ item.numero }}">Imprimir etiquetas</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% if item.retazos is None %}
+    <p class="mb-0">{{ sin_geometria_retazos }}</p>
+    {% elif not item.retazos.lista %}
+    <p class="mb-0">Este tablero no tiene retazos identificables.</p>
+    {% else %}
+    <p class="remnant-summary">
+      <strong data-remnant-count>{{ item.retazos.lista|length }}</strong> retazos potencialmente reutilizables ·
+      <strong data-remnant-total>{{ item.retazos.superficie|medida_legible }}</strong> {{ datos_retazos.simbolo_area }} de superficie total
+    </p>
+    <p class="remnant-prefix">Referencia del tablero <span>{{ item.retazos.prefijo }}</span></p>
+    {% if not solo_impresion %}
+    <div class="remnant-filters" data-remnant-filters data-area-unit="{{ datos_retazos.simbolo_area }}" hidden>
+      <label>Ancho mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="width"></label>
+      <label>Alto mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="height"></label>
+    </div>
+    <p data-remnant-filtered aria-live="polite" hidden></p>
+    {% endif %}
+    <div class="table-responsive"><table role="table" class="table mobile-table-cards remnant-table mb-0">
+      <thead role="rowgroup"><tr role="row">
+        <th role="columnheader" scope="col">Referencia</th>
+        <th role="columnheader" scope="col">Material</th>
+        <th role="columnheader" scope="col">Ancho ({{ datos_retazos.unidad }})</th>
+        <th role="columnheader" scope="col">Alto ({{ datos_retazos.unidad }})</th>
+        <th role="columnheader" scope="col">Espesor (mm)</th>
+        <th role="columnheader" scope="col">Superficie ({{ datos_retazos.simbolo_area }})</th>
+      </tr></thead>
+      <tbody role="rowgroup">
+      {% for resto in item.retazos.lista %}
+      <tr role="row" data-remnant-ref="{{ resto.referencia }}" data-width="{{ resto.medida_ancho|unlocalize }}" data-height="{{ resto.medida_alto|unlocalize }}" data-area="{{ resto.superficie|unlocalize }}">
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Referencia</span>
+          {% if seleccion %}<label class="remnant-choice" title="{{ resto.identificador }}"><input type="checkbox" name="retazos" value="{{ resto.identificador }}" aria-label="Seleccionar {{ resto.referencia }} del tablero {{ item.numero }}"> <strong>{{ resto.referencia }}</strong></label>
+          {% elif solo_impresion %}<strong>{{ resto.referencia }}</strong>
+          {% else %}<strong class="remnant-ref" tabindex="0" title="{{ resto.identificador }}">{{ resto.referencia }}</strong>{% endif %}
+        </td>
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Material</span>{{ datos_retazos.material }}</td>
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Ancho ({{ datos_retazos.unidad }})</span>{{ resto.medida_ancho|medida_legible }}</td>
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Alto ({{ datos_retazos.unidad }})</span>{{ resto.medida_alto|medida_legible }}</td>
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Espesor (mm)</span>{{ datos_retazos.espesor }}</td>
+        <td role="cell"><span class="mobile-table-label" aria-hidden="true">Superficie ({{ datos_retazos.simbolo_area }})</span>{{ resto.superficie|medida_legible }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% endif %}
+  </div>
+</section>

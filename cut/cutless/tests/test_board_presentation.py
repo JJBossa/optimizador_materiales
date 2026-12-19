@@ -60,11 +60,14 @@ class PlanoHorizontalTests(SimpleTestCase):
         self.assertFalse(pequena['texto_detallado'])
         self.assertGreater(pequena['texto_referencia'], pequena['texto'])
 
-    def test_sobrante_estrecho_solo_rayado(self):
+    def test_sobrante_estrecho_con_referencia_compacta(self):
         self.vista['piezas'][0].update(x=0,y=0,ancho=112,alto=244)
         plano = preparar_plano_horizontal(self.vista,'cm',.3)
         self.assertTrue(plano['sobrantes'])
-        self.assertTrue(all(not r['mostrar_texto'] for r in plano['sobrantes']))
+        resto, = plano['sobrantes']
+        self.assertEqual(resto['referencia'], 'R01')
+        self.assertGreater(resto['texto_referencia'], 0)
+        self.assertLess(resto['texto_referencia'], resto['alto'])
 
     def test_svg_conserva_detalle_en_title_y_recorta_etiquetas(self):
         from django.template.loader import render_to_string

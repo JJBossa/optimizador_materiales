@@ -95,10 +95,12 @@ class MargenCeroTests(TestCase):
         self.assertEqual(info['desperdicio_total'], 0)
 
     def test_imprimir_plan_con_cero_usa_un_tablero(self):
-        opt = self.crear_optimizacion()
+        self.client.post(reverse('cutless:index'), self.data)
+        opt = Optimizacion.objects.get(usuario=self.usuario)
         response = self.client.get(reverse('cutless:imprimir_plan_corte', args=[opt.pk]))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['num_tableros'], 1)
+        self.assertContains(response, 'Este tablero no tiene retazos identificables.')
 
     def test_registros_sin_margen_usan_default(self):
         for valor in (None, 'ausente'):

@@ -3,12 +3,12 @@
 <div class="cut-layout">
   <div class="cut-main">
     <section class="card cut-drawing-card" data-result-stage="drawing"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='drawing' %}</div>
-      <div class="card-header"><h2>Distribución del tablero</h2><a href="{% url 'cutless:descargar_png_tablero' optimizacion.id item.numero %}" class="btn btn-secondary" data-descarga="png" data-action="secondary" data-icon="image">Descargar PNG</a></div>
-      <button type="button" class="board-open" data-open-board="{{ item.numero }}" aria-label="Abrir visor del tablero {{ item.numero }}" aria-describedby="board-thickness-{{ item.numero }}">
+      <div class="card-header"><h2>Distribución del tablero</h2>{% if item.plano or item.imagen %}<a href="{% url 'cutless:descargar_png_tablero' optimizacion.id item.numero %}" class="btn btn-secondary" data-descarga="png" data-action="secondary" data-icon="image">Descargar PNG</a>{% endif %}</div>
+      {% if item.plano or item.imagen %}<button type="button" class="board-open" data-open-board="{{ item.numero }}" aria-label="Abrir visor del tablero {{ item.numero }}" aria-describedby="board-thickness-{{ item.numero }}">
         <span class="board-thickness" id="board-thickness-{{ item.numero }}">Espesor de tablero <strong>{{ espesor|espesor_legible }}</strong></span>
         {% include 'cutless/includes/board-drawing.html' %}
         <span>Abrir visor del tablero</span>
-      </button>
+      </button>{% else %}<p class="board-note">Plano guardado no disponible.</p>{% endif %}
     </section>
     <section class="card cut-pieces" data-result-stage="pieces"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='pieces' %}</div>
       <h2 class="card-header">Detalle de piezas</h2>
@@ -22,6 +22,7 @@
       <p class="board-note">Resultado anterior sin coordenadas guardadas: se conserva la imagen y la lista del pedido completo.</p>
       {% endif %}
     </section>
+    {% include 'cutless/includes/remnant-section.html' %}
   </div>
   <aside class="board-data cut-sidebar" aria-label="Información del tablero {{ item.numero }}">
     <section class="card" data-result-stage="summary"><div class="result-stage-placeholder" aria-hidden="true">{% include 'cutless/includes/optimization-loading-block.html' with zone='summary' %}</div><h2 class="card-header">Resumen del corte</h2><div class="card-body">

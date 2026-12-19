@@ -15,6 +15,8 @@ from ..packing import normalizar_info_desperdicio
 from ..render import _info_desperdicio_desde_optimizacion
 from ..pieces import parsear_piezas_desde_texto
 from ..services.presupuestos import estado_efectivo
+from ..services.remnants import SIN_GEOMETRIA, datos_retazos
+from ..services.board_presentation import geometria_disponible
 from ..units import convertir_desde_cm, obtener_factor_area_desde_cm2, obtener_simbolo_area, obtener_simbolo_unidad
 
 def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdicio=None, archivo_salida=None):
@@ -32,7 +34,7 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     if isinstance(imagenes_base64, str):
         imagenes_base64 = [imagenes_base64] if imagenes_base64 else []
     
-    if not imagenes_base64:
+    if not imagenes_base64 and info_desperdicio is None:
         return None
     
     # Los archivos del servidor comparten almacenamiento entre propietarios.
@@ -253,23 +255,29 @@ def generar_pdf(optimizacion, imagenes_base64, numero_lista=None, info_desperdic
     # antiguas solo se conservan como respaldo cuando no existe geometría guardada.
     from .board_pdf import dibujar_tablero
     from reportlab.lib.utils import ImageReader
+    datos = datos_retazos(optimizacion)
+    if not imagenes_base64:
+        c.drawString(2*cm, y_pos-20, SIN_GEOMETRIA)
     for i, img_base64 in enumerate(imagenes_base64, start=1):
         c.showPage()
-        vista = info_tableros[i-1].get('vista_web') if i <= len(info_tableros) else None
-        if vista:
-            dibujar_tablero(c, vista, unidad, optimizacion.margen_corte, i,
-                            len(imagenes_base64), width, height, info_tableros[i-1], codigo=optimizacion.codigo,
-                            nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
-        elif img_base64 and not img_base64.isspace():
-            image = ImageReader(io.BytesIO(base64.b64decode(img_base64)))
-            iw, ih = image.getSize()
-            ratio = min((width-80)/iw, (height-120)/ih)
+        tablero = info_tableros[i-1] if i <= len(info_tableros) else {}
+        vista, numero = tablero.get('vista_web'), tablero.get('numero', i)
+        if geometria_disponible(vista, optimizacion.margen_corte, tablero.get('num_piezas')):
+            dibujar_tablero(c, vista, unidad, optimizacion.margen_corte, numero,
+                            len(imagenes_base64), width, height, tablero, optimizacion.nombre, datos=datos)
+        else:
             c.setFont('Helvetica-Bold', 16)
-            c.drawCentredString(width/2, height-40, f'Tablero {i} de {len(imagenes_base64)}')
+            c.drawCentredString(width/2, height-40, f'Tablero {numero} de {len(imagenes_base64)}')
             c.setFont('Helvetica-Bold', 10)
             c.drawCentredString(width/2, height-56, nota_espesor)
-            c.drawImage(image, (width-iw*ratio)/2, (height-ih*ratio)/2,
-                        width=iw*ratio, height=ih*ratio, mask='auto')
+            c.setFont('Helvetica', 10)
+            c.drawCentredString(width/2, height-72, SIN_GEOMETRIA)
+            if img_base64 and not img_base64.isspace():
+                image = ImageReader(io.BytesIO(base64.b64decode(img_base64)))
+                iw, ih = image.getSize()
+                ratio = min((width-80)/iw, (height-170)/ih)
+                c.drawImage(image, (width-iw*ratio)/2, (height-55-ih*ratio)/2,
+                            width=iw*ratio, height=ih*ratio, mask='auto')
 
     # Pie de página final
     c.setStrokeColorRGB(0.3, 0.3, 0.3)

@@ -491,8 +491,8 @@ def resultado_view(request, pk):
     optimizacion = get_object_or_404(Optimizacion, pk=pk, usuario=request.user)
     imagenes_base64, _, info_desperdicio = obtener_resultado_optimizacion(
         optimizacion,
-        persistir_si_falta=True,
         generar_imagenes=False,
+        solo_guardado=True,
     )
     contexto = preparar_contexto_resultado(
         optimizacion,
