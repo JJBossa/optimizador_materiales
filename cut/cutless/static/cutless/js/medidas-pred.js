@@ -30,7 +30,11 @@
         Math.abs(Number(width.value.replace(',', '.')) * factor - Number(option.dataset.anchoCm)) <= .01 &&
         Math.abs(Number(height.value.replace(',', '.')) * factor - Number(option.dataset.altoCm)) <= .01;
       if (matches) {
-        button.textContent = option.querySelector('[data-medida-dimensiones]').textContent;
+        const dimensions = option.querySelector('[data-medida-dimensiones]').textContent.replace('×', ' × ');
+        const mm = Number(thickness.value.replace(',', '.'));
+        const label = thickness.validity.valid && Number.isFinite(mm) && mm > 0
+          ? `${String(mm).replace('.', ',')} mm` : 'No especificado';
+        button.textContent = `${dimensions} · ${label}`;
         button.dataset.tableroSeleccionado = selected.value;
       } else {
         selected.value = '';
@@ -76,7 +80,10 @@
       thicknessFromPreset = false;
       refresh();
     });
-    thickness.addEventListener('input', () => { thicknessFromPreset = false; });
+    thickness.addEventListener('input', () => {
+      thicknessFromPreset = false;
+      refresh();
+    });
 
     function dimensionsChanged() {
       refresh();
