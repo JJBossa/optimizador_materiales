@@ -85,7 +85,8 @@
     const button = event.submitter;
     // Esperar a que termine la validación y se serialicen los campos del envío.
     setTimeout(() => {
-      if (!event.defaultPrevented && button?.matches('.btn:not([data-action="delete"])')) window.cutlessButtonLoading(button,true);
+      if (!event.defaultPrevented && !event.target.hasAttribute('data-file-download')
+          && button?.matches('.btn:not([data-action="delete"])')) window.cutlessButtonLoading(button,true);
     },0);
   });
   window.addEventListener('pageshow', () => document.querySelectorAll('.btn[data-busy="true"]').forEach(button => window.cutlessButtonLoading(button,false)));

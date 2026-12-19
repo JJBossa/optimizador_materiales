@@ -61,6 +61,7 @@ urlpatterns = [
     path('descargar-png/<int:pk>/', auth(views.descargar_png), name='descargar_png'),
     path('descargar-png/<int:pk>/<int:tablero_num>/', auth(views.descargar_png), name='descargar_png_tablero'),
     path('imprimir-plan-corte/<int:pk>/', auth(views.imprimir_plan_corte), name='imprimir_plan_corte'),
+    path('imprimir-etiquetas/<int:pk>/', auth(views.imprimir_etiquetas), name='imprimir_etiquetas'),
 
     # Utilidades
     path('calcular-tiempo/<int:pk>/', auth(views.calcular_tiempo_corte), name='calcular_tiempo_corte'),

@@ -2,11 +2,12 @@ import base64
 import io
 import logging
 
-from django.http import FileResponse
+from django.http import FileResponse, HttpResponse
 from django.db import transaction
 from django.utils import timezone
 
-from .board_presentation import preparar_plano_horizontal
+from .board_presentation import geometria_disponible, preparar_plano_horizontal
+from .remnants import SIN_GEOMETRIA, datos_retazos, retazos_del_plano
 
 from ..models import Optimizacion, TableroOptimizacion
 from ..exports.pdf import generar_pdf
@@ -63,33 +64,30 @@ def _imagen_a_base64(file_field):
         return None
 
 
-def _cargar_imagenes_persistidas(optimizacion):
-    """Carga imágenes guardadas; devuelve None si falta algún archivo en disco."""
-    if not optimizacion.tableros.exists():
-        return None
-    imagenes = []
-    for tablero in optimizacion.tableros.order_by('numero'):
-        imagen = _imagen_a_base64(tablero.imagen)
-        if not imagen:
-            return None
-        imagenes.append(imagen)
-    return imagenes
-
-
-def _info_desperdicio_desde_modelo(optimizacion):
+def info_resultado_guardado(optimizacion):
+    """Lee estadísticas y vistas persistidas sin consultar el motor."""
     info_tableros = []
-    vistas_web = (optimizacion.resultado_extra or {}).get('vistas_web', {})
+    extra = optimizacion.resultado_extra or {}
+    vistas_web = extra.get('vistas_web') or {}
     for tablero in optimizacion.tableros.order_by('numero'):
+        vista = vistas_web.get(str(tablero.numero))
+        if not geometria_disponible(vista, optimizacion.margen_corte, tablero.num_piezas):
+            vista = None
         info_tableros.append({
             'numero': tablero.numero,
             'area_usada': tablero.area_usada,
             'desperdicio': tablero.desperdicio,
             'porcentaje_uso': tablero.porcentaje_uso,
             'num_piezas': tablero.num_piezas,
-            'vista_web': vistas_web.get(str(tablero.numero)),
+            'vista_web': vista,
+        })
+    if not info_tableros and optimizacion.imagen:
+        info_tableros.append({
+            'numero': 1, 'area_usada': optimizacion.area_usada_total or 0,
+            'desperdicio': optimizacion.desperdicio_total or 0,
+            'porcentaje_uso': optimizacion.aprovechamiento_total, 'num_piezas': 0,
         })
 
-    extra = optimizacion.resultado_extra or {}
     return normalizar_info_desperdicio({
         'area_usada_total': optimizacion.area_usada_total or 0,
         'desperdicio_total': optimizacion.desperdicio_total or 0,
@@ -169,6 +167,8 @@ def persistir_resultado_optimizacion(optimizacion, imagenes_base64, info_desperd
             }
             if medida:
                 optimizacion.resultado_extra['medida_habitual'] = medida['clave']
+            if optimizacion.material_id:
+                optimizacion.resultado_extra['material_retazos'] = optimizacion.material.nombre
             optimizacion.resultado_extra['vistas_web'] = {
                 str(tablero['numero']): tablero['vista_web']
                 for tablero in info['info_tableros'] if tablero.get('vista_web')
@@ -192,32 +192,41 @@ def persistir_resultado_optimizacion(optimizacion, imagenes_base64, info_desperd
     return optimizacion
 
 
-def obtener_resultado_optimizacion(optimizacion, numero_lista=None, persistir_si_falta=True, generar_imagenes=True):
+def obtener_resultado_optimizacion(optimizacion, numero_lista=None, persistir_si_falta=True,
+                                    generar_imagenes=True, *, solo_guardado=False):
     """
     Devuelve (imagenes_base64, aprovechamiento, info_desperdicio en cm²).
     Renderiza las coordenadas guardadas sin recalcular ni escribir archivos.
     Solo calcula cuando el registro aún no tiene un resultado persistido.
+    solo_guardado=True lee únicamente lo persistido, incluso si falta el plano.
     generar_imagenes=False omite PNG cuando la web puede dibujar el SVG guardado.
     """
-    if optimizacion.resultado_generado and optimizacion.tableros.exists():
-        info = _info_desperdicio_desde_modelo(optimizacion)
-        if all(tb.get('vista_web') for tb in info['info_tableros']):
-            if not generar_imagenes:
-                return [None] * len(info['info_tableros']), optimizacion.aprovechamiento_total, info
-            from ..exports.board_png import generar_png_tablero
-            imagenes = []
-            for tb in info['info_tableros']:
-                buffer = generar_png_tablero(tb['vista_web'], optimizacion.unidad_medida or 'cm',
-                    optimizacion.margen_corte, tb['numero'], len(info['info_tableros']), tb,
-                    codigo=optimizacion.codigo, nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
-                imagenes.append(base64.b64encode(buffer.getvalue()).decode('ascii'))
-                buffer.close()
-            return imagenes, optimizacion.aprovechamiento_total, info
-        # Compatibilidad de lectura: no recalcular resultados históricos sin coordenadas.
-        imagenes = _cargar_imagenes_persistidas(optimizacion)
-        if imagenes is not None:
-            return imagenes, optimizacion.aprovechamiento_total, info
-        raise ValueError('El resultado guardado no tiene coordenadas ni imágenes disponibles.')
+    if solo_guardado or optimizacion.resultado_generado or optimizacion.imagen or optimizacion.pdf:
+        info = info_resultado_guardado(optimizacion)
+        tableros = info['info_tableros']
+        datos = datos_retazos(optimizacion) if generar_imagenes else None
+        imagenes = []
+        imagenes_guardadas = None
+        for tablero in tableros:
+            numero = tablero['numero']
+            vista = tablero.get('vista_web')
+            imagen = None
+            if vista and generar_imagenes:
+                from ..exports.board_png import generar_png_tablero
+                with generar_png_tablero(vista, optimizacion.unidad_medida or 'cm',
+                        optimizacion.margen_corte, numero, len(tableros), tablero,
+                        nombre=optimizacion.nombre, retazos=datos) as buffer:
+                    imagen = base64.b64encode(buffer.getvalue()).decode('ascii')
+            elif not vista:
+                if imagenes_guardadas is None:
+                    imagenes_guardadas = {tb.numero: tb.imagen for tb in optimizacion.tableros.all()}
+                imagen = _imagen_a_base64(imagenes_guardadas.get(numero))
+                if not imagen and numero == 1:
+                    imagen = _imagen_a_base64(optimizacion.imagen)
+                if not imagen and not solo_guardado:
+                    raise ValueError('El resultado guardado no tiene coordenadas ni imágenes disponibles.')
+            imagenes.append(imagen)
+        return imagenes, optimizacion.aprovechamiento_total, info
 
     imagenes, aprovechamiento, info = _regenerar_grafico(optimizacion, generar_imagenes=generar_imagenes)
     info = normalizar_info_desperdicio(info)
@@ -278,6 +287,7 @@ def preparar_contexto_resultado(optimizacion, imagenes_base64, info_desperdicio,
     )
     info_tableros_convertida = info_desperdicio_mostrar['info_tableros']
 
+    datos = datos_retazos(optimizacion)
     tableros_con_imagenes = []
     for imagen, info in zip(imagenes_base64, info_tableros_convertida):
         if tablero_num is not None and info['numero'] != tablero_num:
@@ -290,13 +300,15 @@ def preparar_contexto_resultado(optimizacion, imagenes_base64, info_desperdicio,
                          'alto': convertir_desde_cm(pieza['alto'], unidad),
                          'area_m2': pieza['ancho'] * pieza['alto'] * pieza['cantidad'] / 10000}
                         for pieza in vista_web['catalogo']]
+        plano = preparar_plano_horizontal(vista_web, unidad, optimizacion.margen_corte)
         tableros_con_imagenes.append({
             'numero': info['numero'],
             'imagen': imagen,
             'info': info,
             'vista_web': vista_web,
             'catalogo': catalogo,
-            'plano': preparar_plano_horizontal(vista_web, unidad, optimizacion.margen_corte),
+            'plano': plano,
+            'retazos': retazos_del_plano(plano, info['numero'], datos),
             'desperdicio_porcentaje': max(0, 100 - info.get('porcentaje_uso', 0)),
         })
 
@@ -321,6 +333,8 @@ def preparar_contexto_resultado(optimizacion, imagenes_base64, info_desperdicio,
         'ancho_tablero_mostrar': convertir_desde_cm(optimizacion.ancho_tablero, unidad),
         'alto_tablero_mostrar': convertir_desde_cm(optimizacion.alto_tablero, unidad),
         'simbolo_area': simbolo_area,
+        'datos_retazos': datos,
+        'sin_geometria_retazos': SIN_GEOMETRIA,
         'costo_total': optimizacion.get_costo_total(),
         'costo_material': costo_material,
         'precio_tablero': precio_tablero,
@@ -333,7 +347,10 @@ def respuesta_pdf_optimizacion(optimizacion, numero_lista=None):
     nombre_descarga = nombre_descarga_pdf(numero_lista, optimizacion)
     # Exportar la presentación actual también para resultados con PDF antiguo.
     # No sustituir los archivos previos ni volver a ejecutar el algoritmo.
-    imagenes, _, info = obtener_resultado_optimizacion(optimizacion, numero_lista=numero_lista, persistir_si_falta=False, generar_imagenes=False)
+    imagenes, _, info = obtener_resultado_optimizacion(
+        optimizacion, numero_lista=numero_lista, persistir_si_falta=False,
+        generar_imagenes=False, solo_guardado=True,
+    )
     buffer = io.BytesIO()
     generar_pdf(optimizacion, imagenes, numero_lista=numero_lista,
                 info_desperdicio=info, archivo_salida=buffer)
@@ -347,27 +364,31 @@ def respuesta_png_tablero(optimizacion, tablero_num, numero_lista=None):
 
     nombre = nombre_descarga_png_tablero(numero_lista, optimizacion, tablero_num)
     imagenes, _, info = obtener_resultado_optimizacion(
-        optimizacion, numero_lista=numero_lista, persistir_si_falta=False, generar_imagenes=False,
+        optimizacion, numero_lista=numero_lista, persistir_si_falta=False,
+        generar_imagenes=False, solo_guardado=True,
     )
-    if tablero_num < 1 or tablero_num > len(imagenes):
+    coincidencia = next(((tb, imagen) for tb, imagen in zip(info['info_tableros'], imagenes)
+                         if tb['numero'] == tablero_num), None)
+    if not imagenes and tablero_num == 1:
+        return HttpResponse(SIN_GEOMETRIA, status=422, content_type='text/plain; charset=utf-8')
+    if coincidencia is None:
         return None
-    datos = next((tb for tb in info['info_tableros'] if tb['numero'] == tablero_num), {})
+    datos, imagen = coincidencia
     vista = datos.get('vista_web')
     if vista:
         buffer = generar_png_tablero(vista, optimizacion.unidad_medida or 'cm',
-            optimizacion.margen_corte, tablero_num, len(imagenes), datos, codigo=optimizacion.codigo,
-            nombre=optimizacion.nombre, espesor_mm=optimizacion.espesor_mm)
+            optimizacion.margen_corte, tablero_num, len(imagenes), datos,
+            nombre=optimizacion.nombre, retazos=datos_retazos(optimizacion))
+    elif imagen:
+        buffer = anotar_png_historico(io.BytesIO(base64.b64decode(imagen)), optimizacion.espesor_mm)
     else:
-        imagen = io.BytesIO(base64.b64decode(imagenes[tablero_num-1]))
-        buffer = anotar_png_historico(imagen, optimizacion.espesor_mm)
+        return HttpResponse(SIN_GEOMETRIA, status=422, content_type='text/plain; charset=utf-8')
     return FileResponse(buffer, as_attachment=True, filename=nombre, content_type='image/png')
 
 
 def contexto_tablero_visor(optimizacion, numero):
     """Presentación de un tablero guardado, sin generar imágenes ni recalcular."""
-    if not optimizacion.resultado_generado:
-        return None
-    info = _info_desperdicio_desde_modelo(optimizacion)
+    info = info_resultado_guardado(optimizacion)
     tableros = info['info_tableros']
     if not tableros:
         return None

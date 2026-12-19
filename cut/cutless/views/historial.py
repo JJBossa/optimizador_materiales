@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 from ..pieces import parsear_piezas_desde_texto
 from ..models import Optimizacion
 from ..services.board_presentation import preparar_plano_horizontal
+from ..services.remnants import SIN_GEOMETRIA, datos_retazos, retazos_del_plano
 from ..utils import convertir_desde_cm
 from .common import leer_id_optimizacion
 
@@ -124,9 +125,12 @@ def historial(request):
         vistas = (opt.resultado_extra or {}).get('vistas_web', {})
         vista = vistas.get('1')
         miniatura = preparar_plano_horizontal(vista, unidad_opt, opt.margen_corte) if vista else None
+        datos = datos_retazos(opt)
         optimizaciones_con_piezas.append({
             'optimizacion': opt,
             'miniatura': {'plano': miniatura, 'numero': f'preview-{opt.pk}'} if miniatura else None,
+            'retazos': retazos_del_plano(miniatura, 1, datos),
+            'simbolo_retazos': datos['simbolo_area'],
             'piezas': piezas_procesadas,
             'numero': numero_mostrado,
             'ancho_mostrar': ancho_mostrar,
@@ -144,6 +148,7 @@ def historial(request):
         'total_sin_filtro': total_absoluto,
         'page_obj': optimizaciones_page,
         'paginator': paginator,
+        'sin_geometria_retazos': SIN_GEOMETRIA,
     }, status=estado)
 
 def borrar_optimizacion(request, pk):

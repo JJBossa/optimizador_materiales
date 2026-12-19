@@ -43,9 +43,10 @@
         current = index;
         document.dispatchEvent(new CustomEvent('cutless:board-selected', {detail: {index}}));
         const card = cards[index];
-        thickness.replaceChildren(...card.querySelector('.board-thickness').cloneNode(true).childNodes);
-        drawing = card.querySelector('.board-drawing').cloneNode(true);
-        canvas.replaceChildren(drawing);
+        const measure = card.querySelector('.board-thickness');
+        thickness.replaceChildren(...(measure ? measure.cloneNode(true).childNodes : []));
+        drawing = card.querySelector('.board-drawing')?.cloneNode(true);
+        canvas.replaceChildren(drawing || 'Plano guardado no disponible.');
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate([{opacity:.2},{opacity:1}], {duration:220});
         data.replaceChildren(card.querySelector('.board-data').cloneNode(true));
         window.CutlessUtilization?.show(data, 'viewer');
@@ -53,12 +54,16 @@
         const canvasSection = element.querySelector('.board-canvas-section');
         canvasSection.querySelector(':scope > .cut-pieces')?.remove();
         if (pieces) canvasSection.append(pieces.cloneNode(true));
+        canvasSection.querySelector(':scope > .cut-remnants')?.remove();
+        const remnants = card.querySelector('.cut-remnants');
+        if (remnants) canvasSection.append(remnants.cloneNode(true));
+        canvasSection.dispatchEvent(new CustomEvent('cutless:remnants-ready', {bubbles:true}));
         document.getElementById('modalTableroLabel').textContent = `Visor del tablero · ${element.dataset.resultCode}`;
         document.getElementById('board-position').textContent = `Tablero ${index + 1} de ${cards.length}`;
         previous.disabled = index === 0;
         next.disabled = index === cards.length - 1;
         zoom = 1;
-        if (drawing.tagName.toLowerCase() === 'img') drawing.addEventListener('load', () => paint(true), {once: true});
+        if (drawing?.tagName.toLowerCase() === 'img') drawing.addEventListener('load', () => paint(true), {once: true});
         paint(true);
     }
 
@@ -81,7 +86,7 @@
         else modal.hide();
     }
 
-    cards.forEach((card, index) => card.querySelector('[data-open-board]').addEventListener('click', () => open(index)));
+    cards.forEach((card, index) => card.querySelector('[data-open-board]')?.addEventListener('click', () => open(index)));
     element.addEventListener('shown.bs.modal', () => paint(true));
     element.addEventListener('hidden.bs.modal', () => { drawing = null; opener?.focus(); });
     element.querySelector('[data-close-viewer]').addEventListener('click', close);

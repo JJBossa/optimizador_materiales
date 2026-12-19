@@ -1,13 +1,17 @@
 """Plano vectorial horizontal compartido con la presentación web, sin recalcular cortes."""
 from reportlab.lib.colors import HexColor
+from reportlab.lib.utils import simpleSplit
 
 from cutless.espesor import espesor_legible, espesor_valor
 from cutless.services.board_presentation import preparar_plano_horizontal
+from cutless.services.remnants import SIN_RETAZOS, USO_POTENCIAL, retazos_del_plano
 from cutless.units import convertir_desde_cm
 
 
-def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info=None, codigo=None, nombre=None, *, espesor_mm=None):
+def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info, nombre, *, datos):
     plano = preparar_plano_horizontal(vista, unidad, margen)
+    codigo = datos['codigo']
+    espesor_mm = datos['espesor_mm']
     c.setFillColor(HexColor('#1C1008'))
     c.setFont('Helvetica-Bold', 16)
     c.drawString(40, height - 45, f'{codigo} · Tablero {numero} de {total}' if codigo else f'Tablero {numero} de {total}')
@@ -50,15 +54,24 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
         y = top-(resto['y']+resto['alto'])*scale
         w, h = resto['ancho']*scale, resto['alto']*scale
         c.saveState()
-        path = c.beginPath(); path.rect(x, y, w, h)
+        path = c.beginPath()
+        path.rect(x, y, w, h)
+        c.setFillColor(HexColor('#E3EFEC'))
+        c.setStrokeColor(HexColor('#72938D'))
+        c.setLineWidth(.45)
+        c.drawPath(path, fill=1, stroke=1)
         c.clipPath(path, stroke=0)
-        c.setStrokeColor(HexColor('#B7B8AB')); c.setLineWidth(.4)
+        c.setStrokeColor(HexColor('#B7B8AB'))
+        c.setLineWidth(.4)
         for offset in range(-int(h), int(w)+8, 7):
             c.line(x+offset, y, x+offset+h, y+h)
-        if resto['mostrar_texto'] and w > 44 and h > 24:
-            c.setFillColor(HexColor('#1C1008')); c.setFont('Helvetica', 7)
-            c.drawCentredString(x+w/2, y+h/2+3, 'Sobrante')
-            c.drawCentredString(x+w/2, y+h/2-7, f"{resto['medida_ancho']:g} × {resto['medida_alto']:g} {unidad}")
+        tamano = min(12, resto['texto_referencia'] * scale)
+        c.translate(x+w/2, y+h/2)
+        if resto['girar_referencia']:
+            c.rotate(90)
+        c.setFillColor(HexColor('#164F53'))
+        c.setFont('Helvetica-Bold', tamano)
+        c.drawCentredString(0, -tamano*.32, resto['referencia'])
         c.restoreState()
     for pieza in plano['piezas']:
         rect(pieza, pieza['color'])
@@ -98,3 +111,46 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
             while c.stringWidth(text, 'Helvetica', 10) > limit and len(text) > 1:
                 text = text[:-2] + '…'
             c.drawString(x+(12 if x == 40 else 0), y, text)
+    _dibujar_tabla_retazos(c, retazos_del_plano(plano, numero, datos), datos, y-32, height)
+
+
+def _dibujar_tabla_retazos(c, listado, datos, y, height):
+    columnas = [40, 86, 253, 329, 405, 493]
+    encabezados = ['Ref.', 'Material', f"Ancho ({datos['unidad']})", f"Alto ({datos['unidad']})",
+                   'Espesor (mm)', f"Superficie ({datos['simbolo_area']})"]
+    lista = listado['lista']
+
+    def encabezado(y):
+        c.setFillColor(HexColor('#1C1008'))
+        c.setFont('Helvetica-Bold', 12)
+        c.drawString(40, y, 'Retazos del tablero')
+        c.setFont('Helvetica', 9)
+        if not lista:
+            c.drawString(40, y-16, SIN_RETAZOS)
+        else:
+            c.drawString(40, y-16, f"{USO_POTENCIAL}: {len(lista)} · Superficie total: {listado['superficie']:.9g} {datos['simbolo_area']}")
+            c.drawString(40, y-31, f"Referencia del tablero: {listado['prefijo']}")
+            c.setFont('Helvetica-Bold', 9)
+            for x, texto in zip(columnas, encabezados):
+                c.drawString(x, y-51, texto)
+        return y-68
+
+    if y < 128:
+        c.showPage()
+        y = height-55
+    y = encabezado(y)
+    material = simpleSplit(datos['material'], 'Helvetica', 9, 154)
+    for resto in lista:
+        altura_fila = max(20, 11*len(material)+8)
+        if y-altura_fila < 45:
+            c.showPage()
+            y = encabezado(height-55)
+        c.setFont('Helvetica', 9)
+        c.drawString(columnas[0], y, resto['referencia'])
+        for linea, texto in enumerate(material):
+            c.drawString(columnas[1], y-11*linea, texto)
+        medidas = [f"{resto['medida_ancho']:.9g}", f"{resto['medida_alto']:.9g}",
+                   datos['espesor'], f"{resto['superficie']:.9g}"]
+        for x, texto in zip(columnas[2:], medidas):
+            c.drawString(x, y, texto)
+        y -= altura_fila

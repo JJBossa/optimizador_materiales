@@ -1,6 +1,7 @@
 """Exportación PNG de la geometría horizontal que presenta el visor."""
 import io
 import textwrap
+from math import sqrt
 
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
@@ -10,11 +11,15 @@ from PIL.PngImagePlugin import PngInfo
 
 from ..espesor import espesor_legible, espesor_valor
 from ..services.board_presentation import preparar_plano_horizontal
+from ..services.remnants import SIN_GEOMETRIA, SIN_RETAZOS, USO_POTENCIAL, retazos_del_plano
 from ..units import convertir_desde_cm
 
 
-def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None, nombre=None, *, espesor_mm=None):
+def generar_png_tablero(vista, unidad, margen, numero, total, info, nombre=None, *, retazos):
     plano = preparar_plano_horizontal(vista, unidad, margen)
+    listado = retazos_del_plano(plano, numero, retazos)
+    codigo = retazos['codigo']
+    espesor_mm = retazos['espesor_mm']
     catalogo = vista['catalogo']
     espesor = espesor_valor(espesor_mm)
     nota_espesor = f'Espesor de tablero: {espesor_legible(espesor_mm)}'
@@ -25,7 +30,12 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
     board_height = 12 * plano['alto'] / plano['ancho'] + .8
     name_lines = textwrap.wrap(nombre or "", 72)
     name_height = .26*len(name_lines) + (.1 if name_lines else 0)
-    height = 1 + board_height + table_height + .7 + name_height
+    material = textwrap.wrap(retazos['material'], 36)
+    filas_retazos = listado['lista']
+    alto_fila = max(.3, .19 * len(material) + .08)
+    alto_tabla = .38 + alto_fila*len(filas_retazos) if filas_retazos else 0
+    alto_retazos = alto_tabla + (1.25 if filas_retazos else .75)
+    height = 1 + board_height + table_height + .7 + name_height + alto_retazos
     fig = Figure(figsize=(14, height), dpi=180, facecolor='white')
     FigureCanvasAgg(fig)
     fig.text(.055, 1-.35/height, f'{codigo} · Tablero {numero} de {total}' if codigo else f'Tablero {numero} de {total}',
@@ -37,7 +47,7 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
              f"Piezas: {info.get('num_piezas', 0)} · "
              f"Desperdicio: {info.get('desperdicio', 0):.2f} cm²", fontsize=11)
     fig.text(.955, 1-(.65+name_height)/height, nota_espesor, ha='right', fontsize=11, weight='bold')
-    ax = fig.add_axes([.065, (table_height+.7)/height, .9, board_height/height])
+    ax = fig.add_axes([.065, (alto_retazos+table_height+.7)/height, .9, board_height/height])
     ax.set_aspect('equal')
     ax.set_xlim(plano['origen'], plano['ancho']+plano['pad']*.3)
     ax.set_ylim(plano['alto']+plano['pad']*.3, plano['origen'])
@@ -52,13 +62,13 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
             f"{plano['cota_alto']:g} {unidad}", ha='right', va='center', rotation=90, fontsize=11)
     for resto in plano['sobrantes']:
         patch = Rectangle((resto['x'], resto['y']), resto['ancho'], resto['alto'],
-                          facecolor='none', edgecolor='#B7B8AB', hatch='///', linewidth=.3)
+                          facecolor='#E3EFEC', edgecolor='#9AACA8', hatch='///', linewidth=.3)
         ax.add_patch(patch)
-        if resto['mostrar_texto']:
-            label = ax.text(resto['cx'], resto['cy'],
-                    f"Sobrante\n{resto['medida_ancho']:g} × {resto['medida_alto']:g} {unidad}",
-                    ha='center', va='center', fontsize=7, clip_on=True)
-            label.set_clip_path(patch)
+        size = min(14, resto['texto_referencia'] * 12 * 72 / plano['ancho'])
+        label = ax.text(resto['cx'], resto['cy'], resto['referencia'],
+                        ha='center', va='center', fontsize=size, clip_on=True,
+                        weight='bold', color='#164F53', rotation=90 if resto['girar_referencia'] else 0)
+        label.set_clip_path(patch)
     for p in plano['piezas']:
         patch = Rectangle((p['x'], p['y']), p['ancho'], p['alto'],
                           facecolor=p['color'], edgecolor='#263238', linewidth=.8)
@@ -70,7 +80,7 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
         text = ax.text(p['cx'], p['cy'], label, ha='center', va='center',
                        fontsize=max(4, size), color='#1C1008', clip_on=True)
         text.set_clip_path(patch)
-    table_ax = fig.add_axes([.055, .3/height, .9, table_height/height])
+    table_ax = fig.add_axes([.055, (alto_retazos+.3)/height, .9, table_height/height])
     table_ax.axis('off')
     cells = [[str(i), '\n'.join(lineas),
               f"{convertir_desde_cm(p['ancho'], unidad):g} × {convertir_desde_cm(p['alto'], unidad):g}",
@@ -88,8 +98,38 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
             cell.set_height(.34 * rows[row-1]/table_height)
             if col == 6: cell.set_facecolor(catalogo[row-1]['color'])
     table_ax.set_title('Detalle de piezas', loc='left', fontsize=13, weight='bold', pad=12)
+    fig.text(.055, (alto_retazos+.02)/height, 'Retazos del tablero', fontsize=13, weight='bold')
+    metadatos = SIN_RETAZOS
+    if filas_retazos:
+        resumen = f"{USO_POTENCIAL}: {len(filas_retazos)} · Superficie total: {listado['superficie']:.9g} {retazos['simbolo_area']}"
+        fig.text(.055, (alto_retazos-.23)/height, resumen, fontsize=11)
+        fig.text(.055, (alto_retazos-.47)/height, f"Referencia del tablero: {listado['prefijo']}", fontsize=10)
+        tabla_retazos = fig.add_axes([.055, .3/height, .9, alto_tabla/height])
+        tabla_retazos.axis('off')
+        filas = [[r['referencia'], '\n'.join(material), f"{r['medida_ancho']:.9g}", f"{r['medida_alto']:.9g}",
+                  retazos['espesor'], f"{r['superficie']:.9g}"] for r in filas_retazos]
+        encabezados = ['Ref.', 'Material', f"Ancho ({retazos['unidad']})", f"Alto ({retazos['unidad']})",
+                       'Espesor (mm)', f"Superficie ({retazos['simbolo_area']})"]
+        tabla = tabla_retazos.table(cellText=filas, colLabels=encabezados,
+                    colWidths=[.08, .29, .14, .14, .15, .20], cellLoc='left', bbox=[0, 0, 1, 1])
+        tabla.auto_set_font_size(False)
+        tabla.set_fontsize(10)
+        for (row, _), cell in tabla.get_celld().items():
+            cell.set_edgecolor('#A8B9B5')
+            cell.set_linewidth(.4)
+            if row == 0:
+                cell.set_facecolor('#E3EFEC')
+                cell.set_text_props(weight='bold')
+        metadatos = '\n'.join([resumen, ' | '.join(encabezados), *[
+            ' | '.join([r['identificador'], retazos['material'], *fila[2:]])
+            for r, fila in zip(filas_retazos, filas)
+        ]])
+    else:
+        fig.text(.055, (alto_retazos-.26)/height, SIN_RETAZOS, fontsize=11)
     buffer = io.BytesIO()
-    fig.savefig(buffer, format='png', dpi=180, metadata={'Description': nota_espesor})
+    dpi = max(1, min(180, int(40_000 / height), int(sqrt(24_000_000 / (14*height)))))
+    fig.savefig(buffer, format='png', dpi=dpi,
+                metadata={'Description': nota_espesor, 'Retazos': metadatos})
     buffer.seek(0)
     return buffer
 
@@ -97,15 +137,18 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, codigo=None,
 def anotar_png_historico(imagen, espesor_mm):
     """Añade una cabecera a la descarga, conservando los píxeles del plano guardado."""
     nota_espesor = f'Espesor de tablero: {espesor_legible(espesor_mm)}'
-    altura_cabecera = 44
+    altura_cabecera = 72
     fuente = ImageFont.load_default(size=18)
-    ancho_texto = fuente.getlength(nota_espesor)
+    ancho_texto = max(fuente.getlength(nota_espesor), fuente.getlength(SIN_GEOMETRIA))
     with Image.open(imagen) as original:
         salida = Image.new('RGBA', (max(original.width, int(ancho_texto) + 32), original.height + altura_cabecera), 'white')
         salida.paste(original.convert('RGBA'), (0, altura_cabecera))
-    ImageDraw.Draw(salida).text((16, altura_cabecera / 2), nota_espesor, anchor='lm', fill='#1C1008', font=fuente)
+    dibujo = ImageDraw.Draw(salida)
+    dibujo.text((16, 20), nota_espesor, anchor='lm', fill='#1C1008', font=fuente)
+    dibujo.text((16, 48), SIN_GEOMETRIA, anchor='lm', fill='#1C1008', font=fuente)
     metadatos = PngInfo()
     metadatos.add_text('Description', nota_espesor)
+    metadatos.add_text('Retazos', SIN_GEOMETRIA)
     buffer = io.BytesIO()
     salida.save(buffer, format='PNG', pnginfo=metadatos)
     buffer.seek(0)

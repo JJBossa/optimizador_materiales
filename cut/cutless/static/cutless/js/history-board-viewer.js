@@ -107,6 +107,7 @@
       const svg = documentPanel.querySelector('svg.board-drawing');
       const measure = documentPanel.querySelector('.board-thickness');
       const table = documentPanel.querySelector('.cut-pieces');
+      const remnants = documentPanel.querySelector('.cut-remnants');
       const summary = documentPanel.querySelector('.board-data');
       const sections = summary ? Array.from(summary.children) : [];
       element.classList.toggle('history-legacy', !svg);
@@ -119,6 +120,9 @@
         image.hidden = false; image.src = result.source;
         viewport.setAttribute('aria-busy', 'false'); controls(false);
         if (image.complete) paint(true);
+      } else if (remnants) {
+        drawing = null; canvas.replaceChildren('Plano guardado no disponible.');
+        viewport.setAttribute('aria-busy', 'false'); controls(false);
       } else throw new Error('carga');
       if (measure) {
         thickness.replaceChildren(...measure.childNodes);
@@ -133,7 +137,8 @@
       reveal(details);
       await frame(); if (!current()) return;
       if (summary) details.replaceChildren(...sections);
-      pieces.replaceChildren(...(table ? [table] : []));
+      pieces.replaceChildren(...[table, remnants].filter(Boolean));
+      pieces.dispatchEvent(new CustomEvent('cutless:remnants-ready', {bubbles:true}));
       busy(false); status.textContent = ''; reveal(pieces);
       // Precargar únicamente el siguiente tablero durante esta apertura del visor.
       if (index + 1 < total) fetchBoard(index + 2, controller).catch(() => {});

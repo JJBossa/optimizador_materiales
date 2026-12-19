@@ -9,11 +9,15 @@
             <text transform="translate({{ plano.cota|unlocalize }} {{ plano.centro_y|unlocalize }}) rotate(-90)" dy="-.45em">{{ plano.cota_alto|medida_legible }} {{ unidad_medida }}</text>
           </g>
           {% for resto in plano.sobrantes %}
-          <rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}" fill="url(#scrap-{{ item.numero }})"><title>Sobrante · {{ resto.medida_ancho }} × {{ resto.medida_alto }} {{ unidad_medida }}</title></rect>
-          {% if resto.mostrar_texto %}
-          <defs><clipPath id="scrap-label-{{ item.numero }}-{{ forloop.counter }}"><rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}"/></clipPath></defs>
-          <text class="board-scrap-label" pointer-events="none" clip-path="url(#scrap-label-{{ item.numero }}-{{ forloop.counter }})" x="{{ resto.cx|unlocalize }}" y="{{ resto.cy|unlocalize }}" font-size="{{ resto.texto|unlocalize }}" text-anchor="middle" fill="#1C1008"><tspan x="{{ resto.cx|unlocalize }}" dy="-.25em">Sobrante</tspan><tspan x="{{ resto.cx|unlocalize }}" dy="1.3em">{{ resto.medida_ancho|medida_legible }} × {{ resto.medida_alto|medida_legible }} {{ unidad_medida }}</tspan></text>
-          {% endif %}
+          <g data-remnant-marker="{{ resto.referencia }}">
+            <title>{{ resto.referencia }} · {{ resto.medida_ancho|medida_legible }} × {{ resto.medida_alto|medida_legible }} {{ unidad_medida }}</title>
+            <rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}" fill="#E3EFEC" stroke="#72938D" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+            <rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}" fill="url(#scrap-{{ item.numero }})"/>
+            <defs><clipPath id="scrap-label-{{ item.numero }}-{{ resto.referencia }}"><rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}"/></clipPath></defs>
+            <g clip-path="url(#scrap-label-{{ item.numero }}-{{ resto.referencia }})">
+              <text pointer-events="none" x="{{ resto.cx|unlocalize }}" y="{{ resto.cy|unlocalize }}" dominant-baseline="central" font-size="{{ resto.texto_referencia|unlocalize }}" text-anchor="middle" font-weight="700" fill="#164F53"{% if resto.girar_referencia %} transform="rotate(-90 {{ resto.cx|unlocalize }} {{ resto.cy|unlocalize }})"{% endif %}>{{ resto.referencia }}</text>
+            </g>
+          </g>
           {% endfor %}
           {% for pieza in plano.piezas %}
           <rect x="{{ pieza.x|unlocalize }}" y="{{ pieza.y|unlocalize }}" width="{{ pieza.ancho|unlocalize }}" height="{{ pieza.alto|unlocalize }}" fill="{{ pieza.color }}" stroke="#263238" stroke-width="1.5" vector-effect="non-scaling-stroke"><title>P{{ pieza.numero }} · {{ pieza.nombre }} · {{ pieza.medida_ancho }} × {{ pieza.medida_alto }} {{ unidad_medida }}</title></rect>
@@ -25,4 +29,4 @@
           {% endif %}
           {% endfor %}
         </svg>{% endwith %}
-        {% else %}<img class="board-drawing board-legacy" src="data:image/png;base64,{{ item.imagen }}" alt="Distribución guardada del tablero {{ item.numero }}">{% endif %}
+        {% elif item.imagen %}<img class="board-drawing board-legacy" src="data:image/png;base64,{{ item.imagen }}" alt="Distribución guardada del tablero {{ item.numero }}">{% endif %}

@@ -1,0 +1,31 @@
+{% extends 'cutless/base.html' %}
+{% load static %}
+{% block title %}Imprimir etiquetas · {{ optimizacion.codigo }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'cutless/css/remnants.css' %}">{% endblock %}
+{% block content %}
+<main class="container py-4 remnant-label-page">
+  <header class="remnant-header mb-3">
+    <h1>Imprimir etiquetas · {{ optimizacion.codigo }}</h1>
+    <a class="btn btn-secondary" data-action="secondary" data-icon="chevron-left" href="{% url 'cutless:resultado' optimizacion.pk %}">Volver al resultado</a>
+  </header>
+  {% if error %}<p class="alert alert-warning" role="alert">{{ error }}</p>{% endif %}
+  {% if hay_etiquetas %}
+  <p>Selecciona los retazos que quieres etiquetar. El PDF se imprime en papel A4 al 100 %.</p>
+  {% endif %}
+  {% if not tableros %}<p>{{ sin_geometria_retazos }}</p>{% endif %}
+  <form method="post" action="{% url 'cutless:imprimir_etiquetas' optimizacion.pk %}" data-remnant-selection data-file-download>
+    {% csrf_token %}
+    <input type="hidden" name="revision" value="{{ datos_retazos.revision }}">
+    {% if hay_etiquetas %}
+    <div class="remnant-selection-actions mb-3">
+      <button type="submit" class="btn btn-primary" data-action="primary" data-icon="pdf">Descargar etiquetas PDF</button>
+      <noscript><button type="submit" name="todos" value="1" class="btn btn-secondary">Descargar todas</button></noscript>
+      <label hidden data-remnant-select-control><input type="checkbox" data-remnant-select-all> Seleccionar todos los visibles</label>
+      <output data-remnant-selection-count aria-live="polite"></output>
+    </div>
+    {% endif %}
+    {% for item in tableros %}{% include 'cutless/includes/remnant-section.html' with seleccion=True %}{% endfor %}
+  </form>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'cutless/js/remnants.js' %}" defer></script>{% endblock %}

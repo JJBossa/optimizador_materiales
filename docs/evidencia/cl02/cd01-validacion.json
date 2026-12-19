@@ -1,0 +1,73 @@
+{
+  "main": "abd24a606106ecff9ac5436aae00a4fa5f3ece71",
+  "rama": "feat/cl-02-identificacion-etiquetado-retazos",
+  "packing_sha256": "042490d3ffec1a4edb23b90147f16afb74bf5a1cb898fb03c3566ae965145cea",
+  "comparacion_django": {
+    "entrada": "Tableros de 122 × 244 cm, sierra de 3 mm y 25.000 CLP por tablero.",
+    "snapshots_sha256_main": "c9a0fe43d580952a1122faed13fea9ad2a71d8b0b09eadcb289df9d06e706cc8",
+    "snapshots_sha256_rama": "c9a0fe43d580952a1122faed13fea9ad2a71d8b0b09eadcb289df9d06e706cc8",
+    "coincidencia_byte_a_byte": true,
+    "variantes": [
+      {
+        "permitir_rotacion": false,
+        "espesor_mm": null,
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      },
+      {
+        "permitir_rotacion": false,
+        "espesor_mm": "11.100",
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      },
+      {
+        "permitir_rotacion": false,
+        "espesor_mm": "18.000",
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      },
+      {
+        "permitir_rotacion": true,
+        "espesor_mm": null,
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      },
+      {
+        "permitir_rotacion": true,
+        "espesor_mm": "11.100",
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      },
+      {
+        "permitir_rotacion": true,
+        "espesor_mm": "18.000",
+        "num_tableros": 2,
+        "area_usada_total": 42600.0,
+        "desperdicio_total": 16936.0,
+        "aprovechamiento_total": 71.55,
+        "costo": "50000.00"
+      }
+    ]
+  },
+  "validacion_comparativa": {
+    "pares_iguales_sin_mediciones_de_tiempo": 97,
+    "resultados_iguales": 194,
+    "trazas_identicas": true,
+    "trazas_sha256": "d83d38640692d2d66caa1265af26e5523f2837579a25b78cc940f5d3b7ccf571"
+  }
+}

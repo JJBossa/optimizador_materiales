@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="{% static 'cutless/css/imprimir_plan_corte.css' %}?v=cl01c">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'cutless/css/print-preview-shell.css' %}?v=names-1" media="screen">
-<link rel="stylesheet" href="{% static 'cutless/css/buttons.css' %}?v=review-2"></head>
+<link rel="stylesheet" href="{% static 'cutless/css/buttons.css' %}?v=review-2"><link rel="stylesheet" href="{% static 'cutless/css/remnants.css' %}">
+</head>
 <body data-button-icons="{% static 'cutless/button-icons.svg' %}?v=review-2">
     <!-- Barra de herramientas (solo visible en pantalla) -->
     <div class="toolbar no-print">
@@ -41,7 +42,7 @@
                         </dl>
                     </header>
                     {% include 'cutless/includes/board-drawing.html' %}
-                    <table>
+                    <table class="print-pieces-table">
                         <caption>{% if item.catalogo %}Detalle de piezas{% else %}Piezas solicitadas en el pedido{% endif %}</caption>
                         <thead><tr>{% if item.catalogo %}<th scope="col">Referencia</th>{% endif %}<th scope="col">Pieza</th><th scope="col">Medidas ({{ unidad_medida }})</th><th scope="col">Espesor (mm)</th><th scope="col">Cantidad</th></tr></thead>
                         <tbody>
@@ -50,9 +51,11 @@
                         {% endfor %}
                         </tbody>
                     </table>
+                    {% include 'cutless/includes/remnant-section.html' with solo_impresion=True %}
                 </div>
             </div>
         </div>
+        {% empty %}<p>{{ sin_geometria_retazos }}</p>
         {% endfor %}
     </div>
 
