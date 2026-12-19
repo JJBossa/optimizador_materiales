@@ -2,7 +2,8 @@ from copy import deepcopy
 
 from django.test import SimpleTestCase
 
-from cutless.services.board_presentation import preparar_plano_horizontal
+from cutless.services.board_presentation import preparar_plano_horizontal, rotulo_retazo
+from cutless.templatetags.medidas import rotulo_plano
 
 
 class PlanoHorizontalTests(SimpleTestCase):
@@ -68,6 +69,31 @@ class PlanoHorizontalTests(SimpleTestCase):
         self.assertEqual(resto['referencia'], 'R01')
         self.assertGreater(resto['texto_referencia'], 0)
         self.assertLess(resto['texto_referencia'], resto['alto'])
+        self.assertEqual(rotulo_plano(resto, plano)['medidas'], 0)
+        self.assertEqual(resto['medidas_plano'], '244 × 9,7 cm')
+
+    def test_rotulo_detallado_se_gira_si_solo_cabe_en_vertical(self):
+        resto = dict(ancho=27, alto=110, medidas_plano='27 × 110 cm',
+                     girar_referencia=True, texto_referencia=5)
+        rotulo = rotulo_retazo(resto, escala=1.15, minimo=9, maximo=12)
+        self.assertTrue(rotulo['girar'])
+        self.assertGreaterEqual(rotulo['medidas'] * 1.15, 9)
+        self.assertGreater(rotulo['referencia'], rotulo['medidas'])
+        self.assertEqual(rotulo_retazo(resto, escala=.7, minimo=9, maximo=12)['medidas'], 0)
+
+    def test_rotulo_usa_la_unidad_guardada_y_formato_compacto(self):
+        self.vista['piezas'][0].update(x=0, y=0, ancho=60, alto=244)
+        for unidad, esperado in (
+            ('cm', '244 × 61,7 cm'), ('mm', '2440 × 617 mm'), ('m', '2,44 × 0,617 m'),
+            ('in', '96,063 × 24,291 in'), ('ft', '8,0052 × 2,0243 ft'),
+        ):
+            with self.subTest(unidad=unidad):
+                plano = preparar_plano_horizontal(self.vista, unidad, .3)
+                resto, = plano['sobrantes']
+                rotulo = rotulo_plano(resto, plano)
+                self.assertEqual(resto['medidas_plano'], esperado)
+                self.assertFalse(rotulo['girar'])
+                self.assertGreater(rotulo['medidas'], 0)
 
     def test_svg_conserva_detalle_en_title_y_recorta_etiquetas(self):
         from django.template.loader import render_to_string

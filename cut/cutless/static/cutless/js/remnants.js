@@ -55,6 +55,13 @@
     document.addEventListener('input', ({target}) => {
         if (target.matches('[data-remnant-min]')) applyFilter(target.closest('[data-remnant-section]'));
     });
+    document.addEventListener('click', ({target}) => {
+        const clear = target.closest('[data-remnant-clear]');
+        if (!clear) return;
+        const section = clear.closest('[data-remnant-section]');
+        section.querySelectorAll('[data-remnant-min]').forEach(input => { input.value = ''; });
+        applyFilter(section);
+    });
     document.addEventListener('change', ({target}) => {
         const form = target.closest('[data-remnant-selection]');
         if (target.matches('[data-remnant-select-all]')) {
@@ -90,6 +97,7 @@
     document.addEventListener('cutless:remnants-ready', ({target}) => {
         showFilters(target);
         target.querySelectorAll('[data-remnant-filters]').forEach(filters => {
+            filters.open = false;
             applyFilter(filters.closest('[data-remnant-section]'));
         });
     });

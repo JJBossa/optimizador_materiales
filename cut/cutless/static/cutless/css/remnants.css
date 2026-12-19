@@ -11,7 +11,10 @@
 .remnant-summary { margin-bottom: .35rem; }
 .remnant-prefix { font-size: .9rem; overflow-wrap: anywhere; }
 .remnant-prefix span { font-family: ui-monospace, monospace; }
-.remnant-filters { margin-bottom: 1rem; }
+.remnant-filter-panel { margin-bottom: 1rem; }
+.remnant-filter-panel summary { cursor: pointer; font-weight: 600; }
+.remnant-filter-panel p { margin: .5rem 0 .75rem; }
+.remnant-filters { align-items: flex-end; }
 .remnant-filters label { flex: 1 1 9rem; min-width: 0; max-width: 15rem; }
 .remnant-filters input { margin-top: .25rem; }
 .remnant-table td { overflow-wrap: anywhere; }

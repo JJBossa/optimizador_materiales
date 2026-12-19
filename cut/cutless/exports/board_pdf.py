@@ -3,7 +3,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 
 from cutless.espesor import espesor_legible, espesor_valor
-from cutless.services.board_presentation import preparar_plano_horizontal
+from cutless.services.board_presentation import preparar_plano_horizontal, rotulo_retazo
 from cutless.services.remnants import SIN_RETAZOS, USO_POTENCIAL, retazos_del_plano
 from cutless.units import convertir_desde_cm
 
@@ -65,13 +65,19 @@ def dibujar_tablero(c, vista, unidad, margen, numero, total, width, height, info
         c.setLineWidth(.4)
         for offset in range(-int(h), int(w)+8, 7):
             c.line(x+offset, y, x+offset+h, y+h)
-        tamano = min(12, resto['texto_referencia'] * scale)
+        rotulo = rotulo_retazo(resto, escala=scale, minimo=7, maximo=10)
+        tamano = rotulo['referencia'] * scale
+        separacion = rotulo['separacion'] * scale
         c.translate(x+w/2, y+h/2)
-        if resto['girar_referencia']:
+        if rotulo['girar']:
             c.rotate(90)
         c.setFillColor(HexColor('#164F53'))
         c.setFont('Helvetica-Bold', tamano)
-        c.drawCentredString(0, -tamano*.32, resto['referencia'])
+        c.drawCentredString(0, separacion-tamano*.32, resto['referencia'])
+        if rotulo['medidas']:
+            tamano = rotulo['medidas'] * scale
+            c.setFont('Helvetica', tamano)
+            c.drawCentredString(0, -separacion-tamano*.32, resto['medidas_plano'])
         c.restoreState()
     for pieza in plano['piezas']:
         rect(pieza, pieza['color'])

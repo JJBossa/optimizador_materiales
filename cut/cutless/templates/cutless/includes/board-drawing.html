@@ -14,8 +14,12 @@
             <rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}" fill="#E3EFEC" stroke="#72938D" stroke-width=".6" vector-effect="non-scaling-stroke"/>
             <rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}" fill="url(#scrap-{{ item.numero }})"/>
             <defs><clipPath id="scrap-label-{{ item.numero }}-{{ resto.referencia }}"><rect x="{{ resto.x|unlocalize }}" y="{{ resto.y|unlocalize }}" width="{{ resto.ancho|unlocalize }}" height="{{ resto.alto|unlocalize }}"/></clipPath></defs>
+            {% rotulo_plano resto plano solo_impresion as rotulo %}
             <g clip-path="url(#scrap-label-{{ item.numero }}-{{ resto.referencia }})">
-              <text pointer-events="none" x="{{ resto.cx|unlocalize }}" y="{{ resto.cy|unlocalize }}" dominant-baseline="central" font-size="{{ resto.texto_referencia|unlocalize }}" text-anchor="middle" font-weight="700" fill="#164F53"{% if resto.girar_referencia %} transform="rotate(-90 {{ resto.cx|unlocalize }} {{ resto.cy|unlocalize }})"{% endif %}>{{ resto.referencia }}</text>
+              <g transform="translate({{ resto.cx|unlocalize }} {{ resto.cy|unlocalize }}){% if rotulo.girar %} rotate(-90){% endif %}" dominant-baseline="central" text-anchor="middle" fill="#164F53" pointer-events="none">
+                <text y="{% if rotulo.medidas %}-{{ rotulo.separacion|unlocalize }}{% else %}0{% endif %}" font-size="{{ rotulo.referencia|unlocalize }}" font-weight="700">{{ resto.referencia }}</text>
+                {% if rotulo.medidas %}<text y="{{ rotulo.separacion|unlocalize }}" font-size="{{ rotulo.medidas|unlocalize }}" data-remnant-dimensions="">{{ resto.medidas_plano }}</text>{% endif %}
+              </g>
             </g>
           </g>
           {% endfor %}

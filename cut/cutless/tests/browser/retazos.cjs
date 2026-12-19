@@ -19,12 +19,13 @@ async function login(page, user) {
     assert.equal(response.status(), 302);
 }
 
-async function createPlan(page, costs) {
+async function createPlan(page, costs, unit) {
     const url = base + fixture.inicio;
     await page.goto(url);
     const csrf = await page.locator('#optimizacion-form [name="csrfmiddlewaretoken"]').inputValue();
+    const factor = unit === 'mm' ? 10 : 1;
     const fields = {
-        csrfmiddlewaretoken: csrf, unidad_medida: 'cm', ancho: 122, alto: 244,
+        csrfmiddlewaretoken: csrf, unidad_medida: unit, ancho: 122*factor, alto: 244*factor,
         nombre_optimizacion: 'Estantes y revestimiento', margen_corte: 3,
         espesor_mm: costs ? '11,1' : '18', 'form-TOTAL_FORMS': 5, 'form-INITIAL_FORMS': 0,
     };
@@ -37,7 +38,9 @@ async function createPlan(page, costs) {
         ['Panel', 60, 185, 1], ['Soporte', 45, 45, 2],
     ];
     pieces.forEach(([nombre, ancho, alto, cantidad], i) =>
-        Object.entries({nombre, ancho, alto, cantidad}).forEach(([k, v]) => { fields[`form-${i}-${k}`] = v; }));
+        Object.entries({nombre, ancho: ancho*factor, alto: alto*factor, cantidad}).forEach(([k, v]) => {
+            fields[`form-${i}-${k}`] = v;
+        }));
     const response = await page.request.post(url, {form: fields, maxRedirects: 0, headers: {Referer: url}});
     assert.equal(response.status(), 302, 'El formulario debe generar un resultado');
     const result = response.headers().location;
@@ -71,6 +74,9 @@ async function exportExamples(page) {
 async function run(browser, mobile) {
     const costs = !mobile;
     const mode = mobile ? 'movil' : 'escritorio';
+    const unit = mobile ? 'mm' : 'cm';
+    const measures = mobile ? '947 × 617 mm' : '94,7 × 61,7 cm';
+    const drawingLabel = '[data-remnant-marker="R02"] [data-remnant-dimensions]';
     const context = await browser.newContext({
         viewport: mobile ? {width: 390, height: 844} : {width: 1440, height: 1100},
         isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1,
@@ -82,24 +88,40 @@ async function run(browser, mobile) {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await login(page, user);
-        const result = await createPlan(page, costs);
+        const result = await createPlan(page, costs, unit);
         const board = page.locator('.board-card').first();
         const scraps = board.locator('.cut-remnants');
         await scraps.getByText('R01', {exact: true}).waitFor();
         assert.equal(await board.locator('.result-costs').count(), costs ? 1 : 0);
         assert.equal(await board.locator('[data-remnant-marker="R01"]').count(), 1);
+        assert.equal(await board.locator(drawingLabel).textContent(), measures);
+        const narrow = board.locator('[data-remnant-marker="R01"]');
+        assert.equal(await narrow.locator('[data-remnant-dimensions]').count(), 0);
+        assert.match(await narrow.locator('title').textContent(), /R01 · .+ × .+/);
         const firstId = await scraps.locator('.remnant-ref').first().getAttribute('title');
         assert.match(firstId, /OPT-\d+-V[\dA-F]{16}-T01-R01/);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-        const width = scraps.getByRole('textbox', {name: 'Ancho mínimo (cm)'});
-        await width.fill('999');
+        const width = scraps.getByRole('textbox', {name: `Ancho mínimo (${unit})`});
+        const height = scraps.getByRole('textbox', {name: `Alto mínimo (${unit})`});
+        const filter = scraps.locator('[data-remnant-filters]');
+        assert.equal(await filter.evaluate(el => el.open), false);
+        assert.equal(await width.isVisible(), false);
+        await filter.locator('summary').click();
+        assert.ok(await filter.getByText('Muestra los retazos que cumplen las dimensiones mínimas indicadas').isVisible());
+        await width.fill('9999');
         assert.equal(await scraps.locator('tbody tr:visible').count(), 0);
         assert.match(await scraps.locator('[data-remnant-filtered]').innerText(), /Ningún retazo/);
         assert.equal(await board.locator('.remnant-filtered').count(), await scraps.locator('tbody tr').count());
-        await width.fill('20,5');
+        await width.fill(mobile ? '205' : '20,5');
         assert.ok(await scraps.locator('tbody tr:visible').count() > 0);
-        await width.clear();
-        await width.blur();
+        await height.fill('9999');
+        assert.equal(await scraps.locator('tbody tr:visible').count(), 0);
+        await scraps.getByRole('button', {name: 'Limpiar filtros'}).click();
+        assert.equal(await width.inputValue(), '');
+        assert.equal(await height.inputValue(), '');
+        assert.equal(await board.locator('.remnant-filtered').count(), 0);
+        assert.equal(await scraps.locator('tbody tr:visible').count(), await scraps.locator('tbody tr').count());
+        assert.equal(await scraps.locator('[data-remnant-filtered]').isVisible(), false);
 
         await screenshot(mobile ? scraps : board.locator('.cut-main'), `resultado-${mode}.png`,
             mobile ? '.navbar-custom { visibility: hidden !important; }' : undefined);
@@ -107,6 +129,9 @@ async function run(browser, mobile) {
         const viewer = page.locator('#modalTablero.show');
         await viewer.getByRole('button', {name: 'Ampliar tablero'}).click();
         assert.equal(await viewer.locator('#board-zoom-value').innerText(), '125%');
+        assert.equal(await viewer.locator(drawingLabel).textContent(), measures);
+        assert.equal(await viewer.locator('[data-remnant-filters]').evaluate(el => el.open), false);
+        if (mobile) await screenshot(viewer.locator('#board-viewport'), 'plano-movil.png');
         assert.equal(await viewer.locator('.remnant-ref').first().getAttribute('title'), firstId);
         await viewer.getByRole('button', {name: 'Tablero siguiente'}).click();
         assert.match(await viewer.locator('.remnant-ref').first().getAttribute('title'), /-T02-R01$/);
@@ -114,12 +139,26 @@ async function run(browser, mobile) {
         await viewer.waitFor({state:'hidden'});
         if (costs) await exportExamples(page);
 
+        const printRoute = await page.getByRole('link', {name: 'Imprimir', exact: true}).getAttribute('href');
+        await page.goto(base + printRoute);
+        await page.emulateMedia({media: 'print'});
+        assert.equal(await page.locator(drawingLabel).first().textContent(), measures);
+        const printedNarrow = page.locator('[data-remnant-marker="R01"] [data-remnant-dimensions]').first();
+        assert.equal(await printedNarrow.textContent(), mobile ? '134 × 1220 mm' : '13,4 × 122 cm');
+        assert.equal(await page.locator('[data-remnant-filters]').count(), 0);
+        assert.equal(await page.getByRole('link', {name: 'Imprimir etiquetas'}).count(), 0);
+        if (costs && evidence) await page.pdf({path: join(evidence, 'impresion.pdf'), preferCSSPageSize: true});
+        await page.emulateMedia({media: 'screen'});
+
         await page.goto(base + '/cutless/historial/');
         const id = result.split('/').filter(Boolean).at(-1);
-        await page.locator(`[data-history-board-id="${id}"]`).click();
+        const thumbnail = page.locator(`[data-history-board-id="${id}"]`);
+        assert.equal(await thumbnail.locator(drawingLabel).textContent(), measures);
+        await thumbnail.click();
         const history = page.locator('#modalImagen.show');
         await history.locator('.remnant-ref').first().waitFor();
         assert.equal(await history.locator('.remnant-ref').first().getAttribute('title'), firstId);
+        assert.equal(await history.locator(drawingLabel).textContent(), measures);
         if (costs) await screenshot(history.locator('.history-landscape-main'), 'visor-historial.png');
         await history.getByRole('link', {name: 'Imprimir etiquetas'}).click();
 
