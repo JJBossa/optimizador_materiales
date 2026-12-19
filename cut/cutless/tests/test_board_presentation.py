@@ -90,7 +90,7 @@ class PlanoHorizontalTests(SimpleTestCase):
             with self.subTest(unidad=unidad):
                 plano = preparar_plano_horizontal(self.vista, unidad, .3)
                 resto, = plano['sobrantes']
-                rotulo = rotulo_plano(resto, plano)
+                rotulo = rotulo_plano(resto, plano, solo_impresion=True)
                 self.assertEqual(resto['medidas_plano'], esperado)
                 self.assertFalse(rotulo['girar'])
                 self.assertGreater(rotulo['medidas'], 0)
