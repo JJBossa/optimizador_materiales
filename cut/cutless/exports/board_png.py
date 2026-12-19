@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from PIL.PngImagePlugin import PngInfo
 
 from ..espesor import espesor_legible, espesor_valor
-from ..services.board_presentation import preparar_plano_horizontal
+from ..services.board_presentation import preparar_plano_horizontal, rotulo_retazo
 from ..services.remnants import SIN_GEOMETRIA, SIN_RETAZOS, USO_POTENCIAL, retazos_del_plano
 from ..units import convertir_desde_cm
 
@@ -36,6 +36,7 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, nombre=None,
     alto_tabla = .38 + alto_fila*len(filas_retazos) if filas_retazos else 0
     alto_retazos = alto_tabla + (1.25 if filas_retazos else .75)
     height = 1 + board_height + table_height + .7 + name_height + alto_retazos
+    dpi = max(1, min(180, int(40_000 / height), int(sqrt(24_000_000 / (14*height)))))
     fig = Figure(figsize=(14, height), dpi=180, facecolor='white')
     FigureCanvasAgg(fig)
     fig.text(.055, 1-.35/height, f'{codigo} · Tablero {numero} de {total}' if codigo else f'Tablero {numero} de {total}',
@@ -60,15 +61,22 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, nombre=None,
             f"{plano['cota_ancho']:g} {unidad}", ha='center', va='bottom', fontsize=11)
     ax.text(plano['cota']-plano['pad']*.18, plano['centro_y'],
             f"{plano['cota_alto']:g} {unidad}", ha='right', va='center', rotation=90, fontsize=11)
+    left, right = ax.get_xlim()
+    escala = ax.get_position().width * fig.get_figwidth() * 72 / (right-left)
     for resto in plano['sobrantes']:
         patch = Rectangle((resto['x'], resto['y']), resto['ancho'], resto['alto'],
                           facecolor='#E3EFEC', edgecolor='#9AACA8', hatch='///', linewidth=.3)
         ax.add_patch(patch)
-        size = min(14, resto['texto_referencia'] * 12 * 72 / plano['ancho'])
-        label = ax.text(resto['cx'], resto['cy'], resto['referencia'],
-                        ha='center', va='center', fontsize=size, clip_on=True,
-                        weight='bold', color='#164F53', rotation=90 if resto['girar_referencia'] else 0)
-        label.set_clip_path(patch)
+        rotulo = rotulo_retazo(resto, escala=escala, minimo=max(7, 720/dpi), maximo=12)
+        lineas = [(resto['referencia'], rotulo['referencia'], -rotulo['separacion'], 'bold')]
+        if rotulo['medidas']:
+            lineas.append((resto['medidas_plano'], rotulo['medidas'], rotulo['separacion'], 'normal'))
+        for texto, tamano, desplazamiento, peso in lineas:
+            dx, dy = (desplazamiento, 0) if rotulo['girar'] else (0, desplazamiento)
+            label = ax.text(resto['cx']+dx, resto['cy']+dy, texto, ha='center', va='center',
+                            fontsize=tamano*escala, clip_on=True, weight=peso, color='#164F53',
+                            rotation=90 if rotulo['girar'] else 0)
+            label.set_clip_path(patch)
     for p in plano['piezas']:
         patch = Rectangle((p['x'], p['y']), p['ancho'], p['alto'],
                           facecolor=p['color'], edgecolor='#263238', linewidth=.8)
@@ -127,7 +135,6 @@ def generar_png_tablero(vista, unidad, margen, numero, total, info, nombre=None,
     else:
         fig.text(.055, (alto_retazos-.26)/height, SIN_RETAZOS, fontsize=11)
     buffer = io.BytesIO()
-    dpi = max(1, min(180, int(40_000 / height), int(sqrt(24_000_000 / (14*height)))))
     fig.savefig(buffer, format='png', dpi=dpi,
                 metadata={'Description': nota_espesor, 'Retazos': metadatos})
     buffer.seek(0)

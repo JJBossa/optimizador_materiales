@@ -1,7 +1,7 @@
 {% extends 'cutless/base.html' %}
 {% load static %}
 {% block title %}Imprimir etiquetas · {{ optimizacion.codigo }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'cutless/css/remnants.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'cutless/css/remnants.css' %}?v=cl02a">{% endblock %}
 {% block content %}
 <main class="container py-4 remnant-label-page">
   <header class="remnant-header mb-3">
@@ -28,4 +28,4 @@
   </form>
 </main>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'cutless/js/remnants.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'cutless/js/remnants.js' %}?v=cl02a" defer></script>{% endblock %}

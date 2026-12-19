@@ -2,7 +2,7 @@
 <section class="card cut-remnants" data-remnant-section{% if seleccion %} id="etiquetas-tablero-{{ item.numero }}"{% endif %}>
   <div class="card-header remnant-header">
     <h2>{% if seleccion %}Tablero {{ item.numero }}{% else %}Retazos del tablero{% endif %}</h2>
-    {% if item.retazos.lista and not seleccion %}
+    {% if item.retazos.lista and not seleccion and not solo_impresion %}
     <a class="btn btn-secondary" data-action="secondary" data-icon="print" href="{% url 'cutless:imprimir_etiquetas' optimizacion.pk %}#etiquetas-tablero-{{ item.numero }}">Imprimir etiquetas</a>
     {% endif %}
   </div>
@@ -18,10 +18,15 @@
     </p>
     <p class="remnant-prefix">Referencia del tablero <span>{{ item.retazos.prefijo }}</span></p>
     {% if not solo_impresion %}
-    <div class="remnant-filters" data-remnant-filters data-area-unit="{{ datos_retazos.simbolo_area }}" hidden>
-      <label>Ancho mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="width"></label>
-      <label>Alto mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="height"></label>
-    </div>
+    <details class="remnant-filter-panel" data-remnant-filters data-area-unit="{{ datos_retazos.simbolo_area }}" hidden>
+      <summary>Filtrar retazos</summary>
+      <p>Muestra los retazos que cumplen las dimensiones mínimas indicadas</p>
+      <div class="remnant-filters">
+        <label>Ancho mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="width"></label>
+        <label>Alto mínimo ({{ datos_retazos.unidad }}) <input class="form-control" type="text" inputmode="decimal" data-remnant-min="height"></label>
+        <button type="button" class="btn btn-secondary" data-action="secondary" data-remnant-clear>Limpiar filtros</button>
+      </div>
+    </details>
     <p data-remnant-filtered aria-live="polite" hidden></p>
     {% endif %}
     <div class="table-responsive"><table role="table" class="table mobile-table-cards remnant-table mb-0">

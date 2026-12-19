@@ -1,12 +1,27 @@
 """Datos de presentación derivados; nunca modifica la distribución guardada."""
 from collections import Counter
+from decimal import Decimal
 from math import isfinite
 
 from cutless.packing import reserva_sierra
-from cutless.units import convertir_desde_cm, medida_editable, obtener_factor_area_desde_cm2
+from cutless.units import convertir_desde_cm, medida_editable, obtener_factor_area_desde_cm2, obtener_simbolo_unidad
 
 
 TOLERANCIA_CM = 1e-7
+
+
+def rotulo_retazo(resto, *, escala, minimo, maximo):
+    """Ajusta dos líneas con margen para los glifos y devuelve tamaños en cm del plano."""
+    ancho_texto = sum(.32 if caracter in ' ,.' else .67 for caracter in resto['medidas_plano'])
+    w, h = resto['ancho'], resto['alto']
+    horizontal = min(.9*w/ancho_texto, .35*h, maximo/escala)
+    vertical = min(.9*h/ancho_texto, .35*w, maximo/escala)
+    tamano = max(horizontal, vertical)
+    if tamano*escala < minimo:
+        return dict(girar=resto['girar_referencia'], referencia=min(resto['texto_referencia'], 1.2*maximo/escala),
+                    medidas=0, separacion=0)
+    return dict(girar=vertical > horizontal, referencia=1.2*tamano,
+                medidas=tamano, separacion=.67*tamano)
 
 
 def geometria_disponible(vista, margen, cantidad=None):
@@ -106,8 +121,11 @@ def preparar_plano_horizontal(vista, unidad, margen, *, cantidad=None):
             rect['ancho'] = right-rect['x']
             actuales[intervalo] = rect
         anteriores = actuales
+    pad = height*.14
+    vista_ancho = width+pad*1.5
     sobrantes = []
     factor_area = obtener_factor_area_desde_cm2(unidad)
+    simbolo_unidad = obtener_simbolo_unidad(unidad)
     for r in sorted(libres, key=lambda rect: (rect['y'], rect['x'])):
         w, h = r['ancho'], r['alto']
         if min(w, h) <= TOLERANCIA_CM:
@@ -121,14 +139,16 @@ def preparar_plano_horizontal(vista, unidad, margen, *, cantidad=None):
                  superficie=float(f'{w*h*factor_area:.9g}'),
                  girar_referencia=girar_referencia,
                  texto_referencia=min(corto*.65, largo/(len(referencia)*.8), height*.042))
+        medidas = [format(Decimal(f'{r[k]:.5g}').normalize(), 'f').replace('.', ',')
+                   for k in ('medida_ancho', 'medida_alto')]
+        r['medidas_plano'] = f"{' × '.join(medidas)} {simbolo_unidad}"
         sobrantes.append(r)
     area_sobrante = sum(r['ancho'] * r['alto'] for r in sobrantes)
     area_piezas = sum(p['ancho'] * p['alto'] for p in piezas)
     area_reservada_sierra = max(0., width * height - area_sobrante - area_piezas)
-    pad = height*.14
     return dict(ancho=width, alto=height, piezas=piezas, sobrantes=sobrantes,
                 area_reservada_sierra_cm2=area_reservada_sierra, area_sobrante_cm2=area_sobrante,
                 cota_ancho=convertir_desde_cm(width, unidad), cota_alto=convertir_desde_cm(height, unidad),
                 centro_x=width/2, centro_y=height/2, pad=pad, cota=-pad*.45,
-                origen=-pad, vista_ancho=width+pad*1.5, vista_alto=height+pad*1.5,
+                origen=-pad, vista_ancho=vista_ancho, vista_alto=height+pad*1.5,
                 texto_cota=height*.035)
