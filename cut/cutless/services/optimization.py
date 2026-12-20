@@ -9,6 +9,7 @@ from django.utils import timezone
 from .board_presentation import geometria_disponible, preparar_plano_horizontal
 from .remnants import SIN_GEOMETRIA, datos_retazos, retazos_del_plano
 
+from ..board_presets import medida_valida
 from ..models import Optimizacion, TableroOptimizacion
 from ..exports.pdf import generar_pdf
 from ..packing import normalizar_info_desperdicio
@@ -159,7 +160,6 @@ def persistir_resultado_optimizacion(optimizacion, imagenes_base64, info_desperd
             optimizacion.num_tableros = len(info['info_tableros'])
             optimizacion.resultado_generado = True
             optimizacion.resultado_generado_en = timezone.now()
-            from ..board_presets import medida_valida
             clave_medida = (optimizacion.resultado_extra or {}).get('medida_habitual', '') if medida_habitual is None else medida_habitual
             medida = medida_valida(clave_medida, optimizacion.ancho_tablero, optimizacion.alto_tablero)
             optimizacion.resultado_extra = {
@@ -169,6 +169,8 @@ def persistir_resultado_optimizacion(optimizacion, imagenes_base64, info_desperd
                 optimizacion.resultado_extra['medida_habitual'] = medida['clave']
             if optimizacion.material_id:
                 optimizacion.resultado_extra['material_retazos'] = optimizacion.material.nombre
+            elif medida:
+                optimizacion.resultado_extra['material_retazos'] = medida['nombre']
             optimizacion.resultado_extra['vistas_web'] = {
                 str(tablero['numero']): tablero['vista_web']
                 for tablero in info['info_tableros'] if tablero.get('vista_web')

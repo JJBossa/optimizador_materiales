@@ -136,6 +136,7 @@ Todo cambio técnico, corrección de seguridad, nueva funcionalidad u optimizaci
 - [CL-02 · Identificación y etiquetado de retazos](docs/CL_02_IDENTIFICACION_ETIQUETADO_RETAZOS.md)
 - [CL-02A · Refinamiento visual de retazos](docs/CL_02A_REFINAMIENTO_VISUAL_RETAZOS.md)
 - [CL-02B · Ajuste responsivo de dimensiones de retazos](docs/CL_02B_AJUSTE_RESPONSIVO_RETAZOS.md)
+- [CL-02C · Material de origen de los retazos](docs/CL_02C_MATERIAL_ORIGEN_RETAZOS.md)
 - [Registro de cambios de noviembre de 2026](docs/REGISTRO_CAMBIOS_NOVIEMBRE_2026.md)
 - [Auditoría integral de CutLess](docs/AUDITORIA_INTEGRAL_CUTLESS.md)
 - [Recuperación de contraseñas con Brevo y Cloudflare Queues](docs/RECUPERACION_PASSWORD_BREVO.md)

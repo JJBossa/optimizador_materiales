@@ -205,7 +205,7 @@
               {% endif %}
 
               {% if item.retazos is not None %}
-              <p class="board-note"><strong>Retazos del tablero 1</strong> · {{ item.retazos.lista|length }} · {{ item.retazos.superficie|medida_legible }} {{ item.simbolo_retazos }}</p>
+              <p class="board-note text-break"><strong>Retazos del tablero 1</strong> · {{ item.retazos.lista|length }} · {{ item.retazos.superficie|medida_legible }} {{ item.simbolo_retazos }}{% if item.retazos.lista %} · Material {{ item.material_retazos }}{% endif %}</p>
               {% else %}<p class="board-note">{{ sin_geometria_retazos }}</p>{% endif %}
               <div class="history-card-actions mt-3 management-action-set">
                 <a href="{% url 'cutless:resultado' optimizacion.id %}" class="btn history-card-result btn-secondary" data-action="secondary" data-icon="eye">{% button_icon 'eye' %}Ver resultado</a>

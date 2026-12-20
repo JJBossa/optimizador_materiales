@@ -14,6 +14,7 @@ from openpyxl import load_workbook
 from PIL import Image
 from reportlab import rl_config
 
+from cutless.board_presets import CATALOGO
 from cutless.exports.remnant_labels import generar_etiquetas_retazos
 from cutless.models import Material, Optimizacion
 from cutless.packing import reserva_sierra
@@ -94,7 +95,8 @@ class RetazosVistasTests(TestCase):
         _, cls.aprovechamiento, cls.info = generar_grafico(
             piezas, 122, 244, 'cm', False, .3, nombres, incluir_png=False,
         )
-        persistir_resultado_optimizacion(cls.opt, None, cls.info, cls.aprovechamiento)
+        persistir_resultado_optimizacion(cls.opt, None, cls.info, cls.aprovechamiento,
+                                         medida_habitual='osb-122x244')
 
     def setUp(self):
         self.client.force_login(self.usuario)
@@ -113,6 +115,78 @@ class RetazosVistasTests(TestCase):
             'revision': revision or datos_retazos(self.opt)['revision'],
             'retazos': seleccion,
         })
+
+    def test_cada_medida_habitual_registra_material_con_y_sin_costos(self):
+        for permiso in (True, False):
+            self.usuario.perfil.puede_ver_historial_costos = permiso
+            self.usuario.perfil.save(update_fields=['puede_ver_historial_costos'])
+            for clave, nombre, ancho, alto in CATALOGO:
+                with self.subTest(permiso=permiso, clave=clave):
+                    respuesta = self.client.post(reverse('cutless:index'), {
+                        'unidad_medida': 'mm', 'ancho': ancho*10, 'alto': alto*10,
+                        'medida_habitual': clave, 'margen_corte': 3,
+                        'form-TOTAL_FORMS': 1, 'form-INITIAL_FORMS': 0,
+                        'form-0-nombre': 'Panel', 'form-0-ancho': 200,
+                        'form-0-alto': 200, 'form-0-cantidad': 1,
+                    })
+                    opt = Optimizacion.objects.filter(usuario=self.usuario).latest('pk')
+                    self.assertRedirects(respuesta, self.url('resultado', opt.pk), fetch_redirect_response=False)
+                    self.assertIsNone(opt.material_id)
+                    self.assertIsNone(opt.precio_tablero)
+                    self.assertEqual(opt.resultado_extra['medida_habitual'], clave)
+                    self.assertEqual(opt.resultado_extra['material_retazos'], nombre)
+                    with patch('cutless.services.remnants.medida_valida', side_effect=AssertionError('Usar el nombre guardado')):
+                        self.assertEqual(datos_retazos(opt)['material'], nombre)
+
+    def test_medidas_historicas_exigen_una_clave_compatible(self):
+        for clave, nombre, ancho, alto in CATALOGO:
+            with self.subTest(clave=clave):
+                opt = Optimizacion(ancho_tablero=ancho, alto_tablero=alto, espesor_mm=Decimal('18'),
+                                   resultado_extra={'medida_habitual': clave})
+                self.assertEqual(datos_retazos(opt)['material'], nombre)
+                opt.ancho_tablero = ancho + 1
+                self.assertEqual(datos_retazos(opt)['material'], 'No especificado')
+                opt.ancho_tablero = ancho
+                opt.resultado_extra['medida_habitual'] = 'clave-desconocida'
+                self.assertEqual(datos_retazos(opt)['material'], 'No especificado')
+                opt.resultado_extra = {}
+                self.assertEqual(datos_retazos(opt)['material'], 'No especificado')
+
+    def test_material_habitual_historico_aparece_en_consultas_y_descargas_sin_guardar(self):
+        nombre = 'Contrachapado'
+        self.opt.material = None
+        self.opt.resultado_extra.pop('material_retazos')
+        self.opt.resultado_extra['medida_habitual'] = 'contrachapado'
+        self.opt.save(update_fields=['material', 'resultado_extra'])
+        self.usuario.perfil.puede_ver_historial_costos = False
+        self.usuario.perfil.save(update_fields=['puede_ver_historial_costos'])
+        antes = Optimizacion.objects.values().get(pk=self.opt.pk)
+        tableros = list(self.opt.tableros.values())
+
+        with patch('cutless.services.optimization._regenerar_grafico', side_effect=AssertionError('No recalcular')):
+            for ruta in ('resultado', 'imprimir_plan_corte', 'imprimir_etiquetas'):
+                with self.subTest(ruta=ruta):
+                    respuesta = self.client.get(self.url(ruta))
+                    self.assertContains(respuesta, nombre)
+                    self.assertEqual(respuesta.context['datos_retazos']['material'], nombre)
+            self.assertContains(self.client.get(reverse('cutless:historial')), f'Material {nombre}')
+            visor = self.client.get(self.url('api_tableros'), {'modo': 'visor'})
+            self.assertIn(nombre, visor.json()['panel'])
+            with patch.object(rl_config, 'pageCompression', 0):
+                pdf = b''.join(self.client.get(self.url('descargar_pdf')).streaming_content)
+                etiqueta = b''.join(self.post_etiquetas(self.etiquetas()[:1]).streaming_content)
+            self.assertIn(b'(Contrachapado)', pdf)
+            self.assertIn(b'Material: Contrachapado', etiqueta)
+            xlsx = self.client.get(self.url('descargar_excel'))
+            libro = load_workbook(BytesIO(xlsx.content))
+            self.assertIn(nombre, [celda.value for celda in libro['Retazos']['D']])
+            libro.close()
+            png = b''.join(self.client.get(self.url('descargar_png')).streaming_content)
+            with Image.open(BytesIO(png)) as imagen:
+                self.assertIn(f' | {nombre} | ', imagen.info['Retazos'])
+
+        self.assertEqual(Optimizacion.objects.values().get(pk=self.opt.pk), antes)
+        self.assertEqual(list(self.opt.tableros.values()), tableros)
 
     def test_referencias_estables_en_resultado_historial_visor_y_exportaciones(self):
         antes = Optimizacion.objects.values().get(pk=self.opt.pk)

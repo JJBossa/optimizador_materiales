@@ -26,6 +26,7 @@ async function createPlan(page, costs, unit) {
     const factor = unit === 'mm' ? 10 : 1;
     const fields = {
         csrfmiddlewaretoken: csrf, unidad_medida: unit, ancho: 122*factor, alto: 244*factor,
+        medida_habitual: 'osb-122x244',
         nombre_optimizacion: 'Estantes y revestimiento', margen_corte: 3,
         espesor_mm: costs ? '11,1' : '18', 'form-TOTAL_FORMS': 5, 'form-INITIAL_FORMS': 0,
     };
@@ -112,6 +113,7 @@ async function run(browser, mobile) {
         const board = page.locator('.board-card').first();
         const scraps = board.locator('.cut-remnants');
         await scraps.getByText('R01', {exact: true}).waitFor();
+        assert.equal(await scraps.getByRole('cell', {name: 'OSB', exact: true}).count(), 4);
         assert.equal(await board.locator('.result-costs').count(), costs ? 1 : 0);
         assert.equal(await board.locator('[data-remnant-marker="R01"]').count(), 1);
         await verificarRotulosCD01(board, mobile ? ['R02'] : ['R01', 'R02', 'R03', 'R04']);

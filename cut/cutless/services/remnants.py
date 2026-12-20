@@ -2,6 +2,7 @@
 from hashlib import sha256
 from math import fsum
 
+from ..board_presets import medida_valida
 from ..espesor import espesor_valor
 from ..units import obtener_factor_area_desde_cm2, obtener_simbolo_area, obtener_simbolo_unidad
 
@@ -18,10 +19,18 @@ def datos_retazos(optimizacion):
     valor_espesor = espesor_valor(espesor)
     revision = sha256(f'{optimizacion.pk}|{fecha}|{valor_espesor}'.encode()).hexdigest()[:16].upper()
     unidad = obtener_simbolo_unidad(optimizacion.unidad_medida)
+    extra = optimizacion.resultado_extra if isinstance(optimizacion.resultado_extra, dict) else {}
+    material = extra.get('material_retazos')
+    if not isinstance(material, str) or not material.strip():
+        # Una ficha vinculada tiene precedencia, pero su nombre actual puede haber cambiado.
+        medida = None if optimizacion.material_id else medida_valida(
+            extra.get('medida_habitual'), optimizacion.ancho_tablero, optimizacion.alto_tablero,
+        )
+        material = medida['nombre'] if medida else 'No especificado'
     return {
         'codigo': optimizacion.codigo,
         'revision': revision,
-        'material': (optimizacion.resultado_extra or {}).get('material_retazos') or 'No especificado',
+        'material': material,
         'espesor': valor_espesor,
         'espesor_mm': espesor,
         'unidad': unidad,

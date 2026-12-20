@@ -131,6 +131,7 @@ def historial(request):
             'miniatura': {'plano': miniatura, 'numero': f'preview-{opt.pk}'} if miniatura else None,
             'retazos': retazos_del_plano(miniatura, 1, datos),
             'simbolo_retazos': datos['simbolo_area'],
+            'material_retazos': datos['material'],
             'piezas': piezas_procesadas,
             'numero': numero_mostrado,
             'ancho_mostrar': ancho_mostrar,

@@ -73,6 +73,7 @@ class BoardPresetTests(TestCase):
         persistir_resultado_optimizacion(self.opt, self.images, self.info, .336, medida_habitual='')
         self.opt.refresh_from_db()
         self.assertNotIn('medida_habitual', self.opt.resultado_extra)
+        self.assertNotIn('material_retazos', self.opt.resultado_extra)
 
     def test_create_from_standard_and_comparison_chart_without_price(self):
         self.user.perfil.rol = 'usuario'
